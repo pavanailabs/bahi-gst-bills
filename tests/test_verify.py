@@ -324,6 +324,13 @@ def test_empty_unreadable_and_unparsed_readings():
     assert {f.status for f in nothing.fields.values()} == {Status.ABSTAIN}
 
 
+def test_garbled_text_counts_against_a_blank():
+    x = extraction(bill(amount_in_words=None), confidence=0.98)
+    assert run(x).fields["amount_in_words"].status == Status.ACCEPT
+    x.readings["amount_in_words"].append(Reading("p3", State.PRESENT, "Rupees Seventy and Forty Eight", None, 0.98))
+    assert run(x).fields["amount_in_words"].status != Status.ACCEPT
+
+
 def test_field_subset_raises_no_document_problems():
     result = run(extraction({"invoice_total": 118000, "invoice_date": "2026-11-05"}, lines=[]))
     assert not {Reason.SUPPLIER_GSTIN_MISSING, Reason.FIELD_BLANK, Reason.TOTAL_MISMATCH} & set(result.bill_reasons)

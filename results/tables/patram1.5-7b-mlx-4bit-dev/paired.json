@@ -1,0 +1,226 @@
+{
+ "title": "Bahi against each baseline, on the same bills",
+ "columns": [
+  "Measure",
+  "against Patram, one pass",
+  "against Patram, one pass + checks",
+  "against OCR rules",
+  "against OCR rules + checks"
+ ],
+ "rows": [
+  [
+   "Fields read correctly (present)",
+   {
+    "value": 0.0561,
+    "low": 0.037,
+    "high": 0.0747,
+    "differing": 32,
+    "bills": 60,
+    "events": true
+   },
+   {
+    "value": 0.0465,
+    "low": 0.029,
+    "high": 0.0646,
+    "differing": 28,
+    "bills": 60,
+    "events": true
+   },
+   {
+    "value": 0.0834,
+    "low": 0.0417,
+    "high": 0.1313,
+    "differing": 22,
+    "bills": 60,
+    "events": true
+   },
+   {
+    "value": 0.0848,
+    "low": 0.0419,
+    "high": 0.1348,
+    "differing": 22,
+    "bills": 60,
+    "events": true
+   }
+  ],
+  [
+   "Bills with every critical field correct",
+   {
+    "value": 0.5,
+    "low": 0.3667,
+    "high": 0.6333,
+    "differing": 30,
+    "bills": 60,
+    "events": true
+   },
+   {
+    "value": 0.4167,
+    "low": 0.3,
+    "high": 0.55,
+    "differing": 25,
+    "bills": 60,
+    "events": true
+   },
+   {
+    "value": 0.2667,
+    "low": 0.1333,
+    "high": 0.4,
+    "differing": 20,
+    "bills": 60,
+    "events": true
+   },
+   {
+    "value": 0.2167,
+    "low": 0.1,
+    "high": 0.3333,
+    "differing": 17,
+    "bills": 60,
+    "events": true
+   }
+  ],
+  [
+   "Exact line items (F1)",
+   {
+    "value": 0.0,
+    "low": null,
+    "high": null,
+    "differing": 0,
+    "bills": 60,
+    "events": true
+   },
+   {
+    "value": 0.0,
+    "low": null,
+    "high": null,
+    "differing": 0,
+    "bills": 60,
+    "events": true
+   },
+   {
+    "value": 0.4482,
+    "low": 0.3394,
+    "high": 0.5569,
+    "differing": 46,
+    "bills": 60,
+    "events": true
+   },
+   {
+    "value": 0.4482,
+    "low": 0.3394,
+    "high": 0.5569,
+    "differing": 46,
+    "bills": 60,
+    "events": true
+   }
+  ],
+  [
+   "Fields accepted (present)",
+   {
+    "value": -0.067,
+    "low": -0.0992,
+    "high": -0.0395,
+    "differing": 23,
+    "bills": 60,
+    "events": true
+   },
+   {
+    "value": 0.2873,
+    "low": 0.2595,
+    "high": 0.3125,
+    "differing": 59,
+    "bills": 60,
+    "events": true
+   },
+   {
+    "value": -0.067,
+    "low": -0.1004,
+    "high": -0.0392,
+    "differing": 25,
+    "bills": 60,
+    "events": true
+   },
+   {
+    "value": 0.2613,
+    "low": 0.2019,
+    "high": 0.3219,
+    "differing": 54,
+    "bills": 60,
+    "events": true
+   }
+  ],
+  [
+   "Silent errors (header fields)",
+   {
+    "value": -0.06,
+    "low": -0.0767,
+    "high": -0.0433,
+    "differing": 34,
+    "bills": 60,
+    "events": true
+   },
+   {
+    "value": -0.0011,
+    "low": null,
+    "high": null,
+    "differing": 1,
+    "bills": 60,
+    "events": true
+   },
+   {
+    "value": -0.0778,
+    "low": -0.1156,
+    "high": -0.0433,
+    "differing": 23,
+    "bills": 60,
+    "events": true
+   },
+   {
+    "value": 0.0,
+    "low": null,
+    "high": null,
+    "differing": 0,
+    "bills": 60,
+    "events": false
+   }
+  ],
+  [
+   "Bills with an accepted item table that has an error",
+   {
+    "value": -0.0167,
+    "low": null,
+    "high": null,
+    "differing": 1,
+    "bills": 60,
+    "events": true
+   },
+   {
+    "value": 0.0,
+    "low": null,
+    "high": null,
+    "differing": 0,
+    "bills": 60,
+    "events": false
+   },
+   {
+    "value": -0.7667,
+    "low": -0.8667,
+    "high": -0.6667,
+    "differing": 46,
+    "bills": 60,
+    "events": true
+   },
+   {
+    "value": -0.3333,
+    "low": -0.4667,
+    "high": -0.2167,
+    "differing": 20,
+    "bills": 60,
+    "events": true
+   }
+  ]
+ ],
+ "notes": [
+  "Bahi minus the other system on the same bills, paired bootstrap over bills. Above zero favours Bahi, except in the rows about errors, where below zero does.",
+  "\"Includes zero\" means that a difference is not shown. When fewer than 6 bills differ no interval is given, because so few cannot show a difference at 95%."
+ ]
+}

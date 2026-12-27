@@ -1,0 +1,461 @@
+{
+ "title": "Line items",
+ "columns": [
+  "System",
+  "Lines found: precision",
+  "recall",
+  "F1",
+  "Exact lines F1",
+  "description",
+  "hsn",
+  "quantity",
+  "unit",
+  "rate",
+  "taxable_amount",
+  "gst_rate"
+ ],
+ "rows": [
+  [
+   "Bahi (Patram + checks)",
+   {
+    "value": 1.0,
+    "num": 308,
+    "den": 308,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 60,
+     "low": 0.0,
+     "high": 0.0596
+    }
+   },
+   {
+    "value": 0.9968,
+    "num": 308,
+    "den": 309,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 1,
+     "of": 60,
+     "low": 0.0004,
+     "high": 0.0894
+    }
+   },
+   {
+    "value": 0.9984,
+    "num": 616,
+    "den": 617,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 1,
+     "of": 60,
+     "low": 0.0004,
+     "high": 0.0894
+    }
+   },
+   {
+    "value": 0.9919,
+    "num": 612,
+    "den": 617,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 1,
+     "of": 60,
+     "low": 0.0004,
+     "high": 0.0894
+    }
+   },
+   {
+    "value": 0.9935,
+    "num": 306,
+    "den": 308,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 1,
+     "of": 60,
+     "low": 0.0004,
+     "high": 0.0894
+    }
+   },
+   {
+    "value": 1.0,
+    "num": 308,
+    "den": 308,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 60,
+     "low": 0.0,
+     "high": 0.0596
+    }
+   },
+   {
+    "value": 1.0,
+    "num": 308,
+    "den": 308,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 60,
+     "low": 0.0,
+     "high": 0.0596
+    }
+   },
+   {
+    "value": 1.0,
+    "num": 221,
+    "den": 221,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 40,
+     "low": 0.0,
+     "high": 0.0881
+    }
+   },
+   {
+    "value": 1.0,
+    "num": 308,
+    "den": 308,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 60,
+     "low": 0.0,
+     "high": 0.0596
+    }
+   },
+   {
+    "value": 1.0,
+    "num": 308,
+    "den": 308,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 60,
+     "low": 0.0,
+     "high": 0.0596
+    }
+   },
+   {
+    "value": 1.0,
+    "num": 246,
+    "den": 246,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 47,
+     "low": 0.0,
+     "high": 0.0755
+    }
+   }
+  ],
+  [
+   "Patram, one pass, accept all",
+   {
+    "value": 1.0,
+    "num": 308,
+    "den": 308,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 60,
+     "low": 0.0,
+     "high": 0.0596
+    }
+   },
+   {
+    "value": 0.9968,
+    "num": 308,
+    "den": 309,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 1,
+     "of": 60,
+     "low": 0.0004,
+     "high": 0.0894
+    }
+   },
+   {
+    "value": 0.9984,
+    "num": 616,
+    "den": 617,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 1,
+     "of": 60,
+     "low": 0.0004,
+     "high": 0.0894
+    }
+   },
+   {
+    "value": 0.9919,
+    "num": 612,
+    "den": 617,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 1,
+     "of": 60,
+     "low": 0.0004,
+     "high": 0.0894
+    }
+   },
+   {
+    "value": 0.9935,
+    "num": 306,
+    "den": 308,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 1,
+     "of": 60,
+     "low": 0.0004,
+     "high": 0.0894
+    }
+   },
+   {
+    "value": 1.0,
+    "num": 308,
+    "den": 308,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 60,
+     "low": 0.0,
+     "high": 0.0596
+    }
+   },
+   {
+    "value": 1.0,
+    "num": 308,
+    "den": 308,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 60,
+     "low": 0.0,
+     "high": 0.0596
+    }
+   },
+   {
+    "value": 1.0,
+    "num": 221,
+    "den": 221,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 40,
+     "low": 0.0,
+     "high": 0.0881
+    }
+   },
+   {
+    "value": 1.0,
+    "num": 308,
+    "den": 308,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 60,
+     "low": 0.0,
+     "high": 0.0596
+    }
+   },
+   {
+    "value": 1.0,
+    "num": 308,
+    "den": 308,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 60,
+     "low": 0.0,
+     "high": 0.0596
+    }
+   },
+   {
+    "value": 1.0,
+    "num": 246,
+    "den": 246,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 47,
+     "low": 0.0,
+     "high": 0.0755
+    }
+   }
+  ],
+  [
+   "Tesseract + rules, accept all",
+   {
+    "value": 0.943,
+    "num": 281,
+    "den": 298,
+    "low": 0.9152,
+    "high": 0.9683,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9094,
+    "num": 281,
+    "den": 309,
+    "low": 0.8327,
+    "high": 0.97,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9259,
+    "num": 562,
+    "den": 607,
+    "low": 0.8832,
+    "high": 0.9579,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.5437,
+    "num": 330,
+    "den": 607,
+    "low": 0.4305,
+    "high": 0.6553,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.7972,
+    "num": 224,
+    "den": 281,
+    "low": 0.7164,
+    "high": 0.8699,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9146,
+    "num": 257,
+    "den": 281,
+    "low": 0.8235,
+    "high": 0.9826,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.8577,
+    "num": 241,
+    "den": 281,
+    "low": 0.7622,
+    "high": 0.9346,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.8918,
+    "num": 173,
+    "den": 194,
+    "low": 0.7877,
+    "high": 0.9745,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.8399,
+    "num": 236,
+    "den": 281,
+    "low": 0.7387,
+    "high": 0.9312,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9395,
+    "num": 264,
+    "den": 281,
+    "low": 0.88,
+    "high": 0.9863,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9178,
+    "num": 201,
+    "den": 219,
+    "low": 0.8518,
+    "high": 0.9737,
+    "exact": false,
+    "few": null
+   }
+  ]
+ ],
+ "notes": [
+  "Lines are matched one to one, first by equal taxable amount (most similar description first), then by description similarity of at least 0.6. Column accuracy is on matched lines. An exact line has every column right.",
+  "The two \"+ checks\" baselines read the same text. The checks can only pick another of their own readings, or mend a character that a GSTIN cannot hold; the headline has their numbers."
+ ]
+}

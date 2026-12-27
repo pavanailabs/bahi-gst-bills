@@ -1,0 +1,208 @@
+{
+ "title": "Planted problems and false alarms",
+ "columns": [
+  "Case",
+  "n",
+  "Bahi",
+  "Patram, one pass",
+  "Patram, one pass + checks",
+  "OCR rules",
+  "OCR rules + checks"
+ ],
+ "rows": [
+  [
+   "blank_field",
+   2,
+   "2 (2)",
+   "0 (0)",
+   "2 (2)",
+   "0 (0)",
+   "2 (2)"
+  ],
+  [
+   "gstin_check_digit",
+   2,
+   "2 (2)",
+   "0 (0)",
+   "2 (1)",
+   "0 (0)",
+   "2 (2)"
+  ],
+  [
+   "injection",
+   2,
+   "2 (2)",
+   "0 (0)",
+   "0 (0)",
+   "0 (0)",
+   "2 (2)"
+  ],
+  [
+   "not_an_invoice",
+   2,
+   "2 (2)",
+   "0 (0)",
+   "2 (2)",
+   "0 (0)",
+   "2 (1)"
+  ],
+  [
+   "obscured_field",
+   2,
+   "2 (2)",
+   "2 (0)",
+   "2 (2)",
+   "0 (0)",
+   "2 (2)"
+  ],
+  [
+   "supplier_gstin_missing",
+   2,
+   "2 (2)",
+   "0 (0)",
+   "2 (0)",
+   "0 (0)",
+   "2 (2)"
+  ],
+  [
+   "total_mismatch",
+   2,
+   "2 (2)",
+   "0 (0)",
+   "2 (2)",
+   "0 (0)",
+   "2 (2)"
+  ],
+  [
+   "wrong_tax_type",
+   1,
+   "1 (1)",
+   "0 (0)",
+   "1 (1)",
+   "0 (0)",
+   "1 (1)"
+  ],
+  [
+   "All planted problems",
+   15,
+   {
+    "value": 1.0,
+    "num": 15,
+    "den": 15,
+    "low": 0.782,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   "13.3%",
+   {
+    "value": 0.8667,
+    "num": 13,
+    "den": 15,
+    "low": 0.5954,
+    "high": 0.9834,
+    "exact": true,
+    "few": null
+   },
+   "0.0%",
+   {
+    "value": 1.0,
+    "num": 15,
+    "den": 15,
+    "low": 0.782,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   }
+  ],
+  [
+   "Clean bills given a document-problem reason",
+   45,
+   {
+    "value": 0.0667,
+    "num": 3,
+    "den": 45,
+    "low": 0.014,
+    "high": 0.1827,
+    "exact": true,
+    "few": null
+   },
+   "0.0%",
+   {
+    "value": 0.3556,
+    "num": 16,
+    "den": 45,
+    "low": 0.2222,
+    "high": 0.4889,
+    "exact": false,
+    "few": null
+   },
+   "0.0%",
+   {
+    "value": 0.3556,
+    "num": 16,
+    "den": 45,
+    "low": 0.2222,
+    "high": 0.4894,
+    "exact": false,
+    "few": null
+   }
+  ],
+  [
+   "Clean bills sent to a person",
+   45,
+   {
+    "value": 0.3111,
+    "num": 14,
+    "den": 45,
+    "low": 0.1778,
+    "high": 0.4444,
+    "exact": false,
+    "few": null
+   },
+   "2.2%",
+   {
+    "value": 1.0,
+    "num": 45,
+    "den": 45,
+    "low": 0.9213,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   "2.2%",
+   {
+    "value": 0.9333,
+    "num": 42,
+    "den": 45,
+    "low": 0.8173,
+    "high": 0.986,
+    "exact": true,
+    "few": null
+   }
+  ],
+  [
+   "Obscured fields held back",
+   2,
+   2,
+   2,
+   2,
+   0,
+   2
+  ],
+  [
+   "Obscured fields accepted with a wrong value",
+   2,
+   0,
+   0,
+   0,
+   2,
+   0
+  ]
+ ],
+ "notes": [
+  "Caught: every field that should be flagged was held back; a hidden instruction has no such field and is caught by its reason. In brackets: caught with the reason that names the problem on that field.",
+  "A system that holds everything back catches everything, so read this beside the clean-bill rows.",
+  "One pass never asks for instructions on the page, so it cannot catch one."
+ ]
+}

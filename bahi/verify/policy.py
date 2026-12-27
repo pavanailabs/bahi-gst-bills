@@ -16,8 +16,9 @@ Trust weights
 | server gives one (unknown adds nothing)         |                           |
 | one identity holds (check digit, sum, words)    | + 0.25                    |
 | two or more identities hold                     | + 0.30                    |
-| another pass read something else, or could not  | - 0.25                    |
-| read it (does not count against two passes that |                           |
+| another pass read something else, could not     | - 0.25                    |
+| read it, or read text where this answer is a    |                           |
+| blank (does not count against two passes that   |                           |
 | agree on a GSTIN with a valid check digit, when |                           |
 | the other reading fails its own)                |                           |
 | amount sits in a total equation that fails, or  | - 0.15 unless supported   |
@@ -145,7 +146,8 @@ def _trust(name: str, chosen: _Candidate, readings: list[Reading], identities: i
     if name in GSTINS and gstin.valid(chosen.value) and chosen.passes >= 2:
         dissent = any(c.value is None or gstin.valid(c.value) for c in others)
     else:
-        dissent = bool(others) or any(r.state == State.UNREADABLE for r in readings)
+        dissent = bool(others) or any(r.state == State.UNREADABLE for r in readings) or (
+            chosen.value is None and any(r.state == State.PRESENT for r in readings))
     if dissent:
         trust -= DISSENT
     if any(c.passes >= chosen.passes for c in others):

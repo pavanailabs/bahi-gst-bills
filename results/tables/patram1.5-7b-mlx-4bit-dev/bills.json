@@ -1,0 +1,74 @@
+{
+ "title": "Whole bills",
+ "columns": [
+  "System",
+  "Bills",
+  "Need no person",
+  "Untouched bills with a wrong header field",
+  "Untouched bills with any error, lines included"
+ ],
+ "rows": [
+  [
+   "Bahi (Patram + checks)",
+   60,
+   {
+    "value": 0.5167,
+    "num": 31,
+    "den": 60,
+    "low": 0.3996,
+    "high": 0.65,
+    "exact": false,
+    "few": null
+   },
+   "0 of 31",
+   "0 of 31"
+  ],
+  [
+   "Patram, one pass, accept all",
+   60,
+   "95.0%",
+   "32 of 57",
+   "32 of 57"
+  ],
+  [
+   "Patram, one pass + our checks",
+   60,
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 60,
+    "low": 0.0,
+    "high": 0.0596,
+    "exact": true,
+    "few": null
+   },
+   "n/a",
+   "n/a"
+  ],
+  [
+   "Tesseract + rules, accept all",
+   60,
+   "98.3%",
+   "22 of 59",
+   "47 of 59"
+  ],
+  [
+   "Tesseract + rules + our checks",
+   60,
+   {
+    "value": 0.05,
+    "num": 3,
+    "den": 60,
+    "low": 0.0104,
+    "high": 0.1392,
+    "exact": true,
+    "few": null
+   },
+   "0 of 3",
+   "2 of 3"
+  ]
+ ],
+ "notes": [
+  "A bill needs no person when every field, the line items and the bill as a whole are accepted."
+ ]
+}

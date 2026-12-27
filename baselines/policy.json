@@ -1,30 +1,30 @@
 {
   "patram_single_pass_checked": {
-    "fitted": false,
-    "target": null,
-    "documents": 0,
+    "fitted": true,
+    "target": 0.005,
+    "documents": 60,
     "thresholds": {
-      "class": 0.75,
-      "text": 0.75,
-      "id": 0.75,
-      "date": 0.75,
-      "amount": 0.75,
-      "state": 0.75,
-      "words": 0.75
+      "class": 0.5085,
+      "text": 0.5806,
+      "id": 0.8324,
+      "date": 0.5018,
+      "amount": 0.8366,
+      "state": 0.5543,
+      "words": 0.7024
     }
   },
   "ocr_rules_checked": {
-    "fitted": false,
-    "target": null,
-    "documents": 0,
+    "fitted": true,
+    "target": 0.005,
+    "documents": 60,
     "thresholds": {
-      "class": 0.75,
-      "text": 0.75,
-      "id": 0.75,
-      "date": 0.75,
-      "amount": 0.75,
-      "state": 0.75,
-      "words": 0.75
+      "class": 0.8125,
+      "text": 0.8045,
+      "id": 0.8038,
+      "date": 0.773,
+      "amount": 0.8012,
+      "state": 0.9502,
+      "words": 0.8195
     }
   }
 }

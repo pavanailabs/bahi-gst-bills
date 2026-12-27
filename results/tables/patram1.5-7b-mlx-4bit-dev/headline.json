@@ -1,0 +1,468 @@
+{
+ "title": "Headline results on 60 synthetic bills",
+ "columns": [
+  "System",
+  "Fields read correctly (present)",
+  "Bills with every critical field correct",
+  "Exact line items (F1)",
+  "Fields accepted (present)",
+  "Accuracy among accepted (present)",
+  "Silent errors (header fields)",
+  "Accepted item tables with an error",
+  "Planted problems caught",
+  "Clean bills given a false problem",
+  "Clean bills sent to a person",
+  "Bills that need no person"
+ ],
+ "rows": [
+  [
+   "Bahi (Patram + checks)",
+   {
+    "value": 0.9891,
+    "num": 723,
+    "den": 731,
+    "low": 0.9814,
+    "high": 0.9959,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.95,
+    "num": 57,
+    "den": 60,
+    "low": 0.8608,
+    "high": 0.9896,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.9919,
+    "num": 612,
+    "den": 617,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 1,
+     "of": 60,
+     "low": 0.0004,
+     "high": 0.0894
+    }
+   },
+   {
+    "value": 0.9302,
+    "num": 680,
+    "den": 731,
+    "low": 0.8975,
+    "high": 0.9572,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 680,
+    "den": 680,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 60,
+     "low": 0.0,
+     "high": 0.0596
+    }
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 900,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": false,
+     "bills": 0,
+     "of": 60,
+     "low": 0.0,
+     "high": 0.0596
+    }
+   },
+   "0 of 56",
+   {
+    "value": 1.0,
+    "num": 15,
+    "den": 15,
+    "low": 0.782,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0667,
+    "num": 3,
+    "den": 45,
+    "low": 0.014,
+    "high": 0.1827,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.3111,
+    "num": 14,
+    "den": 45,
+    "low": 0.1778,
+    "high": 0.4444,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.5167,
+    "num": 31,
+    "den": 60,
+    "low": 0.3996,
+    "high": 0.65,
+    "exact": false,
+    "few": null
+   }
+  ],
+  [
+   "Patram, one pass, accept all",
+   {
+    "value": 0.933,
+    "num": 682,
+    "den": 731,
+    "low": 0.914,
+    "high": 0.9523,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.45,
+    "num": 27,
+    "den": 60,
+    "low": 0.3167,
+    "high": 0.5833,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9919,
+    "num": 612,
+    "den": 617,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 1,
+     "of": 60,
+     "low": 0.0004,
+     "high": 0.0894
+    }
+   },
+   "99.7%",
+   {
+    "value": 0.9355,
+    "num": 682,
+    "den": 729,
+    "low": 0.9168,
+    "high": 0.9541,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.06,
+    "num": 54,
+    "den": 900,
+    "low": 0.0433,
+    "high": 0.0767,
+    "exact": false,
+    "few": null
+   },
+   "1 of 60",
+   "13.3%",
+   "0.0%",
+   "2.2%",
+   "95.0%"
+  ],
+  [
+   "Patram, one pass + our checks",
+   {
+    "value": 0.9425,
+    "num": 689,
+    "den": 731,
+    "low": 0.9236,
+    "high": 0.9605,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.5333,
+    "num": 32,
+    "den": 60,
+    "low": 0.4,
+    "high": 0.65,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9919,
+    "num": 612,
+    "den": 617,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 1,
+     "of": 60,
+     "low": 0.0004,
+     "high": 0.0894
+    }
+   },
+   {
+    "value": 0.643,
+    "num": 470,
+    "den": 731,
+    "low": 0.6143,
+    "high": 0.6711,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 470,
+    "den": 470,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 60,
+     "low": 0.0,
+     "high": 0.0596
+    }
+   },
+   {
+    "value": 0.0011,
+    "num": 1,
+    "den": 900,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": false,
+     "bills": 1,
+     "of": 60,
+     "low": 0.0004,
+     "high": 0.0894
+    }
+   },
+   "0 of 56",
+   {
+    "value": 0.8667,
+    "num": 13,
+    "den": 15,
+    "low": 0.5954,
+    "high": 0.9834,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.3556,
+    "num": 16,
+    "den": 45,
+    "low": 0.2222,
+    "high": 0.4889,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 45,
+    "den": 45,
+    "low": 0.9213,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 60,
+    "low": 0.0,
+    "high": 0.0596,
+    "exact": true,
+    "few": null
+   }
+  ],
+  [
+   "Tesseract + rules, accept all",
+   {
+    "value": 0.9056,
+    "num": 662,
+    "den": 731,
+    "low": 0.8562,
+    "high": 0.9482,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.6833,
+    "num": 41,
+    "den": 60,
+    "low": 0.5667,
+    "high": 0.8,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.5437,
+    "num": 330,
+    "den": 607,
+    "low": 0.4305,
+    "high": 0.6553,
+    "exact": false,
+    "few": null
+   },
+   "99.7%",
+   {
+    "value": 0.9081,
+    "num": 662,
+    "den": 729,
+    "low": 0.8601,
+    "high": 0.9494,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.0778,
+    "num": 70,
+    "den": 900,
+    "low": 0.0433,
+    "high": 0.1156,
+    "exact": false,
+    "few": null
+   },
+   "46 of 60",
+   "0.0%",
+   "0.0%",
+   "2.2%",
+   "98.3%"
+  ],
+  [
+   "Tesseract + rules + our checks",
+   {
+    "value": 0.9042,
+    "num": 661,
+    "den": 731,
+    "low": 0.854,
+    "high": 0.9488,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.7333,
+    "num": 44,
+    "den": 60,
+    "low": 0.6167,
+    "high": 0.8333,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.5437,
+    "num": 330,
+    "den": 607,
+    "low": 0.4305,
+    "high": 0.6553,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.6689,
+    "num": 489,
+    "den": 731,
+    "low": 0.5984,
+    "high": 0.7374,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 489,
+    "den": 489,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 60,
+     "low": 0.0,
+     "high": 0.0596
+    }
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 900,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": false,
+     "bills": 0,
+     "of": 60,
+     "low": 0.0,
+     "high": 0.0596
+    }
+   },
+   "20 of 34",
+   {
+    "value": 1.0,
+    "num": 15,
+    "den": 15,
+    "low": 0.782,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.3556,
+    "num": 16,
+    "den": 45,
+    "low": 0.2222,
+    "high": 0.4894,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9333,
+    "num": 42,
+    "den": 45,
+    "low": 0.8173,
+    "high": 0.986,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.05,
+    "num": 3,
+    "den": 60,
+    "low": 0.0104,
+    "high": 0.1392,
+    "exact": true,
+    "few": null
+   }
+  ]
+ ],
+ "notes": [
+  "Accept-all systems run no checks. They hold back only what the model itself marks as unclear, or what is not a value of the right kind, so any problem they catch is caught that way.",
+  "Each system with checks uses thresholds fitted on its own development output (60 bills, target 0.5% silent errors). These are the same bills, so accepted shares and silent errors here are optimistic.",
+  "OCR engine: tesseract-5.5.3."
+ ]
+}
