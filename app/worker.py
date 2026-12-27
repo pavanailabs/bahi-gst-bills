@@ -17,7 +17,8 @@ import requests
 from PIL import Image, ImageOps
 
 from bahi import pipeline
-from bahi.client import PatramClient, PatramError, UnnamedBuild
+from bahi.client import CallTag, PatramClient, PatramError, UnnamedBuild
+from bahi.extract import right_way_up
 from bahi.schemas import FIELD_NAMES, BillResult, FieldResult, Reason, Status
 
 from .store import Batch
@@ -55,6 +56,9 @@ class PatramReader:
     def __init__(self, endpoint: str, model_id: str | None, cache_dir: Path):
         self.endpoint, self.model_id, self.cache_dir, self._client = endpoint, model_id, cache_dir, None
 
+    def _ask(self, bill_id: str):
+        return lambda tag, pages, prompt, limit: self._client.read(pages, prompt, limit, CallTag("demo", bill_id, tag))
+
     def _connect(self, model_id: str | None) -> PatramClient:
         try:
             return PatramClient(self.endpoint, model_id=model_id, cache_dir=self.cache_dir)
@@ -63,10 +67,14 @@ class PatramReader:
 
     def read(self, batch: Batch, bill: dict) -> tuple[BillResult, dict]:
         images = load(batch, bill)
-        batch.save_pages(bill["id"], images)
+        batch.save_pages(bill["id"], images)    # first, so that a bill we fail to read can still be typed in
         try:
             if self._client is None:    # asks the server for its model name
                 self._client = self._connect(self.model_id)
+            turned = right_way_up(self._ask(bill["id"]), images)
+            if turned != images:    # a person needs it upright too
+                images = turned
+                batch.save_pages(bill["id"], images)
             result, extraction = pipeline.run_bill(self._client, bill["id"], "demo", images)
         except requests.RequestException as exc:
             raise ServerDown from exc

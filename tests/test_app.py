@@ -11,6 +11,8 @@ from app.store import Batch, Library
 from app.stub import StubReader
 from app.web import create_app
 from app.worker import PatramReader, Worker, upright
+from bahi.client import Response
+from bahi.extract.image import turned
 from bahi.schemas import BillResult, Reason
 
 HEADERS = {"X-Bahi": "1"}
@@ -179,12 +181,17 @@ def test_pipeline_results_are_stored(tmp_path, monkeypatch):
         return fixture, Extraction(doc_id, corpus, "m", readings)
 
     monkeypatch.setattr("bahi.pipeline.run_bill", fake)
-    monkeypatch.setattr("app.worker.PatramClient", lambda *a, **k: object())
+    class Client:
+        def read(self, pages, prompt, limit, tag):    # the page is upside down
+            return Response("Yes" if tag.pass_id.endswith("180") else "No", 0.1, 1, 1, "stop", None)
+
+    monkeypatch.setattr("app.worker.PatramClient", lambda *a, **k: Client())
     batch, _ = Library(tmp_path).create("x", [("a.png", png())])
     worker = Worker(PatramReader("http://127.0.0.1:9/v1", None, tmp_path / "cache"))
     worker.add(batch)
     worker.step()
     assert batch.results()["0001"].doc_id == "0001"
+    assert batch.pages("0001")[0].read_bytes() == turned(png(), 180)
     said = sentence(Reason.PASSES_DISAGREE, "invoice_number", {}, batch.readings()["0001"])
     assert said == "Two readings differ: A1 and A7."
 

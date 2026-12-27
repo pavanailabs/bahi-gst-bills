@@ -257,5 +257,6 @@ def sentence(reason: Reason, name: str | None, values: dict, readings: dict) -> 
     if reason == Reason.PASSES_DISAGREE and name:
         seen = list(dict.fromkeys(raw if raw else "nothing" for _, _, raw in readings.get(name, [])))
         if len(seen) > 1:
-            return f"Two readings differ: {' and '.join(seen)}."
+            count = {2: "Two", 3: "Three"}.get(len(seen), str(len(seen)))
+            return f"{count} readings differ: {', '.join(seen[:-1])} and {seen[-1]}."
     return _SENTENCES[reason]

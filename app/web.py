@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from flask import Flask, abort, jsonify, request, send_file
 
-from bahi.schemas import FIELDS, LINE_FIELDS, Status
+from bahi.schemas import FIELDS, LINE_FIELDS, Reason, Status
 
 from . import export
 from .review import PROBLEMS, SOFT, effective, indian, problem_fields, sentence
@@ -19,7 +19,9 @@ MAX_UPLOAD = 500 * 1024 * 1024
 def _field_view(name, result, eff, decisions, readings) -> dict:
     field, spec = result.fields[name], FIELDS[name]
     # A problem with the bill is explained once, at the top.
-    reasons = [sentence(r, name, eff.values, readings) for r in field.reasons if r not in PROBLEMS]
+    # Which readings differ says it all; "read only once" or "not sure" beside it would only confuse.
+    less = {Reason.SINGLE_READ, Reason.LOW_CONFIDENCE} if Reason.PASSES_DISAGREE in field.reasons else set()
+    reasons = [sentence(r, name, eff.values, readings) for r in field.reasons if r not in PROBLEMS and r not in less]
     if not reasons and field.reasons:
         reasons = ["See the warning above."]
     d = decisions.get(f"field:{name}")
