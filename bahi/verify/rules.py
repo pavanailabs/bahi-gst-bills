@@ -140,6 +140,11 @@ def plausible(name: str, value):
     return value
 
 
+def spaceless(value):
+    """Two readings of a name that differ only in spacing are the same reading: "S. K. Traders", "SK Traders"."""
+    return value.replace(" ", "") if isinstance(value, str) else value
+
+
 def check(values: dict, states: dict[str, State], lines: list[LineItem], as_of: date,
           config: RulesConfig = RulesConfig()) -> list[Issue]:
     bill = _Bill(values, states, lines)

@@ -2,7 +2,7 @@
  "bahi": {
   "present": {
    "operating_point": {
-    "coverage": 0.9302,
+    "coverage": 0.9316,
     "risk": 0.0
    },
    "curve": [
@@ -272,717 +272,722 @@
      "risk": 0.0
     },
     {
-     "threshold": 0.8353,
+     "threshold": 0.8349,
      "coverage": 0.7688,
      "risk": 0.0
     },
     {
-     "threshold": 0.8349,
+     "threshold": 0.8346,
      "coverage": 0.7702,
      "risk": 0.0
     },
     {
-     "threshold": 0.8346,
+     "threshold": 0.8344,
      "coverage": 0.7715,
      "risk": 0.0
     },
     {
-     "threshold": 0.8344,
-     "coverage": 0.7729,
-     "risk": 0.0
-    },
-    {
      "threshold": 0.8333,
-     "coverage": 0.7756,
+     "coverage": 0.7743,
      "risk": 0.0018
     },
     {
      "threshold": 0.8331,
-     "coverage": 0.777,
+     "coverage": 0.7756,
      "risk": 0.0018
     },
     {
      "threshold": 0.8329,
-     "coverage": 0.7784,
+     "coverage": 0.777,
      "risk": 0.0018
     },
     {
      "threshold": 0.8323,
+     "coverage": 0.7784,
+     "risk": 0.0018
+    },
+    {
+     "threshold": 0.8301,
      "coverage": 0.7798,
      "risk": 0.0018
     },
     {
-     "threshold": 0.8318,
+     "threshold": 0.8296,
      "coverage": 0.7811,
      "risk": 0.0018
     },
     {
-     "threshold": 0.8311,
+     "threshold": 0.8286,
      "coverage": 0.7825,
      "risk": 0.0017
     },
     {
-     "threshold": 0.8306,
+     "threshold": 0.8283,
      "coverage": 0.7839,
      "risk": 0.0017
     },
     {
-     "threshold": 0.8302,
+     "threshold": 0.8276,
      "coverage": 0.7852,
      "risk": 0.0017
     },
     {
-     "threshold": 0.8301,
+     "threshold": 0.8275,
      "coverage": 0.7866,
      "risk": 0.0017
     },
     {
-     "threshold": 0.829,
+     "threshold": 0.8273,
      "coverage": 0.788,
      "risk": 0.0017
     },
     {
-     "threshold": 0.8288,
-     "coverage": 0.7893,
-     "risk": 0.0017
-    },
-    {
-     "threshold": 0.8284,
+     "threshold": 0.8267,
      "coverage": 0.7907,
      "risk": 0.0017
     },
     {
-     "threshold": 0.8283,
+     "threshold": 0.8258,
      "coverage": 0.7921,
      "risk": 0.0017
     },
     {
-     "threshold": 0.8282,
+     "threshold": 0.8254,
      "coverage": 0.7934,
      "risk": 0.0017
     },
     {
-     "threshold": 0.8276,
+     "threshold": 0.8251,
      "coverage": 0.7948,
      "risk": 0.0017
     },
     {
-     "threshold": 0.8274,
+     "threshold": 0.8249,
      "coverage": 0.7962,
      "risk": 0.0017
     },
     {
-     "threshold": 0.8273,
+     "threshold": 0.8247,
      "coverage": 0.7975,
      "risk": 0.0017
     },
     {
-     "threshold": 0.8271,
+     "threshold": 0.8245,
      "coverage": 0.7989,
      "risk": 0.0017
     },
     {
-     "threshold": 0.827,
+     "threshold": 0.8241,
      "coverage": 0.8003,
      "risk": 0.0017
     },
     {
-     "threshold": 0.8269,
+     "threshold": 0.8237,
      "coverage": 0.803,
      "risk": 0.0017
     },
     {
-     "threshold": 0.8267,
+     "threshold": 0.8234,
      "coverage": 0.8044,
      "risk": 0.0017
     },
     {
-     "threshold": 0.8254,
+     "threshold": 0.8232,
      "coverage": 0.8057,
      "risk": 0.0017
     },
     {
-     "threshold": 0.8253,
+     "threshold": 0.823,
      "coverage": 0.8071,
      "risk": 0.0017
     },
     {
-     "threshold": 0.8252,
-     "coverage": 0.8098,
-     "risk": 0.0017
-    },
-    {
-     "threshold": 0.8249,
-     "coverage": 0.8112,
-     "risk": 0.0017
-    },
-    {
-     "threshold": 0.8248,
-     "coverage": 0.8126,
-     "risk": 0.0017
-    },
-    {
-     "threshold": 0.8247,
-     "coverage": 0.814,
-     "risk": 0.0017
-    },
-    {
-     "threshold": 0.8236,
-     "coverage": 0.8167,
-     "risk": 0.0017
-    },
-    {
-     "threshold": 0.8234,
-     "coverage": 0.8181,
-     "risk": 0.0017
-    },
-    {
      "threshold": 0.8229,
-     "coverage": 0.8208,
+     "coverage": 0.8085,
      "risk": 0.0017
     },
     {
      "threshold": 0.8228,
-     "coverage": 0.8235,
+     "coverage": 0.8098,
      "risk": 0.0017
     },
     {
      "threshold": 0.8224,
-     "coverage": 0.8249,
+     "coverage": 0.8112,
      "risk": 0.0017
     },
     {
      "threshold": 0.822,
-     "coverage": 0.8263,
+     "coverage": 0.8126,
      "risk": 0.0017
     },
     {
-     "threshold": 0.8213,
-     "coverage": 0.8276,
+     "threshold": 0.8216,
+     "coverage": 0.814,
      "risk": 0.0017
     },
     {
      "threshold": 0.821,
+     "coverage": 0.8153,
+     "risk": 0.0017
+    },
+    {
+     "threshold": 0.8202,
+     "coverage": 0.8167,
+     "risk": 0.0017
+    },
+    {
+     "threshold": 0.82,
+     "coverage": 0.8181,
+     "risk": 0.0017
+    },
+    {
+     "threshold": 0.8193,
+     "coverage": 0.8208,
+     "risk": 0.0017
+    },
+    {
+     "threshold": 0.8189,
+     "coverage": 0.8222,
+     "risk": 0.0017
+    },
+    {
+     "threshold": 0.8183,
+     "coverage": 0.8235,
+     "risk": 0.0017
+    },
+    {
+     "threshold": 0.8179,
+     "coverage": 0.8249,
+     "risk": 0.0017
+    },
+    {
+     "threshold": 0.8169,
+     "coverage": 0.8263,
+     "risk": 0.0017
+    },
+    {
+     "threshold": 0.8168,
+     "coverage": 0.8276,
+     "risk": 0.0017
+    },
+    {
+     "threshold": 0.8167,
      "coverage": 0.829,
      "risk": 0.0017
     },
     {
-     "threshold": 0.8209,
+     "threshold": 0.8165,
      "coverage": 0.8304,
      "risk": 0.0016
     },
     {
-     "threshold": 0.8208,
+     "threshold": 0.8158,
+     "coverage": 0.8317,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8156,
      "coverage": 0.8331,
      "risk": 0.0016
     },
     {
-     "threshold": 0.8205,
-     "coverage": 0.8358,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.8204,
-     "coverage": 0.8372,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.8202,
-     "coverage": 0.8399,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.8201,
-     "coverage": 0.8413,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.82,
-     "coverage": 0.8427,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.8193,
-     "coverage": 0.844,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.8192,
-     "coverage": 0.8454,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.819,
-     "coverage": 0.8468,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.8187,
-     "coverage": 0.8495,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.8185,
-     "coverage": 0.8523,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.8182,
-     "coverage": 0.8536,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.8181,
-     "coverage": 0.855,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.8179,
-     "coverage": 0.8564,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.8175,
-     "coverage": 0.8577,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.8169,
-     "coverage": 0.8591,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.8168,
-     "coverage": 0.8605,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.8167,
-     "coverage": 0.8618,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.8159,
-     "coverage": 0.8632,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.8155,
-     "coverage": 0.8659,
+     "threshold": 0.8153,
+     "coverage": 0.8345,
      "risk": 0.0016
     },
     {
      "threshold": 0.815,
-     "coverage": 0.8673,
+     "coverage": 0.8358,
      "risk": 0.0016
     },
     {
-     "threshold": 0.8145,
-     "coverage": 0.8687,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.8144,
-     "coverage": 0.87,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.8143,
-     "coverage": 0.8714,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.8142,
-     "coverage": 0.8728,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.8141,
-     "coverage": 0.8741,
+     "threshold": 0.8149,
+     "coverage": 0.8386,
      "risk": 0.0016
     },
     {
      "threshold": 0.814,
-     "coverage": 0.8755,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.8138,
-     "coverage": 0.8769,
-     "risk": 0.0016
-    },
-    {
-     "threshold": 0.8136,
-     "coverage": 0.8782,
+     "coverage": 0.8399,
      "risk": 0.0016
     },
     {
      "threshold": 0.8129,
+     "coverage": 0.8413,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8122,
+     "coverage": 0.844,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8121,
+     "coverage": 0.8454,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8116,
+     "coverage": 0.8468,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8112,
+     "coverage": 0.8482,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.811,
+     "coverage": 0.8495,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8108,
+     "coverage": 0.8509,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8107,
+     "coverage": 0.8523,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8106,
+     "coverage": 0.8536,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8105,
+     "coverage": 0.855,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8103,
+     "coverage": 0.8577,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8091,
+     "coverage": 0.8591,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8088,
+     "coverage": 0.8605,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8087,
+     "coverage": 0.8618,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8085,
+     "coverage": 0.8632,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.808,
+     "coverage": 0.8646,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8079,
+     "coverage": 0.8659,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8078,
+     "coverage": 0.8673,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8076,
+     "coverage": 0.8687,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8066,
+     "coverage": 0.87,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.806,
+     "coverage": 0.8714,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8056,
+     "coverage": 0.8728,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8053,
+     "coverage": 0.8741,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8052,
+     "coverage": 0.8755,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8041,
+     "coverage": 0.8769,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8034,
+     "coverage": 0.8782,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.8033,
      "coverage": 0.881,
      "risk": 0.0016
     },
     {
-     "threshold": 0.8126,
+     "threshold": 0.8031,
+     "coverage": 0.8824,
+     "risk": 0.0016
+    },
+    {
+     "threshold": 0.803,
      "coverage": 0.8837,
      "risk": 0.0015
     },
     {
-     "threshold": 0.8123,
+     "threshold": 0.8028,
      "coverage": 0.8851,
      "risk": 0.0015
     },
     {
-     "threshold": 0.8121,
-     "coverage": 0.8878,
+     "threshold": 0.8024,
+     "coverage": 0.8865,
      "risk": 0.0015
     },
     {
-     "threshold": 0.812,
+     "threshold": 0.802,
+     "coverage": 0.8892,
+     "risk": 0.0015
+    },
+    {
+     "threshold": 0.8017,
      "coverage": 0.8906,
      "risk": 0.0015
     },
     {
-     "threshold": 0.8118,
-     "coverage": 0.8919,
-     "risk": 0.0015
-    },
-    {
-     "threshold": 0.8115,
+     "threshold": 0.8016,
      "coverage": 0.8933,
      "risk": 0.0015
     },
     {
-     "threshold": 0.8102,
+     "threshold": 0.8015,
      "coverage": 0.8947,
      "risk": 0.0015
     },
     {
-     "threshold": 0.8092,
+     "threshold": 0.8004,
      "coverage": 0.896,
      "risk": 0.0015
     },
     {
-     "threshold": 0.8085,
+     "threshold": 0.8001,
      "coverage": 0.8974,
      "risk": 0.0015
     },
     {
-     "threshold": 0.8079,
+     "threshold": 0.8,
      "coverage": 0.8988,
      "risk": 0.0015
     },
     {
-     "threshold": 0.8078,
+     "threshold": 0.7999,
      "coverage": 0.9001,
      "risk": 0.0015
     },
     {
-     "threshold": 0.8074,
+     "threshold": 0.7998,
      "coverage": 0.9015,
      "risk": 0.0015
     },
     {
-     "threshold": 0.806,
+     "threshold": 0.7968,
      "coverage": 0.9029,
      "risk": 0.0015
     },
     {
-     "threshold": 0.8056,
+     "threshold": 0.7967,
      "coverage": 0.9042,
      "risk": 0.0015
     },
     {
-     "threshold": 0.8052,
+     "threshold": 0.7959,
      "coverage": 0.9056,
      "risk": 0.0015
     },
     {
-     "threshold": 0.8046,
+     "threshold": 0.7953,
      "coverage": 0.907,
      "risk": 0.0015
     },
     {
-     "threshold": 0.8037,
-     "coverage": 0.9083,
-     "risk": 0.0015
-    },
-    {
-     "threshold": 0.8033,
-     "coverage": 0.9097,
-     "risk": 0.0015
-    },
-    {
-     "threshold": 0.8032,
+     "threshold": 0.7938,
      "coverage": 0.9111,
      "risk": 0.0015
     },
     {
-     "threshold": 0.803,
+     "threshold": 0.7932,
      "coverage": 0.9124,
      "risk": 0.0015
     },
     {
-     "threshold": 0.8025,
+     "threshold": 0.793,
      "coverage": 0.9138,
      "risk": 0.0015
     },
     {
-     "threshold": 0.8018,
+     "threshold": 0.7924,
      "coverage": 0.9152,
      "risk": 0.0015
     },
     {
-     "threshold": 0.801,
+     "threshold": 0.7922,
      "coverage": 0.9166,
      "risk": 0.0015
     },
     {
-     "threshold": 0.7999,
+     "threshold": 0.7914,
      "coverage": 0.9179,
      "risk": 0.0015
     },
     {
-     "threshold": 0.7996,
+     "threshold": 0.7893,
      "coverage": 0.9193,
      "risk": 0.0015
     },
     {
-     "threshold": 0.799,
+     "threshold": 0.7886,
      "coverage": 0.9207,
      "risk": 0.0015
     },
     {
-     "threshold": 0.7988,
+     "threshold": 0.7883,
      "coverage": 0.922,
      "risk": 0.0015
     },
     {
-     "threshold": 0.7971,
-     "coverage": 0.9234,
-     "risk": 0.0015
-    },
-    {
-     "threshold": 0.7967,
+     "threshold": 0.7882,
      "coverage": 0.9248,
      "risk": 0.0015
     },
     {
-     "threshold": 0.7965,
+     "threshold": 0.7878,
      "coverage": 0.9261,
      "risk": 0.0015
     },
     {
-     "threshold": 0.7937,
+     "threshold": 0.7877,
      "coverage": 0.9275,
      "risk": 0.0015
     },
     {
-     "threshold": 0.7933,
+     "threshold": 0.7872,
      "coverage": 0.9289,
      "risk": 0.0015
     },
     {
-     "threshold": 0.792,
+     "threshold": 0.787,
      "coverage": 0.9302,
      "risk": 0.0015
     },
     {
-     "threshold": 0.7885,
+     "threshold": 0.7866,
      "coverage": 0.9316,
      "risk": 0.0015
     },
     {
-     "threshold": 0.7877,
+     "threshold": 0.7854,
      "coverage": 0.933,
      "risk": 0.0015
     },
     {
-     "threshold": 0.7875,
+     "threshold": 0.7852,
      "coverage": 0.9343,
      "risk": 0.0015
     },
     {
-     "threshold": 0.7866,
+     "threshold": 0.7839,
      "coverage": 0.9357,
      "risk": 0.0015
     },
     {
-     "threshold": 0.7865,
+     "threshold": 0.7826,
      "coverage": 0.9371,
      "risk": 0.0015
     },
     {
-     "threshold": 0.7864,
+     "threshold": 0.7805,
      "coverage": 0.9384,
      "risk": 0.0015
     },
     {
-     "threshold": 0.7852,
+     "threshold": 0.778,
      "coverage": 0.9398,
      "risk": 0.0015
     },
     {
-     "threshold": 0.7833,
+     "threshold": 0.7746,
      "coverage": 0.9412,
      "risk": 0.0015
     },
     {
-     "threshold": 0.7831,
+     "threshold": 0.7729,
      "coverage": 0.9425,
      "risk": 0.0015
     },
     {
-     "threshold": 0.7825,
+     "threshold": 0.7728,
      "coverage": 0.9439,
      "risk": 0.0014
     },
     {
-     "threshold": 0.7822,
+     "threshold": 0.7694,
      "coverage": 0.9453,
      "risk": 0.0014
     },
     {
-     "threshold": 0.7758,
+     "threshold": 0.7684,
      "coverage": 0.9466,
      "risk": 0.0014
     },
     {
-     "threshold": 0.7746,
+     "threshold": 0.7655,
      "coverage": 0.948,
      "risk": 0.0014
     },
     {
-     "threshold": 0.7735,
+     "threshold": 0.763,
      "coverage": 0.9494,
      "risk": 0.0014
     },
     {
-     "threshold": 0.771,
+     "threshold": 0.7628,
      "coverage": 0.9508,
      "risk": 0.0014
     },
     {
-     "threshold": 0.7684,
+     "threshold": 0.7621,
      "coverage": 0.9521,
      "risk": 0.0014
     },
     {
-     "threshold": 0.7671,
-     "coverage": 0.9535,
-     "risk": 0.0014
-    },
-    {
-     "threshold": 0.763,
+     "threshold": 0.7613,
      "coverage": 0.9549,
      "risk": 0.0014
     },
     {
-     "threshold": 0.7518,
+     "threshold": 0.759,
      "coverage": 0.9562,
      "risk": 0.0014
     },
     {
-     "threshold": 0.7472,
+     "threshold": 0.7533,
      "coverage": 0.9576,
      "risk": 0.0014
     },
     {
-     "threshold": 0.7372,
+     "threshold": 0.7472,
      "coverage": 0.959,
      "risk": 0.0014
     },
     {
-     "threshold": 0.7204,
+     "threshold": 0.7372,
      "coverage": 0.9603,
      "risk": 0.0014
     },
     {
-     "threshold": 0.7176,
+     "threshold": 0.7221,
      "coverage": 0.9617,
      "risk": 0.0014
     },
     {
-     "threshold": 0.7144,
+     "threshold": 0.7204,
      "coverage": 0.9631,
      "risk": 0.0014
     },
     {
-     "threshold": 0.5799,
+     "threshold": 0.7127,
      "coverage": 0.9644,
-     "risk": 0.0028
+     "risk": 0.0014
     },
     {
-     "threshold": 0.5763,
+     "threshold": 0.5799,
      "coverage": 0.9658,
      "risk": 0.0028
     },
     {
-     "threshold": 0.5689,
+     "threshold": 0.5718,
      "coverage": 0.9672,
      "risk": 0.0028
     },
     {
-     "threshold": 0.567,
+     "threshold": 0.5658,
      "coverage": 0.9685,
      "risk": 0.0028
     },
     {
-     "threshold": 0.5658,
-     "coverage": 0.9699,
-     "risk": 0.0028
-    },
-    {
-     "threshold": 0.5633,
+     "threshold": 0.5558,
      "coverage": 0.9713,
      "risk": 0.0028
     },
     {
-     "threshold": 0.5605,
+     "threshold": 0.5493,
      "coverage": 0.9726,
      "risk": 0.0028
     },
     {
-     "threshold": 0.5558,
+     "threshold": 0.5432,
      "coverage": 0.974,
      "risk": 0.0028
     },
     {
-     "threshold": 0.5547,
+     "threshold": 0.5423,
      "coverage": 0.9754,
      "risk": 0.0028
     },
     {
-     "threshold": 0.5495,
+     "threshold": 0.5402,
      "coverage": 0.9767,
      "risk": 0.0028
     },
     {
-     "threshold": 0.5454,
+     "threshold": 0.5347,
      "coverage": 0.9781,
      "risk": 0.0028
     },
     {
-     "threshold": 0.5402,
+     "threshold": 0.5304,
      "coverage": 0.9795,
      "risk": 0.0028
     },
     {
-     "threshold": 0.5347,
+     "threshold": 0.5286,
      "coverage": 0.9808,
      "risk": 0.0028
     },
     {
-     "threshold": 0.5278,
+     "threshold": 0.526,
      "coverage": 0.9822,
      "risk": 0.0042
     },
     {
-     "threshold": 0.526,
+     "threshold": 0.5239,
      "coverage": 0.9836,
      "risk": 0.0056
     },
     {
-     "threshold": 0.5141,
+     "threshold": 0.5104,
      "coverage": 0.985,
      "risk": 0.0069
     },
@@ -992,7 +997,7 @@
      "risk": 0.0069
     },
     {
-     "threshold": 0.4794,
+     "threshold": 0.4805,
      "coverage": 0.9877,
      "risk": 0.0083
     },
@@ -1015,7 +1020,7 @@
   },
   "all": {
    "operating_point": {
-    "coverage": 0.9189,
+    "coverage": 0.92,
     "risk": 0.0
    },
    "curve": [
@@ -1315,877 +1320,897 @@
      "risk": 0.0
     },
     {
-     "threshold": 0.8353,
-     "coverage": 0.7567,
-     "risk": 0.0
-    },
-    {
      "threshold": 0.835,
-     "coverage": 0.7589,
+     "coverage": 0.7578,
      "risk": 0.0
     },
     {
      "threshold": 0.8349,
-     "coverage": 0.76,
+     "coverage": 0.7589,
      "risk": 0.0
     },
     {
      "threshold": 0.8348,
-     "coverage": 0.7622,
+     "coverage": 0.7611,
      "risk": 0.0
     },
     {
      "threshold": 0.8346,
-     "coverage": 0.7633,
+     "coverage": 0.7622,
      "risk": 0.0
     },
     {
      "threshold": 0.8345,
-     "coverage": 0.7644,
+     "coverage": 0.7633,
      "risk": 0.0
     },
     {
      "threshold": 0.8344,
-     "coverage": 0.7656,
+     "coverage": 0.7644,
      "risk": 0.0
     },
     {
      "threshold": 0.8343,
-     "coverage": 0.7667,
+     "coverage": 0.7656,
      "risk": 0.0
     },
     {
      "threshold": 0.8333,
-     "coverage": 0.7689,
+     "coverage": 0.7678,
      "risk": 0.0014
     },
     {
      "threshold": 0.8332,
-     "coverage": 0.7711,
+     "coverage": 0.77,
      "risk": 0.0014
     },
     {
      "threshold": 0.8331,
-     "coverage": 0.7733,
+     "coverage": 0.7722,
      "risk": 0.0014
     },
     {
      "threshold": 0.8329,
-     "coverage": 0.7744,
+     "coverage": 0.7733,
      "risk": 0.0014
     },
     {
      "threshold": 0.8328,
-     "coverage": 0.7756,
+     "coverage": 0.7744,
      "risk": 0.0014
     },
     {
      "threshold": 0.8323,
-     "coverage": 0.7767,
-     "risk": 0.0014
-    },
-    {
-     "threshold": 0.8318,
-     "coverage": 0.7778,
+     "coverage": 0.7756,
      "risk": 0.0014
     },
     {
      "threshold": 0.8317,
-     "coverage": 0.7789,
-     "risk": 0.0014
-    },
-    {
-     "threshold": 0.8311,
-     "coverage": 0.78,
-     "risk": 0.0014
-    },
-    {
-     "threshold": 0.8306,
-     "coverage": 0.7811,
-     "risk": 0.0014
-    },
-    {
-     "threshold": 0.8302,
-     "coverage": 0.7822,
+     "coverage": 0.7767,
      "risk": 0.0014
     },
     {
      "threshold": 0.8301,
-     "coverage": 0.7833,
+     "coverage": 0.7778,
      "risk": 0.0014
     },
     {
-     "threshold": 0.829,
-     "coverage": 0.7844,
+     "threshold": 0.8296,
+     "coverage": 0.7789,
      "risk": 0.0014
     },
     {
      "threshold": 0.8289,
-     "coverage": 0.7856,
+     "coverage": 0.78,
      "risk": 0.0014
     },
     {
-     "threshold": 0.8288,
-     "coverage": 0.7867,
+     "threshold": 0.8286,
+     "coverage": 0.7811,
      "risk": 0.0014
     },
     {
      "threshold": 0.8285,
-     "coverage": 0.7878,
-     "risk": 0.0014
-    },
-    {
-     "threshold": 0.8284,
-     "coverage": 0.7889,
+     "coverage": 0.7822,
      "risk": 0.0014
     },
     {
      "threshold": 0.8283,
-     "coverage": 0.79,
-     "risk": 0.0014
-    },
-    {
-     "threshold": 0.8282,
-     "coverage": 0.7911,
+     "coverage": 0.7833,
      "risk": 0.0014
     },
     {
      "threshold": 0.8276,
-     "coverage": 0.7922,
+     "coverage": 0.7844,
      "risk": 0.0014
     },
     {
-     "threshold": 0.8274,
-     "coverage": 0.7933,
+     "threshold": 0.8275,
+     "coverage": 0.7856,
      "risk": 0.0014
     },
     {
      "threshold": 0.8273,
-     "coverage": 0.7944,
+     "coverage": 0.7867,
      "risk": 0.0014
     },
     {
      "threshold": 0.8272,
-     "coverage": 0.7956,
-     "risk": 0.0014
-    },
-    {
-     "threshold": 0.8271,
-     "coverage": 0.7967,
+     "coverage": 0.7878,
      "risk": 0.0014
     },
     {
      "threshold": 0.827,
-     "coverage": 0.7989,
-     "risk": 0.0014
-    },
-    {
-     "threshold": 0.8269,
-     "coverage": 0.8011,
+     "coverage": 0.7889,
      "risk": 0.0014
     },
     {
      "threshold": 0.8267,
-     "coverage": 0.8022,
+     "coverage": 0.7911,
      "risk": 0.0014
     },
     {
      "threshold": 0.8265,
-     "coverage": 0.8033,
+     "coverage": 0.7922,
+     "risk": 0.0014
+    },
+    {
+     "threshold": 0.8258,
+     "coverage": 0.7933,
      "risk": 0.0014
     },
     {
      "threshold": 0.8254,
-     "coverage": 0.8044,
+     "coverage": 0.7944,
      "risk": 0.0014
     },
     {
-     "threshold": 0.8253,
-     "coverage": 0.8056,
-     "risk": 0.0014
-    },
-    {
-     "threshold": 0.8252,
-     "coverage": 0.8078,
+     "threshold": 0.8251,
+     "coverage": 0.7956,
      "risk": 0.0014
     },
     {
      "threshold": 0.8249,
-     "coverage": 0.8089,
-     "risk": 0.0014
-    },
-    {
-     "threshold": 0.8248,
-     "coverage": 0.81,
+     "coverage": 0.7967,
      "risk": 0.0014
     },
     {
      "threshold": 0.8247,
-     "coverage": 0.8111,
+     "coverage": 0.7978,
+     "risk": 0.0014
+    },
+    {
+     "threshold": 0.8245,
+     "coverage": 0.7989,
+     "risk": 0.0014
+    },
+    {
+     "threshold": 0.8241,
+     "coverage": 0.8,
      "risk": 0.0014
     },
     {
      "threshold": 0.8237,
-     "coverage": 0.8122,
+     "coverage": 0.8033,
      "risk": 0.0014
     },
     {
      "threshold": 0.8236,
-     "coverage": 0.8156,
+     "coverage": 0.8044,
      "risk": 0.0014
     },
     {
      "threshold": 0.8234,
-     "coverage": 0.8178,
+     "coverage": 0.8067,
+     "risk": 0.0014
+    },
+    {
+     "threshold": 0.8232,
+     "coverage": 0.8078,
      "risk": 0.0014
     },
     {
      "threshold": 0.8231,
-     "coverage": 0.8189,
+     "coverage": 0.8089,
+     "risk": 0.0014
+    },
+    {
+     "threshold": 0.823,
+     "coverage": 0.81,
      "risk": 0.0014
     },
     {
      "threshold": 0.8229,
-     "coverage": 0.8211,
+     "coverage": 0.8111,
      "risk": 0.0014
     },
     {
      "threshold": 0.8228,
-     "coverage": 0.8233,
-     "risk": 0.0013
+     "coverage": 0.8122,
+     "risk": 0.0014
     },
     {
      "threshold": 0.8227,
+     "coverage": 0.8133,
+     "risk": 0.0014
+    },
+    {
+     "threshold": 0.8225,
+     "coverage": 0.8144,
+     "risk": 0.0014
+    },
+    {
+     "threshold": 0.8224,
+     "coverage": 0.8156,
+     "risk": 0.0014
+    },
+    {
+     "threshold": 0.822,
+     "coverage": 0.8167,
+     "risk": 0.0014
+    },
+    {
+     "threshold": 0.8216,
+     "coverage": 0.8178,
+     "risk": 0.0014
+    },
+    {
+     "threshold": 0.821,
+     "coverage": 0.8189,
+     "risk": 0.0014
+    },
+    {
+     "threshold": 0.8202,
+     "coverage": 0.82,
+     "risk": 0.0014
+    },
+    {
+     "threshold": 0.8201,
+     "coverage": 0.8222,
+     "risk": 0.0014
+    },
+    {
+     "threshold": 0.82,
      "coverage": 0.8244,
      "risk": 0.0013
     },
     {
-     "threshold": 0.8225,
+     "threshold": 0.8197,
      "coverage": 0.8256,
      "risk": 0.0013
     },
     {
-     "threshold": 0.8224,
-     "coverage": 0.8267,
-     "risk": 0.0013
-    },
-    {
-     "threshold": 0.822,
-     "coverage": 0.8278,
-     "risk": 0.0013
-    },
-    {
-     "threshold": 0.8213,
+     "threshold": 0.8193,
      "coverage": 0.8289,
      "risk": 0.0013
     },
     {
-     "threshold": 0.821,
+     "threshold": 0.8189,
      "coverage": 0.83,
      "risk": 0.0013
     },
     {
-     "threshold": 0.8209,
+     "threshold": 0.8183,
      "coverage": 0.8311,
      "risk": 0.0013
     },
     {
-     "threshold": 0.8208,
-     "coverage": 0.8333,
-     "risk": 0.0013
-    },
-    {
-     "threshold": 0.8205,
-     "coverage": 0.8356,
-     "risk": 0.0013
-    },
-    {
-     "threshold": 0.8204,
-     "coverage": 0.8367,
-     "risk": 0.0013
-    },
-    {
-     "threshold": 0.8202,
-     "coverage": 0.8389,
-     "risk": 0.0013
-    },
-    {
-     "threshold": 0.8201,
-     "coverage": 0.8422,
-     "risk": 0.0013
-    },
-    {
-     "threshold": 0.82,
-     "coverage": 0.8444,
-     "risk": 0.0013
-    },
-    {
-     "threshold": 0.8197,
-     "coverage": 0.8456,
-     "risk": 0.0013
-    },
-    {
-     "threshold": 0.8193,
-     "coverage": 0.8478,
-     "risk": 0.0013
-    },
-    {
-     "threshold": 0.8192,
-     "coverage": 0.8489,
-     "risk": 0.0013
-    },
-    {
-     "threshold": 0.819,
-     "coverage": 0.85,
-     "risk": 0.0013
-    },
-    {
-     "threshold": 0.8187,
-     "coverage": 0.8522,
-     "risk": 0.0013
-    },
-    {
-     "threshold": 0.8185,
-     "coverage": 0.8544,
-     "risk": 0.0013
-    },
-    {
-     "threshold": 0.8182,
-     "coverage": 0.8556,
-     "risk": 0.0013
-    },
-    {
      "threshold": 0.8181,
-     "coverage": 0.8578,
+     "coverage": 0.8322,
      "risk": 0.0013
     },
     {
      "threshold": 0.818,
-     "coverage": 0.8589,
+     "coverage": 0.8333,
      "risk": 0.0013
     },
     {
      "threshold": 0.8179,
-     "coverage": 0.86,
-     "risk": 0.0013
-    },
-    {
-     "threshold": 0.8175,
-     "coverage": 0.8611,
+     "coverage": 0.8344,
      "risk": 0.0013
     },
     {
      "threshold": 0.8169,
-     "coverage": 0.8622,
+     "coverage": 0.8356,
      "risk": 0.0013
     },
     {
      "threshold": 0.8168,
-     "coverage": 0.8633,
+     "coverage": 0.8367,
      "risk": 0.0013
     },
     {
      "threshold": 0.8167,
-     "coverage": 0.8644,
+     "coverage": 0.8378,
      "risk": 0.0013
     },
     {
-     "threshold": 0.8159,
-     "coverage": 0.8656,
+     "threshold": 0.8165,
+     "coverage": 0.8389,
      "risk": 0.0013
     },
     {
-     "threshold": 0.8155,
-     "coverage": 0.8678,
+     "threshold": 0.8158,
+     "coverage": 0.84,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8156,
+     "coverage": 0.8411,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8153,
+     "coverage": 0.8422,
      "risk": 0.0013
     },
     {
      "threshold": 0.815,
-     "coverage": 0.8689,
+     "coverage": 0.8433,
      "risk": 0.0013
     },
     {
-     "threshold": 0.8145,
-     "coverage": 0.87,
-     "risk": 0.0013
-    },
-    {
-     "threshold": 0.8144,
-     "coverage": 0.8711,
-     "risk": 0.0013
-    },
-    {
-     "threshold": 0.8143,
-     "coverage": 0.8722,
-     "risk": 0.0013
-    },
-    {
-     "threshold": 0.8142,
-     "coverage": 0.8733,
-     "risk": 0.0013
-    },
-    {
-     "threshold": 0.8141,
-     "coverage": 0.8744,
+     "threshold": 0.8149,
+     "coverage": 0.8456,
      "risk": 0.0013
     },
     {
      "threshold": 0.814,
-     "coverage": 0.8756,
-     "risk": 0.0013
-    },
-    {
-     "threshold": 0.8138,
-     "coverage": 0.8767,
-     "risk": 0.0013
-    },
-    {
-     "threshold": 0.8136,
-     "coverage": 0.8778,
+     "coverage": 0.8467,
      "risk": 0.0013
     },
     {
      "threshold": 0.8129,
-     "coverage": 0.88,
+     "coverage": 0.8478,
      "risk": 0.0013
     },
     {
-     "threshold": 0.8126,
-     "coverage": 0.8822,
-     "risk": 0.0013
-    },
-    {
-     "threshold": 0.8123,
-     "coverage": 0.8833,
+     "threshold": 0.8122,
+     "coverage": 0.85,
      "risk": 0.0013
     },
     {
      "threshold": 0.8121,
-     "coverage": 0.8856,
+     "coverage": 0.8511,
      "risk": 0.0013
     },
     {
-     "threshold": 0.812,
+     "threshold": 0.8116,
+     "coverage": 0.8522,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8112,
+     "coverage": 0.8533,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.811,
+     "coverage": 0.8544,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8108,
+     "coverage": 0.8556,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8107,
+     "coverage": 0.8567,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8106,
+     "coverage": 0.8578,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8105,
+     "coverage": 0.8589,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8103,
+     "coverage": 0.8611,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8091,
+     "coverage": 0.8622,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8088,
+     "coverage": 0.8644,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8087,
+     "coverage": 0.8656,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8085,
+     "coverage": 0.8678,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8082,
+     "coverage": 0.8689,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.808,
+     "coverage": 0.87,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8079,
+     "coverage": 0.8722,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8078,
+     "coverage": 0.8733,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8076,
+     "coverage": 0.8744,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8066,
+     "coverage": 0.8756,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.806,
+     "coverage": 0.8767,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8056,
+     "coverage": 0.8778,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8053,
+     "coverage": 0.8789,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8052,
+     "coverage": 0.88,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8048,
+     "coverage": 0.8811,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8041,
+     "coverage": 0.8822,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8035,
+     "coverage": 0.8833,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8034,
+     "coverage": 0.8844,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8033,
+     "coverage": 0.8867,
+     "risk": 0.0013
+    },
+    {
+     "threshold": 0.8031,
      "coverage": 0.8878,
      "risk": 0.0013
     },
     {
-     "threshold": 0.8118,
+     "threshold": 0.803,
      "coverage": 0.8889,
      "risk": 0.0013
     },
     {
-     "threshold": 0.8115,
+     "threshold": 0.8028,
      "coverage": 0.89,
      "risk": 0.0012
     },
     {
-     "threshold": 0.8102,
+     "threshold": 0.8024,
      "coverage": 0.8911,
      "risk": 0.0012
     },
     {
-     "threshold": 0.8092,
+     "threshold": 0.8021,
      "coverage": 0.8922,
      "risk": 0.0012
     },
     {
-     "threshold": 0.8088,
-     "coverage": 0.8933,
+     "threshold": 0.802,
+     "coverage": 0.8944,
      "risk": 0.0012
     },
     {
-     "threshold": 0.8085,
+     "threshold": 0.8017,
      "coverage": 0.8956,
      "risk": 0.0012
     },
     {
-     "threshold": 0.8082,
-     "coverage": 0.8967,
+     "threshold": 0.8016,
+     "coverage": 0.8978,
      "risk": 0.0012
     },
     {
-     "threshold": 0.8079,
+     "threshold": 0.8015,
      "coverage": 0.8989,
      "risk": 0.0012
     },
     {
-     "threshold": 0.8078,
+     "threshold": 0.8004,
      "coverage": 0.9,
      "risk": 0.0012
     },
     {
-     "threshold": 0.8074,
+     "threshold": 0.8001,
      "coverage": 0.9011,
      "risk": 0.0012
     },
     {
-     "threshold": 0.806,
+     "threshold": 0.8,
      "coverage": 0.9022,
      "risk": 0.0012
     },
     {
-     "threshold": 0.8056,
+     "threshold": 0.7999,
      "coverage": 0.9033,
      "risk": 0.0012
     },
     {
-     "threshold": 0.8052,
+     "threshold": 0.7998,
      "coverage": 0.9044,
      "risk": 0.0012
     },
     {
-     "threshold": 0.8048,
+     "threshold": 0.799,
      "coverage": 0.9056,
      "risk": 0.0012
     },
     {
-     "threshold": 0.8046,
+     "threshold": 0.7968,
      "coverage": 0.9067,
      "risk": 0.0012
     },
     {
-     "threshold": 0.8037,
+     "threshold": 0.7967,
      "coverage": 0.9078,
      "risk": 0.0012
     },
     {
-     "threshold": 0.8035,
+     "threshold": 0.7959,
      "coverage": 0.9089,
      "risk": 0.0012
     },
     {
-     "threshold": 0.8033,
+     "threshold": 0.7953,
      "coverage": 0.91,
      "risk": 0.0012
     },
     {
-     "threshold": 0.8032,
+     "threshold": 0.7945,
      "coverage": 0.9111,
      "risk": 0.0012
     },
     {
-     "threshold": 0.803,
-     "coverage": 0.9122,
-     "risk": 0.0012
-    },
-    {
-     "threshold": 0.8025,
-     "coverage": 0.9133,
-     "risk": 0.0012
-    },
-    {
-     "threshold": 0.8021,
+     "threshold": 0.7938,
      "coverage": 0.9144,
      "risk": 0.0012
     },
     {
-     "threshold": 0.8018,
+     "threshold": 0.7932,
      "coverage": 0.9156,
      "risk": 0.0012
     },
     {
-     "threshold": 0.801,
+     "threshold": 0.793,
      "coverage": 0.9167,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7999,
+     "threshold": 0.7924,
      "coverage": 0.9178,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7996,
+     "threshold": 0.7922,
      "coverage": 0.9189,
      "risk": 0.0012
     },
     {
-     "threshold": 0.799,
+     "threshold": 0.7914,
+     "coverage": 0.92,
+     "risk": 0.0012
+    },
+    {
+     "threshold": 0.7893,
      "coverage": 0.9211,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7988,
+     "threshold": 0.7886,
      "coverage": 0.9222,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7971,
+     "threshold": 0.7883,
      "coverage": 0.9233,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7967,
-     "coverage": 0.9244,
-     "risk": 0.0012
-    },
-    {
-     "threshold": 0.7965,
+     "threshold": 0.7882,
      "coverage": 0.9256,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7945,
+     "threshold": 0.7878,
      "coverage": 0.9267,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7937,
+     "threshold": 0.7877,
      "coverage": 0.9278,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7933,
+     "threshold": 0.7872,
      "coverage": 0.9289,
      "risk": 0.0012
     },
     {
-     "threshold": 0.792,
+     "threshold": 0.787,
      "coverage": 0.93,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7885,
+     "threshold": 0.7866,
      "coverage": 0.9311,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7877,
+     "threshold": 0.7854,
      "coverage": 0.9322,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7875,
+     "threshold": 0.7852,
      "coverage": 0.9333,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7866,
+     "threshold": 0.7839,
      "coverage": 0.9344,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7865,
+     "threshold": 0.7826,
      "coverage": 0.9356,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7864,
+     "threshold": 0.7813,
      "coverage": 0.9367,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7852,
+     "threshold": 0.7805,
      "coverage": 0.9378,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7833,
+     "threshold": 0.778,
      "coverage": 0.9389,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7831,
+     "threshold": 0.7746,
      "coverage": 0.94,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7825,
+     "threshold": 0.7729,
      "coverage": 0.9411,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7822,
+     "threshold": 0.7728,
      "coverage": 0.9422,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7813,
+     "threshold": 0.7694,
      "coverage": 0.9433,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7758,
+     "threshold": 0.7684,
      "coverage": 0.9444,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7746,
+     "threshold": 0.7655,
      "coverage": 0.9456,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7735,
+     "threshold": 0.763,
      "coverage": 0.9467,
      "risk": 0.0012
     },
     {
-     "threshold": 0.771,
+     "threshold": 0.7628,
      "coverage": 0.9478,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7684,
+     "threshold": 0.7621,
      "coverage": 0.9489,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7671,
-     "coverage": 0.95,
-     "risk": 0.0012
-    },
-    {
-     "threshold": 0.763,
+     "threshold": 0.7613,
      "coverage": 0.9511,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7518,
+     "threshold": 0.759,
      "coverage": 0.9522,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7472,
+     "threshold": 0.7533,
      "coverage": 0.9533,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7402,
+     "threshold": 0.7472,
      "coverage": 0.9544,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7372,
+     "threshold": 0.7402,
      "coverage": 0.9556,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7204,
+     "threshold": 0.7372,
      "coverage": 0.9567,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7176,
+     "threshold": 0.7221,
      "coverage": 0.9578,
      "risk": 0.0012
     },
     {
-     "threshold": 0.7144,
+     "threshold": 0.7204,
      "coverage": 0.9589,
      "risk": 0.0012
     },
     {
-     "threshold": 0.6867,
+     "threshold": 0.7127,
      "coverage": 0.96,
      "risk": 0.0012
     },
     {
-     "threshold": 0.6852,
+     "threshold": 0.6867,
      "coverage": 0.9611,
      "risk": 0.0012
     },
     {
-     "threshold": 0.6844,
+     "threshold": 0.6852,
      "coverage": 0.9622,
      "risk": 0.0012
     },
     {
-     "threshold": 0.588,
+     "threshold": 0.6844,
      "coverage": 0.9633,
      "risk": 0.0012
     },
     {
-     "threshold": 0.5799,
+     "threshold": 0.588,
      "coverage": 0.9644,
-     "risk": 0.0023
+     "risk": 0.0012
     },
     {
-     "threshold": 0.5763,
+     "threshold": 0.5799,
      "coverage": 0.9656,
      "risk": 0.0023
     },
     {
-     "threshold": 0.5689,
+     "threshold": 0.5718,
      "coverage": 0.9667,
      "risk": 0.0023
     },
     {
-     "threshold": 0.567,
+     "threshold": 0.5658,
      "coverage": 0.9678,
      "risk": 0.0023
     },
     {
-     "threshold": 0.5658,
-     "coverage": 0.9689,
-     "risk": 0.0023
-    },
-    {
-     "threshold": 0.5633,
+     "threshold": 0.5558,
      "coverage": 0.97,
      "risk": 0.0023
     },
     {
-     "threshold": 0.5605,
+     "threshold": 0.5493,
      "coverage": 0.9711,
      "risk": 0.0023
     },
     {
-     "threshold": 0.5558,
+     "threshold": 0.5487,
      "coverage": 0.9722,
      "risk": 0.0023
     },
     {
-     "threshold": 0.5547,
+     "threshold": 0.5432,
      "coverage": 0.9733,
      "risk": 0.0023
     },
     {
-     "threshold": 0.5495,
+     "threshold": 0.5423,
      "coverage": 0.9744,
      "risk": 0.0023
     },
     {
-     "threshold": 0.5487,
+     "threshold": 0.5402,
      "coverage": 0.9756,
      "risk": 0.0023
     },
     {
-     "threshold": 0.5454,
+     "threshold": 0.5348,
      "coverage": 0.9767,
      "risk": 0.0023
     },
     {
-     "threshold": 0.5402,
+     "threshold": 0.5347,
      "coverage": 0.9778,
      "risk": 0.0023
     },
     {
-     "threshold": 0.5348,
+     "threshold": 0.5304,
      "coverage": 0.9789,
      "risk": 0.0023
     },
     {
-     "threshold": 0.5347,
+     "threshold": 0.53,
      "coverage": 0.98,
      "risk": 0.0023
     },
     {
-     "threshold": 0.53,
+     "threshold": 0.5286,
      "coverage": 0.9811,
      "risk": 0.0023
     },
     {
-     "threshold": 0.5278,
+     "threshold": 0.526,
      "coverage": 0.9822,
      "risk": 0.0034
     },
     {
-     "threshold": 0.526,
+     "threshold": 0.5239,
      "coverage": 0.9833,
      "risk": 0.0045
     },
     {
-     "threshold": 0.5141,
+     "threshold": 0.5104,
      "coverage": 0.9844,
      "risk": 0.0056
     },
@@ -2195,7 +2220,7 @@
      "risk": 0.0056
     },
     {
-     "threshold": 0.4794,
+     "threshold": 0.4805,
      "coverage": 0.9867,
      "risk": 0.0068
     },
@@ -15614,7 +15639,7 @@
  "ocr_rules_checked": {
   "present": {
    "operating_point": {
-    "coverage": 0.6689,
+    "coverage": 0.684,
     "risk": 0.0
    },
    "curve": [
@@ -17007,7 +17032,7 @@
   },
   "all": {
    "operating_point": {
-    "coverage": 0.5956,
+    "coverage": 0.6111,
     "risk": 0.0
    },
    "curve": [

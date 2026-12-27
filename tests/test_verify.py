@@ -324,6 +324,14 @@ def test_empty_unreadable_and_unparsed_readings():
     assert {f.status for f in nothing.fields.values()} == {Status.ABSTAIN}
 
 
+def test_names_that_differ_only_in_spacing_agree():
+    x = extraction(bill(), supplier_name=[("p1", "j p tarangi and bros"), ("p2", "jptarangi and bros")])
+    field = run(x).fields["supplier_name"]
+    assert (field.value, field.status, field.raw) == ("j p tarangi and bros", Status.ACCEPT, "j p tarangi and bros")
+    x = extraction(bill(), supplier_name=[("p1", "krishna and sons"), ("p2", "krishna sons")])
+    assert run(x).fields["supplier_name"].status == Status.REVIEW     # a lost "&" is not a lost space
+
+
 def test_garbled_text_counts_against_a_blank():
     x = extraction(bill(amount_in_words=None), confidence=0.98)
     assert run(x).fields["amount_in_words"].status == Status.ACCEPT

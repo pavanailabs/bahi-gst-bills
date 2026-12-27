@@ -11,7 +11,7 @@
 | total_mismatch | 2 | 2 (2) | 0 (0) | 2 (2) | 0 (0) | 2 (2) |
 | wrong_tax_type | 1 | 1 (1) | 0 (0) | 1 (1) | 0 (0) | 1 (1) |
 | All planted problems | 15 | 100.0% [78.2, 100.0]† | 13.3% | 86.7% [59.5, 98.3]† | 0.0% | 100.0% [78.2, 100.0]† |
-| Clean bills given a document-problem reason | 45 | 6.7% [1.4, 18.3]† | 0.0% | 35.6% [22.2, 48.9] | 0.0% | 35.6% [22.2, 48.9] |
+| Clean bills given a document-problem reason | 45 | 6.7% [1.4, 18.3]† | 0.0% | 35.6% [22.2, 48.9] | 0.0% | 33.3% [20.0, 46.7] |
 | Clean bills sent to a person | 45 | 31.1% [17.8, 44.4] | 2.2% | 100.0% [92.1, 100.0]† | 2.2% | 93.3% [81.7, 98.6]† |
 | Obscured fields held back | 2 | 2 | 2 | 2 | 0 | 2 |
 | Obscured fields accepted with a wrong value | 2 | 0 | 0 | 0 | 2 | 0 |

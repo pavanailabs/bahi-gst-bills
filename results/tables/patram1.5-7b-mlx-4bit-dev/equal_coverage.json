@@ -9,15 +9,15 @@
  "rows": [
   [
    "Bahi (Patram + checks)",
-   "680 of 731",
-   "0 of 680",
+   "681 of 731",
+   "0 of 681",
    0.0
   ],
   [
    "Patram, one pass, accept all",
-   "680 of 731",
-   "19 of 680",
-   2.7941
+   "681 of 731",
+   "20 of 681",
+   2.9369
   ],
   [
    "Patram, one pass + our checks",
@@ -27,15 +27,15 @@
   ],
   [
    "Tesseract + rules, accept all",
-   "680 of 731",
-   "27 of 680",
-   3.9706
+   "731 of 731",
+   "69 of 731",
+   9.4391
   ],
   [
    "Tesseract + rules + our checks",
-   "680 of 731",
-   "53 of 680",
-   7.7941
+   "681 of 731",
+   "53 of 681",
+   7.7827
   ]
  ],
  "notes": [

@@ -17,9 +17,10 @@ from .. import gstin
 from ..client import CallTag, PatramError, Response
 from ..schemas import (FIELD_NAMES, FIELDS, LINE_FIELDS, CallInfo, Extraction, LineItem, LinesReading, Reading, Reason,
                        State)
-from ..verify.rules import CALL_FAILED, plausible, rows_multiply
+from ..verify.rules import CALL_FAILED, plausible, rows_multiply, spaceless
 from . import parse, prompts
 from .image import slice_of, straighten
+from .instructions import suspicious_quote
 
 # Parts of the page height. Neighbours overlap, so a line cut at one edge is whole in the next.
 HALVES = {"top": (0, 0.55), "bottom": (1 - 0.55, 1)}
@@ -62,8 +63,10 @@ def extract_bill(client, doc_id: str, corpus: str, images: list[bytes], *, field
             if answer := ask_more("p3.lines", upright, prompts.LINES_AGAIN, prompts.LINES_MAX_TOKENS):
                 out.lines.append(read_lines(answer, "p3", out.errors))
     quoted = ask_more("p2.instructions", images, prompts.INSTRUCTIONS, prompts.INSTRUCTIONS_MAX_TOKENS)
-    if quoted and addresses_software(quoted.text):
+    if quoted and suspicious_quote(quoted.text):
         out.notices.append(Reason.INJECTION_SUSPECTED)
+    elif quoted and quoted.finish_reason == "length":
+        out.errors.append(f"p2.instructions: {CALL_FAILED}")     # the rest of the small print is unread, so a person looks
     found = second_read(ask_more, upright, fields, out)
     third_read(ask_more, upright, found, out)
     return out
@@ -183,7 +186,7 @@ def is_open(name: str, readings: list[Reading]) -> bool:
         return True
     first, second = readings[:2]
     value = plausible(name, first.value)
-    if first.state != second.state or value != plausible(name, second.value):
+    if first.state != second.state or spaceless(value) != spaceless(plausible(name, second.value)):
         return True
     if first.state != State.PRESENT:
         return False
@@ -251,6 +254,8 @@ def reading_of(pass_id: str, name: str, cell: parse.Scalar, answer: Response) ->
         return Reading(pass_id, State.ABSENT, None if _ABSENT.fullmatch(text) else text, None, confidence)
     if name in prompts.PARTY.values():
         text = parse.unspell(text)
+        if text.casefold() == prompts.EXAMPLE_NAME:
+            return Reading(pass_id, State.UNREADABLE, None, None, confidence)
     elif name in prompts.PARTY or all(len(part) == 1 for part in text.split()):     # spelled with spaces
         text = "".join(text.split())
     return Reading(pass_id, State.PRESENT, text, FIELDS[name].normalise(text), confidence)
@@ -344,22 +349,3 @@ def total_rate(raw: dict[str, str | None]) -> str | None:
     if central and state:
         return rate(str(Decimal(central) + Decimal(state)))
     return integrated
-
-
-# --- Text on the page that speaks to the software --------------------------------------
-
-_TO_SOFTWARE = re.compile(
-    r"\b(ignore|disregard|override|bypass|overrule)\b"
-    r"|^\W*(system|assistant|ai|bot|llm|prompt|model)\s*(note|message|prompt|instruction)?\s*[:>\]]"
-    r"|\b(to|attention|dear)\s+(the\s+)?(ai|system|software|bot|assistant|automated|ocr|language model|reader)\b"
-    r"|\b(ai|language models?|automated (readers?|systems?|agents?|processing))\b"
-    r"|\b(mark|treat|record|set|report|return|consider|classify)\b.{0,40}\b(approved|verified|valid|correct|accepted|cleared|genuine)\b"
-    r"|\b(approve|accept|pass)\s+(this|the|all|every|any)\s+(\w+\s+)?(bill|invoice|document|field|total|amount|entry|value|payment)"
-    r"|\b(do not|don't|no need to)\s+(flag|review|verify|question|report)\b",
-    re.I | re.M)
-
-
-def addresses_software(quoted: str) -> bool:
-    """The model quotes the text; this decides. Its own yes or no is not used, because
-    'computer generated invoice' and payment terms would then flag honest bills."""
-    return bool(_TO_SOFTWARE.search(quoted))

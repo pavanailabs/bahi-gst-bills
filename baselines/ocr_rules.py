@@ -11,7 +11,7 @@ from pathlib import Path
 
 from bahi import gstin
 from bahi.client import RAW_DIR
-from bahi.extract import addresses_software
+from bahi.extract.instructions import addresses_software
 from bahi.schemas import FIELD_NAMES, FIELDS, LINE_FIELDS, CallInfo, Extraction, LineItem, LinesReading, Reading, Reason, State
 
 from . import tesseract_ocr as T

@@ -10,7 +10,7 @@
    "documents": 60,
    "thresholds": {
     "class": 0.7684,
-    "text": 0.7518,
+    "text": 0.7533,
     "id": 0.8,
     "date": 0.7852,
     "amount": 0.7813,

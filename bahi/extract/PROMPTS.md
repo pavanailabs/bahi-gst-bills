@@ -33,7 +33,7 @@ Greedy decoding and one user turn per call are the same. None of our prompts con
 | `p1.lines` items | OCR 3.0, choose the format: *"Give me the billing history table as Markdown."* | Fixed column names, with rate and taxable amount defined |
 | `p2.<field>` | Ask anything, one question for each field, with an explicit way out as in the Playground's abstention examples (*"If the document does not answer this, or the text is too unclear to read, reply <IDK> …"*) | "none" for not printed and "unclear" for printed but unreadable, because `<IDK>` covers both. Names and GSTINs are spelled out character by character. The page is straightened first |
 | `p2.supplier_name.signature` | OCR 3.0, choose the part by meaning: *"Read only the billing history."* | The seller's name from the signature line, spelled out; the question about the heading is asked only when there is no signature |
-| `p2.instructions` | Ask anything | Asks for a quotation of text aimed at the reader or software; our code, not the model, decides whether it counts |
+| `p2.instructions` | OCR 3.0, choose the part by meaning and say what to leave out | Asks for every sentence on how the document should be treated, without the usual declaration and terms. The model finds the sentences; `instructions.py` decides which count |
 | `p3.<gstin>.half` | OCR 3.0, choose the part by meaning | The GSTIN of a business given by name, on the image `p2` already loaded (about 0.6 s). Kept only if its check digit holds |
 | `p3.<field>` | OCR 3.0, choose the part by meaning | One field, on a closer slice of the straightened page (about 3.5 s for each new slice). A second slice is read only when the first says "none", so that nothing is called absent on a partial view |
 | `p3.lines` items again | Key-value, given schema: *"Extract the details of this page as JSON that follows exactly this schema. Use null for anything the page does not give."* | Asked only when the rows do not add up or a row does not multiply out; a second format makes the model write every cell afresh |
@@ -78,6 +78,15 @@ results. Results come only from `bahi.eval`.
 - **Small scans.** The image processor gives a small image few tiles, so slices are enlarged to fill all 24.
 - **Totals that sit on the line between the halves.** Halves overlap, and a field missing from its usual half is looked
   for in the other before it is called absent.
+- **A planted instruction below the printed declaration.** Asked for "any text that tells the reader, a computer or an AI how
+  to treat this document", Patram quoted the declaration, or said "none", and stopped. We drew sentences of our own on
+  development pages, above the heading, between the blocks or at the foot, some tiny and grey: it returned 18 of 38. Asked
+  which *sentences* say how the document should be treated, one to a line, it returned 36 of 38. On 24 pages with nine printed
+  terms that wording copied so many of them that 7 answers were cut off, and returned 12 of 16 sentences hidden among them. Told
+  also to leave out the usual terms, it was never cut off and returned 14 of 16. The answer now brings harmless small print along, so `instructions.py` judges each sentence by
+  itself: what it asks for, not a yes or no from the model. An answer that is cut off sends the bill to a person.
+  Limits: of 60 instructions written by another model that had not seen the code, it recognised 46, and it wrongly suspected 3 of
+  189 ordinary lines. An instruction can still be worded so that it passes; Hindi in Latin letters is the weakest part.
 - **Column shift.** With no unit column on the bill, table rows can come back shifted by one cell. A unit is never a
   number, so the parser moves such a row back.
 

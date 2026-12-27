@@ -45,7 +45,7 @@ from .. import gstin
 from ..schemas import (CRITICAL_FIELDS, FIELDS, BillResult, Extraction, FieldResult, LineItem, LinesReading, Reading,
                        Reason, State, Status)
 from .rules import (CALL_FAILED, Issue, RulesConfig, check, plausible, rounding_unexplained, rows_multiply,
-                    support)
+                    spaceless, support)
 
 POLICY_PATH = Path(__file__).with_name("policy.json")
 
@@ -97,7 +97,10 @@ def _candidates(readings: list[Reading]) -> list[_Candidate]:
         if r.state == State.UNREADABLE or (r.state == State.PRESENT and r.value is None):
             continue
         value = r.value if r.state == State.PRESENT else None
-        found.setdefault((r.state, value), _Candidate(r.state, value, [])).readings.append(r)
+        same = found.setdefault((r.state, spaceless(value)), _Candidate(r.state, value, []))
+        same.readings.append(r)
+        if spaceless(value) != value:     # a name: spelled out it can lose a space, never gain one
+            same.value = max(same.value, value, key=lambda v: v.count(" "))
     return sorted(found.values(), key=lambda c: c.rank, reverse=True)
 
 
@@ -218,6 +221,7 @@ def _field(name: str, chosen: _Candidate | None, readings: list[Reading], identi
         accepted = confirmed and trust >= threshold and not any(i.hard for i in mine)
     value = chosen.value if chosen else None
     raws = chosen.readings if chosen else readings
+    raws = sorted(raws, key=lambda r: r.value != value)     # the text that gave this value, if there is one
     raw = next((r.raw for r in raws if r.raw is not None), None)
     # A blank mandatory field or missing GSTIN is a question for a person, with nothing to type.
     status = Status.ACCEPT if accepted else Status.REVIEW if value is not None or any(i.hard for i in mine) \

@@ -221,10 +221,10 @@ def unspell(text: str) -> str:
     back unchanged. For names only: in a date or a bill number the hyphens are part of it."""
     pieces = re.split(r"[-\s]+", text)
     if len(pieces) < 3 or sum(map(len, pieces)) > 1.5 * len(pieces):
-        return text
+        return re.sub(r"^M-s\b\.?(?= )", "M/s", text)
     if "-" not in text:
         return "".join(pieces)
-    words = " ".join(word.replace("-", "") for word in text.split())
+    words = " ".join(filter(None, (word.replace("-", "") for word in text.split())))
     return re.sub(r"^M\W?[i1l]?\W?s\b\.?(?= )", "M/s", words)     # the slash of "M/s" comes back as a letter
 
 
