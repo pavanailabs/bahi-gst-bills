@@ -23,3 +23,4 @@ __pycache__/
 .callcache/
 # Benchmark data is downloaded, never redistributed
 benchmarks/data/
+docs/writeup-draft.pdf

@@ -21,7 +21,7 @@ same documents and truth on a machine without the data, with `images` empty. It 
 sample, so that any seed works. No prompt or threshold was tuned on these documents and no model output was seen while writing the
 adapters. The label parsers were adapted to the formats in the test labels (wrapped amount in words, `*` price marks).
 We looked at three FATURA images and two CORD receipts to confirm that labels match the page. The GST checks are
-described below. No model or OCR has been run on the GST pages.
+described below. What was run on benchmark pages before the test run is listed in `docs/protocol.md`.
 
 ## Licences (checked 27 December 2026)
 
