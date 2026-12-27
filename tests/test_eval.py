@@ -252,7 +252,6 @@ def _tiny_png() -> bytes:
 
 
 PNG = _tiny_png()
-                    "1f15c4890000000d49444154789c6360000002000001e221bc330000000049454e44ae426082")
 
 
 def stub_call(self, images, prompt, max_tokens):
