@@ -26,6 +26,11 @@ def slice_of(page: bytes, top: float, bottom: float) -> bytes:
     return _png(crop)
 
 
+def turned(page: bytes, degrees: int) -> bytes:
+    """The page turned counter-clockwise by a multiple of 90 degrees, pixel for pixel."""
+    return _png(Image.open(io.BytesIO(page)).convert("RGB").rotate(degrees, expand=True))
+
+
 def straighten(page: bytes) -> bytes:
     """Turn a tilted page upright. On a tilted photo an amount stands level with the label
     of the next row, and Patram pairs the two. The first read keeps the page as it came."""

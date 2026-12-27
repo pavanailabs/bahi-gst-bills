@@ -50,6 +50,8 @@ class Scripted:
     def default(pass_id):
         if pass_id == "p1":
             return json.dumps({"values": GOOD, "not_on_page": [], "unclear": []}, ensure_ascii=False)
+        if pass_id.startswith("p1.upright"):
+            return "Yes"
         if pass_id == "p1.lines":
             return TABLE
         if pass_id == "p2.instructions":
@@ -71,6 +73,18 @@ def run(client, images=None, **kw):
     return extract_bill(client, "d1", "dev", [page()] if images is None else images, **kw)
 
 
+@pytest.mark.parametrize("says, sent", [
+    ({}, (200, 300)),
+    ({"p1.upright": "No", "p1.upright.0.90": "No", "p1.upright.0.270": "Yes"}, (300, 200)),
+    ({"p1.upright": "No", "p1.upright.0.90": "No", "p1.upright.0.270": "No", "p1.upright.0.180": "No"}, (200, 300)),
+])
+def test_a_page_is_turned_only_when_the_turned_copy_is_upright(says, sent):
+    client = Scripted(**says)
+    run(client)
+    first_read = client.images[client.tags.index("p1")][0]
+    assert Image.open(io.BytesIO(first_read)).size == sent
+
+
 def reading(ex, name, pass_id):
     return next(r for r in ex.readings[name] if r.pass_id == pass_id)
 
@@ -87,7 +101,7 @@ def test_clean_bill():
     assert (item.taxable_amount, item.gst_rate, item.unit) == (100000, "18", "pcs")
     assert ex.lines[0].pass_id == "p1" and ex.errors == [] and ex.notices == []
     single = accept_everything(ex, "patram_single_pass")
-    assert single.fields["invoice_number"].value == "KT/042" and single.seconds == 1.0
+    assert single.fields["invoice_number"].value == "KT/042" and single.seconds == 1.5     # with the question whether the page is upright
 
 
 @pytest.mark.parametrize("text", [

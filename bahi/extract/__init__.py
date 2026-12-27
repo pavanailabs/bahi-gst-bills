@@ -19,7 +19,7 @@ from ..schemas import (FIELD_NAMES, FIELDS, LINE_FIELDS, CallInfo, Extraction, L
                        State)
 from ..verify.rules import CALL_FAILED, plausible, rows_multiply, spaceless
 from . import parse, prompts
-from .image import slice_of, straighten
+from .image import slice_of, straighten, turned
 from .instructions import suspicious_quote
 
 # Parts of the page height. Neighbours overlap, so a line cut at one edge is whole in the next.
@@ -51,6 +51,7 @@ def extract_bill(client, doc_id: str, corpus: str, images: list[bytes], *, field
             out.errors.append(f"{pass_id}: {CALL_FAILED}")
             return None
 
+    images = right_way_up(ask_more, images)
     upright = [straighten(b) for b in images]
     if fields:
         answer = ask("p1", images, prompts.header(fields), prompts.P1_MAX_TOKENS)
@@ -69,6 +70,27 @@ def extract_bill(client, doc_id: str, corpus: str, images: list[bytes], *, field
         out.errors.append(f"p2.instructions: {CALL_FAILED}")     # the rest of the small print is unread, so a person looks
     found = second_read(ask_more, upright, fields, out)
     third_read(ask_more, upright, found, out)
+    return out
+
+
+def right_way_up(ask: Callable, images: list[bytes]) -> list[bytes]:
+    """Turn pages that were scanned sideways or upside down. The first question costs little, because the
+    next one reads the same page. A page is only turned if Patram says that the turned copy is upright."""
+    def upright(pass_id: str, pages: list[bytes]) -> bool | None:
+        answer = ask(pass_id, pages, prompts.RIGHT_WAY_UP, prompts.RIGHT_WAY_UP_MAX_TOKENS)
+        return None if answer is None else not answer.text.strip().lower().startswith("no")
+
+    if upright("p1.upright", images) is not False:
+        return images
+    out = list(images)
+    for i, page in enumerate(images):
+        if len(images) > 1 and upright(f"p1.upright.{i}", [page]) is not False:
+            continue
+        for degrees in (90, 270, 180):
+            copy = turned(page, degrees)
+            if upright(f"p1.upright.{i}.{degrees}", [copy]):
+                out[i] = copy
+                break
     return out
 
 

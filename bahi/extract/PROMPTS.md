@@ -56,6 +56,14 @@ results. Results come only from `bahi.eval`.
   its own: in ordinary words a letter can slip in or change ("Enterprinces", "Enterprines" for "Enterprises"), in the
   second and the third read alike. Only the first read, which does not spell, shows it. Such a name goes to review, but
   the value proposed there can be the wrong one.
+- **A lost "&".** Spelled out, "Krishna & Sons" came back as "Krishna Sons" on 10 of 10 validation pages of the public Indian GST
+  set, and once with the example's word in place of the sign ("Kite"). With "any & kept as &" in the prompt the sign was kept on
+  all of them. If the example name itself comes back, it counts as "cannot be read". Spelling can also lose a space ("J.P.
+  Tarangi" as "JPTarangi"), so names that differ only in spacing count as the same answer.
+- **Sideways and upside-down scans.** Patram still reads much of such a page, but less reliably. Asked "Is this page the right way
+  up for reading?" it was right on 32 of 32 pages (8 development bills, four ways up; 31 of 32 with 8-bit weights), but it could not say
+  which way a page was turned. So the page is turned step by step until Patram says yes, and stays as it is if it never does.
+  On an upright page this costs one short question about a page that the next question needs anyway.
 - **A character lost, doubled or swapped inside a GSTIN.** Same cure: written one by one, 25 of 32 were right against 20
   of 32. Agreement alone is not proof here either: two reads can swap the same two letters, and only the check digit
   shows it. A GSTIN that fails its check digit is therefore always read again, and the decision layer does not accept it.

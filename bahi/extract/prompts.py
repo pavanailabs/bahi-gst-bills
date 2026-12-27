@@ -6,6 +6,12 @@ the images, so a recorded run can be replayed without them.
 
 from __future__ import annotations
 
+# --- Before reading -----------------------------------------------------------------
+
+# Patram knows that a page is turned, but not which way: asked for the side, it said "right" for left and right alike.
+RIGHT_WAY_UP = "Is this page the right way up for reading? Reply yes or no."
+RIGHT_WAY_UP_MAX_TOKENS = 5
+
 # --- First read: one key-value extraction over the whole bill ---------------------
 
 P1_KEYS = {

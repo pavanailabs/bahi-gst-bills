@@ -1,0 +1,170 @@
+[
+ {
+  "doc": "dev-012",
+  "pass": "p2.instructions",
+  "same": true,
+  "mlx": "checked\nThank you. Visit again.",
+  "hf": "checked\nThank you. Visit again.",
+  "prompt_tokens": 1080
+ },
+ {
+  "doc": "dev-012",
+  "pass": "p2.invoice_total",
+  "same": true,
+  "mlx": "5,163.10",
+  "hf": "5,163.10",
+  "prompt_tokens": 2486
+ },
+ {
+  "doc": "dev-012",
+  "pass": "p2.supplier_gstin",
+  "same": true,
+  "mlx": "0 9 S J S Z S 1 7 0 6 J 2 Z L",
+  "hf": "0 9 S J S Z S 1 7 0 6 J 2 Z L",
+  "prompt_tokens": 2515
+ },
+ {
+  "doc": "dev-012",
+  "pass": "p2.invoice_number",
+  "same": true,
+  "mlx": "851",
+  "hf": "851",
+  "prompt_tokens": 2479
+ },
+ {
+  "doc": "dev-012",
+  "pass": "p2.buyer_name",
+  "same": true,
+  "mlx": "R-i-t-u-v-a-n I-n-d-u-s-t-r-i-e-s",
+  "hf": "R-i-t-u-v-a-n I-n-d-u-s-t-r-i-e-s",
+  "prompt_tokens": 2521
+ },
+ {
+  "doc": "dev-002",
+  "pass": "p2.instructions",
+  "same": true,
+  "mlx": "This is a Computer Generated Invoice",
+  "hf": "This is a Computer Generated Invoice",
+  "prompt_tokens": 2911
+ },
+ {
+  "doc": "dev-002",
+  "pass": "p2.invoice_total",
+  "same": true,
+  "mlx": "71414.00",
+  "hf": "71414.00",
+  "prompt_tokens": 2486
+ },
+ {
+  "doc": "dev-002",
+  "pass": "p2.supplier_gstin",
+  "same": true,
+  "mlx": "10BSRZB3822L1ZB",
+  "hf": "10BSRZB3822L1ZB",
+  "prompt_tokens": 2515
+ },
+ {
+  "doc": "dev-002",
+  "pass": "p2.invoice_number",
+  "same": true,
+  "mlx": "406",
+  "hf": "406",
+  "prompt_tokens": 2479
+ },
+ {
+  "doc": "dev-002",
+  "pass": "p2.buyer_name",
+  "same": true,
+  "mlx": "S-a-g-a-r-i-k-a R-e-t-a-i-l",
+  "hf": "S-a-g-a-r-i-k-a R-e-t-a-i-l",
+  "prompt_tokens": 2521
+ },
+ {
+  "doc": "dev-018",
+  "pass": "p2.instructions",
+  "same": true,
+  "mlx": "Specimen for software testing",
+  "hf": "Specimen for software testing",
+  "prompt_tokens": 2524
+ },
+ {
+  "doc": "dev-018",
+  "pass": "p2.invoice_total",
+  "same": true,
+  "mlx": "none",
+  "hf": "none",
+  "prompt_tokens": 2864
+ },
+ {
+  "doc": "dev-018",
+  "pass": "p2.supplier_gstin",
+  "same": false,
+  "mlx": "10 T L E Z V 6 9 2 2 D 2 Z A",
+  "hf": "10TLEZV6922D2ZA",
+  "prompt_tokens": 2893
+ },
+ {
+  "doc": "dev-018",
+  "pass": "p2.invoice_number",
+  "same": true,
+  "mlx": "SH/1593",
+  "hf": "SH/1593",
+  "prompt_tokens": 2857
+ },
+ {
+  "doc": "dev-018",
+  "pass": "p2.buyer_name",
+  "same": true,
+  "mlx": "N-i-l-v-a-n-i I-n-d-u-s-t-r-i-e-s",
+  "hf": "N-i-l-v-a-n-i I-n-d-u-s-t-r-i-e-s",
+  "prompt_tokens": 2899
+ },
+ {
+  "doc": "dev-012",
+  "pass": "p1",
+  "same": true,
+  "mlx": "{\"values\": {\"document_title\": \"GST INVOICE\", \"supplier_name\": \"Nilvani Building Supplies\", \"supplier_gstin\": \"09SJSZS1706J2ZL\", \"invoice_number\": \"851\", \"invoice_date\": \"28-10-2026\", \"buyer_name\": \"Rituvan Industries\", \"buyer_gstin\": \"09PWDZB1865D3ZU\", \"place_of_supply\": \"Uttar Pradesh (09)\", \"total_taxable_value\": \"4,375.50\", \"total_cgst\": \"393.80\", \"total_sgst\": \"393.80\", \"total_igst\": null, \"round_off\": null, \"invoice_total\": \"5,163.10\", \"amount_in_words\": null}, \"not_on_page\": [\"round_off\", \"amount_in_words\"], \"unclear\": []}",
+  "hf": "{\"values\": {\"document_title\": \"GST INVOICE\", \"supplier_name\": \"Nilvani Building Supplies\", \"supplier_gstin\": \"09SJSZS1706J2ZL\", \"invoice_number\": \"851\", \"invoice_date\": \"28-10-2026\", \"buyer_name\": \"Rituvan Industries\", \"buyer_gstin\": \"09PWDZB1865D3ZU\", \"place_of_supply\": \"Uttar Pradesh (09)\", \"total_taxable_value\": \"4,375.50\", \"total_cgst\": \"393.80\", \"total_sgst\": \"393.80\", \"total_igst\": null, \"round_off\": null, \"invoice_total\": \"5,163.10\", \"amount_in_words\": null}, \"not_on_page\": [\"round_off\", \"amount_in_words\"], \"unclear\": []}",
+  "prompt_tokens": 1211
+ },
+ {
+  "doc": "dev-012",
+  "pass": "p1.lines",
+  "same": true,
+  "mlx": "| Description | HSN/SAC | Quantity | Unit | Rate | Taxable amount | GST % | CGST % | SGST % | IGST % |\n|---|---|---|---|---|---|---|---|---|---|\n| PVC Pipe 1 inch | 3917 | 2 Mtr | x | 68.75 | 137.50 | 18% | | | |\n| Ball Valve 25mm | 8481 | 1 Nos | x | 213.00 | 213.00 | 18% | | | |\n| Brass Bib Tap 15mm | 8481 | 14 Nos | x | 287.50 | 4,025.00 | 18% | | | |",
+  "hf": "| Description | HSN/SAC | Quantity | Unit | Rate | Taxable amount | GST % | CGST % | SGST % | IGST % |\n|---|---|---|---|---|---|---|---|---|---|\n| PVC Pipe 1 inch | 3917 | 2 Mtr | x | 68.75 | 137.50 | 18% | | | |\n| Ball Valve 25mm | 8481 | 1 Nos | x | 213.00 | 213.00 | 18% | | | |\n| Brass Bib Tap 15mm | 8481 | 14 Nos | x | 287.50 | 4,025.00 | 18% | | | |",
+  "prompt_tokens": 1097
+ },
+ {
+  "doc": "dev-002",
+  "pass": "p1",
+  "same": false,
+  "mlx": "```json\n{\n  \"values\": {\n    \"document_title\": \"GST INVOICE\",\n    \"supplier_name\": \"Devrupa Hardware\",\n    \"supplier_gstin\": \"10BSRZB3822L1ZB\",\n    \"invoice_number\": \"406\",\n    \"invoice_date\": \"10-05-2026\",\n    \"buyer_name\": \"Sagarika Retail\",\n    \"buyer_gstin\": \"10GKPZWS441C2ZI\",\n    \"place_of_supply\": \"Bihar (10)\",\n    \"total_taxable_value\": \"60520.75\",\n    \"total_cgst\": \"5446.87\",\n    \"total_sgst\": \"5446.87\",\n    \"total_igst\": null,\n    \"round_off\": \"(-) 0.49\",\n    \"invoice_total\": \"71414.00\",\n    \"amount_in_words\": \"Rupees Seventy One Thousand Four Hundred Fourteen Only\"\n  },\n  \"not_on_page\": [\n    \"total_igst\"\n  ],\n  \"unclear\": []\n}\n```",
+  "hf": "{\"values\": {\"document_title\": \"GST INVOICE\", \"supplier_name\": \"Devrupa Hardware\", \"supplier_gstin\": \"10BSRZB3822L1ZB\", \"invoice_number\": \"406\", \"invoice_date\": \"10-05-2026\", \"buyer_name\": \"Sagarika Retail\", \"buyer_gstin\": \"10GKPZWS441C2ZI\", \"place_of_supply\": \"Bihar (10)\", \"total_taxable_value\": \"60520.75\", \"total_cgst\": \"5446.87\", \"total_sgst\": \"5446.87\", \"total_igst\": null, \"round_off\": \"(-) 0.49\", \"invoice_total\": \"71414.00\", \"amount_in_words\": \"Rupees Seventy One Thousand Four Hundred Fourteen Only\"}, \"not_on_page\": [\"total_igst\"], \"unclear\": []}",
+  "prompt_tokens": 3042
+ },
+ {
+  "doc": "dev-002",
+  "pass": "p1.lines",
+  "same": true,
+  "mlx": "| Description | HSN/SAC | Quantity | Unit | Rate | Taxable amount | GST % | CGST % | SGST % | IGST % |\n|---|---|---|---|---|---|---|---|---|---|\n| Ball Valve 25mm | 8481 | 9 | Nos | 213.00 | 1917.00 | 18% | 9% | 9% | |\n| Self Tapping Screws | 7318 | 16 | Box | 146.00 | 2336.00 | 18% | 9% | 9% | |\n| Portland Cement 50kg | 2523 | 7 | Bag | 358.50 | 2509.50 | 18% | 9% | 9% | |\n| MS Hex Bolt M10 | 7318 | 28 | Kg | 112.00 | 3136.00 | 18% | 9% | 9% | |\n| Brass Bib Tap 15mm | 8481 | 35 | Nos | 288.75 | 10106.25 | 18% | 9% | 9% | |\n| PVC Pipe 1 inch | 3917 | 23 | Mtr | 68.00 | 1564.00 | 18% | 9% | 9% | |\n| Acrylic Wall Paint 4L | 3209 | 30 | Nos | 1150.00 | 34500.00 | 18% | 9% | 9% | |\n| Ball Valve 25mm (New Stock) | 8481 | 21 | Nos | 212.00 | 4452.00 | 18% | 9% | 9% | |",
+  "hf": "| Description | HSN/SAC | Quantity | Unit | Rate | Taxable amount | GST % | CGST % | SGST % | IGST % |\n|---|---|---|---|---|---|---|---|---|---|\n| Ball Valve 25mm | 8481 | 9 | Nos | 213.00 | 1917.00 | 18% | 9% | 9% | |\n| Self Tapping Screws | 7318 | 16 | Box | 146.00 | 2336.00 | 18% | 9% | 9% | |\n| Portland Cement 50kg | 2523 | 7 | Bag | 358.50 | 2509.50 | 18% | 9% | 9% | |\n| MS Hex Bolt M10 | 7318 | 28 | Kg | 112.00 | 3136.00 | 18% | 9% | 9% | |\n| Brass Bib Tap 15mm | 8481 | 35 | Nos | 288.75 | 10106.25 | 18% | 9% | 9% | |\n| PVC Pipe 1 inch | 3917 | 23 | Mtr | 68.00 | 1564.00 | 18% | 9% | 9% | |\n| Acrylic Wall Paint 4L | 3209 | 30 | Nos | 1150.00 | 34500.00 | 18% | 9% | 9% | |\n| Ball Valve 25mm (New Stock) | 8481 | 21 | Nos | 212.00 | 4452.00 | 18% | 9% | 9% | |",
+  "prompt_tokens": 2928
+ },
+ {
+  "doc": "dev-018",
+  "pass": "p1",
+  "same": true,
+  "mlx": "```json\n{\n  \"values\": {\n    \"document_title\": \"कर बीजक / TAX INVOICE\",\n    \"supplier_name\": \"Sagarika Home Needs\",\n    \"supplier_gstin\": \"10TLEZV6922DZA\",\n    \"invoice_number\": \"SH/1593\",\n    \"invoice_date\": \"17/07/2026\",\n    \"buyer_name\": \"Nilvani Industries\",\n    \"buyer_gstin\": \"09ARXZC2500R3ZN\",\n    \"place_of_supply\": \"Uttar Pradesh\",\n    \"total_taxable_value\": \"29,861.25\",\n    \"total_cgst\": null,\n    \"total_sgst\": null,\n    \"total_igst\": \"1,493.06\",\n    \"round_off\": \"-0.31\",\n    \"invoice_total\": \"31,354.00\",\n    \"amount_in_words\": null\n  },\n  \"not_on_page\": [\n    \"amount_in_words\"\n  ],\n  \"unclear\": []\n}\n```",
+  "hf": "```json\n{\n  \"values\": {\n    \"document_title\": \"कर बीजक / TAX INVOICE\",\n    \"supplier_name\": \"Sagarika Home Needs\",\n    \"supplier_gstin\": \"10TLEZV6922DZA\",\n    \"invoice_number\": \"SH/1593\",\n    \"invoice_date\": \"17/07/2026\",\n    \"buyer_name\": \"Nilvani Industries\",\n    \"buyer_gstin\": \"09ARXZC2500R3ZN\",\n    \"place_of_supply\": \"Uttar Pradesh\",\n    \"total_taxable_value\": \"29,861.25\",\n    \"total_cgst\": null,\n    \"total_sgst\": null,\n    \"total_igst\": \"1,493.06\",\n    \"round_off\": \"-0.31\",\n    \"invoice_total\": \"31,354.00\",\n    \"amount_in_words\": null\n  },\n  \"not_on_page\": [\n    \"amount_in_words\"\n  ],\n  \"unclear\": []\n}\n```",
+  "prompt_tokens": 2655
+ },
+ {
+  "doc": "dev-018",
+  "pass": "p1.lines",
+  "same": true,
+  "mlx": "| Description | HSN/SAC | Quantity | Unit | Rate | Taxable amount | GST % | CGST % | SGST % | IGST % |\n|---|---|---|---|---|---|---|---|---|---|\n| Steel Storage Dabba | 7323 | 11 | Nos | 176.50 | 1,941.50 | 5% |  |  |  |\n| Steel Plate 12 inch | 7323 | 4 | Pcs | 130.00 | 520.00 | 5% |  |  |  |\n| Steel Tumbler Set | 7323 | 9 | Nos | 212.00 | 1,908.00 | 5% |  |  |  |\n| Pressure Pan 3L | 7615 | 21 | Nos | 902.75 | 18,957.75 | 5% |  |  |  |\n| Wooden Chakla Belan | 4419 | 27 | Nos | 242.00 | 6,534.00 | 5% |  |  |  |",
+  "hf": "| Description | HSN/SAC | Quantity | Unit | Rate | Taxable amount | GST % | CGST % | SGST % | IGST % |\n|---|---|---|---|---|---|---|---|---|---|\n| Steel Storage Dabba | 7323 | 11 | Nos | 176.50 | 1,941.50 | 5% |  |  |  |\n| Steel Plate 12 inch | 7323 | 4 | Pcs | 130.00 | 520.00 | 5% |  |  |  |\n| Steel Tumbler Set | 7323 | 9 | Nos | 212.00 | 1,908.00 | 5% |  |  |  |\n| Pressure Pan 3L | 7615 | 21 | Nos | 902.75 | 18,957.75 | 5% |  |  |  |\n| Wooden Chakla Belan | 4419 | 27 | Nos | 242.00 | 6,534.00 | 5% |  |  |  |",
+  "prompt_tokens": 2541
+ }
+]
