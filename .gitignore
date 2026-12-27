@@ -1,0 +1,25 @@
+# Third-party model weights and runtimes: never commit
+models/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local caches and runtime state
+.patram-runtime/
+.cache/
+*.log
+
+# Secrets
+.env
+*.token
+
+# macOS
+.DS_Store
+
+# Call cache for experiments; final runs are copied to results/raw and committed
+.callcache/
+# Benchmark data is downloaded, never redistributed
+benchmarks/data/
