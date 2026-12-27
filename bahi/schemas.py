@@ -215,6 +215,7 @@ class ManifestEntry:
     expected_reasons: list[Reason] = field(default_factory=list)  # any one of these on the bill counts as caught
     expected_flagged: list[str] = field(default_factory=list)     # fields that must not be auto-accepted
     held_out_layout: bool = False
+    severity: str = "none"       # none | mild | hard: how badly the page is degraded
     seed: int = 0
     note: str = ""
 

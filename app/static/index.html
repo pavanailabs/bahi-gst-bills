@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bahi: bills to purchase register</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header id="top">
+  <a href="#" class="brand">Bahi</a>
+  <span id="batch-name"></span>
+  <span id="demo" hidden>Demo mode: made-up readings, not your bills</span>
+  <span class="grow"></span>
+  <label id="who">Reviewer <input id="reviewer" size="12" maxlength="60" autocomplete="off"></label>
+  <nav id="tabs" hidden><button id="tab-review">Review</button><button id="tab-export">Export</button></nav>
+</header>
+<div id="alert" role="alert" hidden><span></span> <button id="retry">Try again</button></div>
+
+<main id="start" hidden>
+  <h1>New batch</h1>
+  <p>Purchase bills as photos, scans or PDFs. They are read on this laptop and stay on it.</p>
+  <form id="new-batch">
+    <label>Batch name <input id="name" required maxlength="80" placeholder="Client and month" autocomplete="off"></label>
+    <div id="drop">
+      <p>Drop files here, or</p>
+      <label class="button">Choose files<input id="files" type="file" multiple accept=".pdf,image/*" class="hidden-input"></label>
+      <label class="button">Choose a folder<input id="folder" type="file" webkitdirectory class="hidden-input"></label>
+      <p id="chosen">No files chosen</p>
+    </div>
+    <p id="start-error" class="error" role="alert"></p>
+    <button type="submit" class="primary">Read these bills</button>
+  </form>
+  <h2 id="earlier-title" hidden>Earlier batches</h2>
+  <ul id="earlier"></ul>
+</main>
+
+<main id="review" hidden>
+  <aside>
+    <div id="progress"><progress></progress><p></p></div>
+    <ol id="bills"></ol>
+  </aside>
+  <section id="viewer" aria-label="Page image">
+    <div id="view-tools">
+      <span id="pages"></span><span class="grow"></span>
+      <button id="zoom-out" aria-label="Zoom out">&minus;</button>
+      <button id="zoom-in" aria-label="Zoom in">+</button>
+      <button id="zoom-fit">Fit width</button>
+    </div>
+    <div id="stage" tabindex="0" aria-label="Drag or use arrow keys to move, plus and minus to zoom"><img id="page" alt="Bill page"></div>
+  </section>
+  <section id="panel" aria-label="What needs checking"></section>
+</main>
+
+<main id="export" hidden>
+  <h1>Purchase register</h1>
+  <div id="export-summary"></div>
+  <p class="downloads">
+    <a class="button primary" id="get-register">Download register (CSV)</a>
+    <a class="button" id="get-lines">Download line items (CSV)</a>
+  </p>
+  <div class="scroll"><table id="register"></table></div>
+</main>
+<p id="toast" role="status"></p>
+<script src="/static/app.js"></script>
+</body>
+</html>

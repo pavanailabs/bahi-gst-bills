@@ -13,6 +13,7 @@ dependencies = [
   "matplotlib>=3.10",
   "pypdfium2>=5",
   "flask>=3.1",
+  "opencv-python-headless>=4.12",
 ]
 
 [project.optional-dependencies]
@@ -32,7 +33,6 @@ serve = [
 # Rebuilding the synthetic bills (images are committed, so most people do not need this)
 gen = [
   "playwright>=1.50",
-  "opencv-python-headless>=4.12",
   "qrcode>=8",
 ]
 # Downloading the public benchmarks

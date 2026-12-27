@@ -39,7 +39,7 @@ class ReplayMiss(PatramError):
 @dataclass(frozen=True)
 class CallTag:
     """Names a call independently of image bytes, so a replay finds it on any platform."""
-    corpus: str      # dev | test | cord | sroie | demo
+    corpus: str      # dev | test | cord | fatura | demo
     doc_id: str
     pass_id: str     # unique within the document, e.g. "p1", "p2.top", "p3.invoice_total"
 

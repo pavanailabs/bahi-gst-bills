@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% import "_macros.html" as m with context %}
+{% block css %}
+.page { padding: 48px 56px 24px; font-size: 13.5px; }
+.top { text-align: center; border: 2px solid #222; padding: 10px; }
+.top .name { font-size: 24px; }
+.items th, .items td { padding: 6px 8px; }
+{% endblock %}
+{% block content %}
+<div class="title">{{ f('doc_type') }}</div>
+<div class="small" style="text-align:center">{{ x.composition_line }}</div>
+<div class="top">{{ m.seller() }}</div>
+<div class="row {{ 'rev' if s.swap_parties }}">{{ m.buyer() }}<div>{{ m.meta() }}</div></div>
+{{ m.items(rows, x.columns) }}
+{{ m.totals() }}
+{{ m.words() }}
+<div style="margin-top:30px">{{ m.sign() }}</div>
+{% endblock %}

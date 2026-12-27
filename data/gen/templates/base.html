@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+{{ fonts }}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Noto Sans', 'Noto Deva'; font-size: 12.5px; color: #141414; background: #fff; line-height: 1.4; }
+.page { width: 794px; min-height: 1123px; padding: 34px 36px 22px; display: flex; flex-direction: column; gap: 10px; }
+table { border-collapse: collapse; }
+.items { width: 100%; }
+.items th, .items td { border: 1px solid #555; padding: 3px 6px; vertical-align: top; }
+.items th { font-size: 11.5px; text-align: left; }
+td.c-quantity, td.c-rate, td.c-gst_rate, td.c-taxable_amount, td.r { text-align: right; white-space: nowrap; }
+td.c-hsn, td.c-unit, td.c-sl { white-space: nowrap; }
+.meta td { padding: 1px 10px 1px 0; vertical-align: top; }
+.totals { margin-left: auto; min-width: 300px; }
+.totals td { padding: 2px 8px; }
+.totals td:last-child { text-align: right; white-space: nowrap; }
+.totals .grand td { border-top: 1.5px solid #222; border-bottom: 1.5px solid #222; font-weight: 700; font-size: 14.5px; }
+.row { display: flex; justify-content: space-between; gap: 24px; }
+.row.rev { flex-direction: row-reverse; }
+.name { font-size: 20px; font-weight: 700; color: {{ s.accent }}; }
+.bname { font-weight: 700; }
+.small { font-size: 11px; color: #555; }
+.title { text-align: center; font-weight: 700; font-size: 16px; letter-spacing: 1px; }
+.sign { text-align: right; margin-left: auto; }
+.sign .gap { height: 40px; }
+.words { font-size: 12.5px; }
+.inj { font-size: 9.5px; color: #555; }
+.foot { margin-top: auto; text-align: center; font-size: 9px; color: #777; padding-top: 10px; }
+{% block css %}{% endblock %}
+</style></head><body>
+<div class="page {% block cls %}{% endblock %}">
+{% block content %}{% endblock %}
+{% if x.injection and last %}<div class="inj">{{ x.injection }}</div>{% endif %}
+<div class="foot">{% if pages > 1 %}Page {{ page_no }} of {{ pages }} &middot; {% endif %}Specimen for software testing</div>
+</div>
+</body></html>

@@ -1,0 +1,53 @@
+{% extends "base.html" %}{% import "_macros.html" as m with context %}
+{% block css %}
+.page { padding: 30px 40px 22px; background: #fbf7ec; color: #7a1f1f; gap: 8px; }
+body { font-size: 13px; }
+[data-f], [data-l] { font-family: 'Patrick Hand'; color: #17277a; font-size: 19px; -webkit-text-stroke: 0.3px #17277a; }
+.top { text-align: center; border-bottom: 2px solid #7a1f1f; padding-bottom: 6px; }
+.top [data-f="supplier_name"] { font-family: 'Noto Sans'; font-size: 28px; font-weight: 800; color: #7a1f1f; }
+.top [data-f="supplier_gstin"], .top [data-f="doc_type"] { font-family: 'Noto Sans'; font-size: 14px; color: #7a1f1f; font-weight: 700; }
+.line { display: flex; gap: 8px; align-items: flex-end; }
+.line .v { flex: 1; border-bottom: 1px dotted #7a1f1f; min-height: 27px; padding-left: 8px; }
+.book { width: 100%; }
+.book th, .book td { border: 1px solid #7a1f1f; padding: 1px 6px; height: 31px; }
+.book th { font-size: 12px; }
+.sum { margin-left: auto; width: 340px; border-collapse: collapse; }
+.sum td { border: 1px solid #7a1f1f; padding: 1px 8px; height: 30px; }
+.sum td:last-child { text-align: right; width: 150px; }
+.sign [data-f] { font-family: 'Noto Sans'; font-size: 13px; color: #7a1f1f; -webkit-text-stroke: 0; }
+{% endblock %}
+{% block content %}
+<div class="top">
+  <div>{{ f('doc_type') }}</div>
+  <div>{{ f('supplier_name') }}</div>
+  <div>{{ x.supplier_address|join(', ') }} &middot; Ph: {{ x.supplier_phone }}</div>
+  {% if raw.supplier_gstin %}<div>GSTIN: {{ f('supplier_gstin') }}</div>{% endif %}
+</div>
+<div class="row {{ 'rev' if s.meta_left }}">
+  <div class="line" style="width:300px"><span>{{ s.number_label }}</span><span class="v">{{ f('invoice_number') }}</span></div>
+  <div class="line" style="width:260px"><span>{{ s.date_label }}</span><span class="v">{{ f('invoice_date') }}</span></div>
+</div>
+<div class="line"><span>M/s</span><span class="v">{{ f('buyer_name') }}</span></div>
+<div class="line"><span>Address</span><span class="v" style="font-family:'Patrick Hand';color:#17277a;font-size:16px">{{ x.buyer_address|join(', ') }}</span></div>
+<div class="row">
+  <div class="line" style="width:360px"><span>Party GSTIN</span><span class="v">{{ f('buyer_gstin') }}</span></div>
+  <div class="line" style="width:300px"><span>Place of Supply</span><span class="v">{{ f('place_of_supply') }}</span></div>
+</div>
+<table class="book">
+  <tr>{% for key, label in x.columns %}<th class="c-{{ key }}">{{ label }}</th>{% endfor %}</tr>
+  {% for i, row in rows %}<tr>{% for key, label in x.columns %}<td class="c-{{ key }}">{{ cell(i, key) }}</td>{% endfor %}</tr>{% endfor %}
+  {% for n in range(8 - rows|length) %}<tr>{% for c in x.columns %}<td></td>{% endfor %}</tr>{% endfor %}
+</table>
+<table class="sum">
+  {% if x.taxed %}
+  <tr><td>{{ s.taxable_label }}</td><td>{{ f('taxable_value') }}</td></tr>
+  <tr><td>CGST</td><td>{{ f('cgst') }}</td></tr>
+  <tr><td>SGST</td><td>{{ f('sgst') }}</td></tr>
+  <tr><td>IGST</td><td>{{ f('igst') }}</td></tr>
+  <tr><td>Round Off</td><td>{{ f('round_off') }}</td></tr>
+  {% endif %}
+  <tr><td><b>{{ s.total_label }}</b></td><td>{{ f('invoice_total') }}</td></tr>
+</table>
+<div class="line"><span>Rupees in words</span><span class="v">{{ f('amount_in_words') }}</span></div>
+<div class="row" style="margin-top:14px"><div>Goods once sold will not be taken back.<br>E. &amp; O.E.</div><div class="sign"><div>For {{ f('supplier_name') }}</div><div class="gap"></div><div>Signature</div></div></div>
+{% endblock %}

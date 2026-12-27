@@ -14,7 +14,8 @@ MAX_PAGES = 3
 
 
 def load_pages(path: str | Path, dpi: int = 200) -> list[bytes]:
-    """Read an image or a PDF into page images. PNG and JPEG files pass through untouched."""
+    """Read an image or a PDF into upright page images. PNG and JPEG files that are
+    already upright pass through untouched, so evaluation bytes never change."""
     path = Path(path)
     if path.suffix.lower() == ".pdf":
         import pypdfium2
@@ -25,12 +26,16 @@ def load_pages(path: str | Path, dpi: int = 200) -> list[bytes]:
         return [_png(page.render(scale=dpi / 72).to_pil()) for page in pdf]
     if path.suffix.lower() not in IMAGE_SUFFIXES:
         raise ValueError(f"{path.name} is not an image or a PDF")
-    data = path.read_bytes()
-    if data[:4] == b"\x89PNG" or data[:2] == b"\xff\xd8":
-        return [data]
-    from PIL import Image
+    from PIL import Image, ImageOps, ImageSequence
 
-    return [_png(Image.open(io.BytesIO(data)))]
+    data = path.read_bytes()
+    image = Image.open(io.BytesIO(data))
+    if image.format in ("PNG", "JPEG") and image.getexif().get(0x0112, 1) == 1:
+        return [data]
+    frames = getattr(image, "n_frames", 1)
+    if frames > MAX_PAGES:
+        raise ValueError(f"{path.name} has {frames} pages; the limit is {MAX_PAGES}")
+    return [_png(ImageOps.exif_transpose(f)) for f in ImageSequence.Iterator(image)]   # phones store photos sideways
 
 
 def _png(image) -> bytes:
@@ -50,12 +55,14 @@ def run_bill(client, doc_id: str, corpus: str, images: list[bytes], *, fields=FI
 
 
 def accept_everything(extraction: Extraction, system: str, pass_id: str = "p1") -> BillResult:
-    """Baseline: take one pass at its word, with no checks and no review."""
+    """Baseline: take one pass at its word, with no checks and no review. Where the
+    model itself says it cannot read a value, that is an abstention, not an answer."""
     fields = {}
     for name, readings in extraction.readings.items():
         r = next((r for r in readings if r.pass_id == pass_id), None)
         value = r.value if r and r.state == State.PRESENT else None
-        fields[name] = FieldResult(value, Status.ACCEPT, [], r.confidence or 0.0 if r else 0.0, r.raw if r else None)
+        status = Status.ABSTAIN if r and r.state == State.UNREADABLE else Status.ACCEPT
+        fields[name] = FieldResult(value, status, [], r.confidence or 0.0 if r else 0.0, r.raw if r else None)
     items: list[LineItem] = next((x.items for x in extraction.lines if x.pass_id == pass_id), [])
     seconds = sum(c.latency_s for c in extraction.calls if c.pass_id.split(".")[0] == pass_id)
     return BillResult(extraction.doc_id, extraction.corpus, system, extraction.model_id, fields, items,

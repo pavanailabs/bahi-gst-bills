@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% import "_macros.html" as m with context %}
+{% block css %}
+.head { border-bottom: 2.5px solid {{ s.accent }}; padding-bottom: 8px; }
+.box { border: 1px solid #555; padding: 8px 10px; }
+.items th { background: #ececec; }
+{% endblock %}
+{% block content %}
+<div class="title">{{ f('doc_type') }}</div>
+<div class="row head {{ 'rev' if s.swap_parties }}">{{ m.seller() }}{% if page_no == 1 %}<div>{{ m.meta() }}</div>{% endif %}</div>
+{% if page_no == 1 %}<div class="box">{{ m.buyer() }}</div>{% else %}<div class="small">Items continued from page 1</div>{% endif %}
+{{ m.items(rows, x.columns) }}
+{% if last %}
+{{ m.totals() }}
+{{ m.words() }}
+<div class="row"><div class="small">Goods once sold will not be taken back.<br>Subject to local jurisdiction.</div>{{ m.sign() }}</div>
+{% else %}<div class="small" style="text-align:right">Continued on next page</div>{% endif %}
+{% endblock %}

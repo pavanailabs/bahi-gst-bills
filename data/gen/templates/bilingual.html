@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% import "_macros.html" as m with context %}
+{% block css %}
+.head { text-align: center; border-bottom: 3px double {{ s.accent }}; padding-bottom: 8px; }
+.head .party { text-align: center; }
+.name { font-size: 23px; }
+.items th { background: #f1eadc; }
+{% endblock %}
+{% block content %}
+{% set hindi = {'DELIVERY CHALLAN': 'डिलीवरी चालान', 'QUOTATION': 'कोटेशन', 'PROFORMA INVOICE': 'प्रोफार्मा', 'INVOICE': 'बीजक'}.get(raw.doc_type, 'कर बीजक') %}
+<div class="title">{{ hindi }} / {{ f('doc_type') }}</div>
+<div class="head">{{ m.seller() }}<div class="small">थोक एवं खुदरा विक्रेता &middot; Wholesale and Retail</div></div>
+{% if page_no == 1 %}
+<div class="row {{ 'rev' if s.meta_left }}">{{ m.buyer() }}
+<table class="meta">
+  <tr><td>{{ 'संख्या' if raw.doc_type in ('DELIVERY CHALLAN', 'QUOTATION', 'PROFORMA INVOICE') else 'बीजक संख्या' }} / {{ s.number_label }}</td><td><b>{{ f('invoice_number') }}</b></td></tr>
+  <tr><td>दिनांक / {{ s.date_label }}</td><td><b>{{ f('invoice_date') }}</b></td></tr>
+  {% if raw.place_of_supply %}<tr><td>आपूर्ति स्थान / {{ s.pos_label }}</td><td>{{ f('place_of_supply') }}</td></tr>{% endif %}
+</table></div>
+{% endif %}
+{{ m.items(rows, x.columns) }}
+{% if last %}
+{{ m.totals() }}
+{{ m.words() }}
+<div class="row"><div class="small">धन्यवाद &middot; Thank you for your business</div>{{ m.sign() }}</div>
+{% else %}<div class="small" style="text-align:right">अगले पृष्ठ पर जारी / Continued</div>{% endif %}
+{% endblock %}

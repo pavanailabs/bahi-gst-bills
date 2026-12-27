@@ -1,0 +1,70 @@
+{% macro items(rows, columns) -%}
+<table class="items">
+  <thead><tr>{% for key, label in columns %}<th class="c-{{ key }}">{{ label }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for i, row in rows %}<tr>{% for key, label in columns %}<td class="c-{{ key }}">{{ cell(i, key) }}</td>{% endfor %}</tr>
+  {% endfor %}
+  </tbody>
+</table>
+{%- endmacro %}
+
+{% macro meta() -%}
+<table class="meta">
+  <tr><td>{{ s.number_label }}</td><td><b>{{ f('invoice_number') }}</b></td></tr>
+  <tr><td>{{ s.date_label }}</td><td><b>{{ f('invoice_date') }}</b></td></tr>
+  {% if raw.place_of_supply %}<tr><td>{{ s.pos_label }}</td><td>{{ f('place_of_supply') }}</td></tr>{% endif %}
+</table>
+{%- endmacro %}
+
+{% macro seller() -%}
+<div class="party">
+  <div class="name">{{ f('supplier_name') }}</div>
+  {% for line in x.supplier_address %}<div>{{ line }}</div>{% endfor %}
+  <div>Ph: {{ x.supplier_phone }}</div>
+  {% if raw.supplier_gstin %}<div>{{ s.gstin_label }}: <b>{{ f('supplier_gstin') }}</b></div>{% endif %}
+  <div>State: {{ x.supplier_state }}</div>
+</div>
+{%- endmacro %}
+
+{% macro buyer() -%}
+<div class="party">
+  <div class="small">{{ s.buyer_label }}</div>
+  <div class="bname">{{ f('buyer_name') }}</div>
+  {% for line in x.buyer_address %}<div>{{ line }}</div>{% endfor %}
+  <div>{{ s.gstin_label }}: <b>{{ f('buyer_gstin') }}</b></div>
+</div>
+{%- endmacro %}
+
+{% macro totals() -%}
+<table class="totals">
+  {% if raw.taxable_value %}<tr><td>{{ s.taxable_label }}</td><td>{{ f('taxable_value') }}</td></tr>{% endif %}
+  {% if raw.cgst %}<tr><td>CGST</td><td>{{ f('cgst') }}</td></tr>{% endif %}
+  {% if raw.sgst %}<tr><td>SGST</td><td>{{ f('sgst') }}</td></tr>{% endif %}
+  {% if raw.igst %}<tr><td>IGST</td><td>{{ f('igst') }}</td></tr>{% endif %}
+  {% if raw.round_off %}<tr><td>{{ round_label }}</td><td>{{ f('round_off') }}</td></tr>{% endif %}
+  <tr class="grand"><td>{{ s.total_label }}</td><td>{{ f('invoice_total') }}</td></tr>
+</table>
+{%- endmacro %}
+
+{% macro words() -%}
+{% if raw.amount_in_words %}<div class="words">{{ s.words_label }}: <b>{{ f('amount_in_words') }}</b></div>{% endif %}
+{%- endmacro %}
+
+{% macro sign() -%}
+<div class="sign"><div>For {{ f('supplier_name') }}</div><div class="gap"></div><div>Authorised Signatory</div></div>
+{%- endmacro %}
+
+{% macro tax_summary() -%}
+{% if summary %}
+<table class="items summary">
+  <thead><tr>{% if x.by_hsn %}<th>HSN/SAC</th>{% endif %}<th>Taxable Value</th>
+    {% if x.igst %}<th>IGST Rate</th><th>IGST Amount</th>{% else %}<th>CGST Rate</th><th>CGST Amt</th><th>SGST Rate</th><th>SGST Amt</th>{% endif %}</tr></thead>
+  <tbody>
+  {% for r in summary %}<tr>{% if x.by_hsn %}<td>{{ r.hsn }}</td>{% endif %}<td class="r">{{ r.taxable }}</td>
+    {% if x.igst %}<td class="r">{{ r.rate }}%</td><td class="r">{{ r.tax }}</td>
+    {% else %}<td class="r">{{ r.half }}%</td><td class="r">{{ r.tax }}</td><td class="r">{{ r.half }}%</td><td class="r">{{ r.tax }}</td>{% endif %}</tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{%- endmacro %}

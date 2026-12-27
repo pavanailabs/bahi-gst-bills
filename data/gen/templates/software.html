@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% import "_macros.html" as m with context %}
+{% block css %}
+body { font-size: 11.5px; }
+.frame { border: 1px solid #333; }
+.cells { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #333; }
+.cells.rev > :first-child { order: 2; border-left: 1px solid #333; border-right: 0; }
+.cells > :first-child { border-right: 1px solid #333; }
+.cells .cell { padding: 6px 8px; }
+.sep { border-top: 1px solid #333; margin: 6px -8px; }
+.items th, .items td { border-color: #333; padding: 2px 5px; }
+.meta td { border-bottom: 1px solid #bbb; min-height: 18px; }
+.meta { width: 100%; }
+.name { font-size: 14px; color: #111; }
+{% endblock %}
+{% block content %}
+<div class="title">{{ f('doc_type') }}</div>
+<div class="frame">
+  <div class="cells {{ 'rev' if s.swap_parties }}">
+    <div class="cell">{{ m.seller() }}{% if page_no == 1 %}<div class="sep"></div>{{ m.buyer() }}{% endif %}</div>
+    <div class="cell">{% if page_no == 1 %}{{ m.meta() }}
+      <table class="meta"><tr><td>Delivery Note</td><td></td></tr><tr><td>Mode/Terms of Payment</td><td>Credit</td></tr>
+      <tr><td>Dispatched through</td><td>Road</td></tr></table>{% else %}Continued from page 1{% endif %}</div>
+  </div>
+  {{ m.items(rows, x.columns) }}
+  {% if last %}<div style="padding:6px 0">{{ m.totals() }}</div>{% endif %}
+</div>
+{% if last %}
+{{ m.words() }}
+{{ m.tax_summary() }}
+<div class="row"><div class="small">Declaration: We declare that this invoice shows the actual price of the goods<br>described and that all particulars are true and correct.<br>E. &amp; O.E.</div>{{ m.sign() }}</div>
+<div class="small" style="text-align:center">This is a Computer Generated Invoice</div>
+{% else %}<div class="small" style="text-align:right">Continued to page 2</div>{% endif %}
+{% endblock %}

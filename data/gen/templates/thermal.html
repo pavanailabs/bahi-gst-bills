@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% import "_macros.html" as m with context %}
+{% block css %}
+body { font-family: 'Noto Mono', 'Noto Deva'; font-size: 13px; }
+.page { width: 420px; min-height: 0; padding: 18px 16px; gap: 7px; }
+.c { text-align: center; }
+.name { font-size: 17px; color: #111; text-align: center; }
+.party { text-align: center; }
+hr { border: 0; border-top: 1px dashed #333; }
+.it .d { font-weight: 600; }
+.it .n { display: flex; justify-content: space-between; gap: 8px; }
+.totals { width: 100%; min-width: 0; }
+.totals td { padding: 1px 0; }
+{% endblock %}
+{% block content %}
+<div class="c"><b>{{ f('doc_type') }}</b></div>
+{{ m.seller() }}
+<hr>
+{{ m.meta() }}
+<div>{{ s.buyer_label }}: {{ f('buyer_name') }}</div>
+<div>{{ s.gstin_label }}: {{ f('buyer_gstin') }}</div>
+<hr>
+<div class="n small">ITEM / HSN &nbsp; QTY x RATE{% if x.taxed %} &nbsp; GST{% endif %} &nbsp; AMOUNT</div>
+{% for i, row in rows %}<div class="it"><div class="d">{{ cell(i, 'description') }}</div>
+<div class="n"><span>{{ cell(i, 'hsn') }}</span><span>{{ cell(i, 'quantity') }} {{ cell(i, 'unit') }} x {{ cell(i, 'rate') }}</span>{% if x.taxed %}<span>{{ cell(i, 'gst_rate') }}</span>{% endif %}<span>{{ cell(i, 'taxable_amount') }}</span></div></div>
+{% endfor %}
+<hr>
+{{ m.totals() }}
+{{ m.words() }}
+<hr>
+<div class="c">Thank you. Visit again.</div>
+{% endblock %}

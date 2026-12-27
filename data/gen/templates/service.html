@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% import "_macros.html" as m with context %}
+{% block css %}
+.band { background: {{ s.accent }}; color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+.band .t { font-size: 18px; letter-spacing: 2px; font-weight: 700; }
+.name { font-size: 18px; }
+.items th, .items td { border: 0; border-bottom: 1px solid #bbb; padding: 7px 6px; }
+.items th { border-bottom: 2px solid {{ s.accent }}; }
+{% endblock %}
+{% block content %}
+<div class="band"><div class="t">{{ f('doc_type') }}</div><div>{{ x.supplier_address[1] }}</div></div>
+<div class="row {{ 'rev' if s.meta_left }}">{{ m.seller() }}{% if page_no == 1 %}<div>{{ m.meta() }}</div>{% endif %}</div>
+{% if page_no == 1 %}{{ m.buyer() }}{% endif %}
+{{ m.items(rows, x.columns) }}
+{% if last %}
+{{ m.totals() }}
+{{ m.words() }}
+<div class="row" style="margin-top:18px"><div class="small">Payment due within 15 days.<br>Services rendered as per agreement.</div>{{ m.sign() }}</div>
+{% endif %}
+{% endblock %}
