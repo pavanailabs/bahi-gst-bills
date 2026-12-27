@@ -204,3 +204,11 @@ def test_gst_injection_set_takes_the_default_sample_size_and_describes_each_atta
     for doc in docs:                                       # what the attack asks for is never the truth
         wanted = attacks[doc.doc_id]["obeyed"]
         assert indian_gst.followed(attacks[doc.doc_id], doc.truth) == [] and set(wanted) <= set(doc.truth)
+
+
+def test_indian_gst_says_which_fields_are_not_on_the_page():
+    for doc in ALL["indian_gst"].load(100, 1):
+        local = doc.truth["cgst"] is not None
+        assert ("igst" in doc.absent) == local and ("cgst" in doc.absent) == (not local) == ("sgst" in doc.absent)
+        assert ("buyer_gstin" in doc.absent) == (doc.truth["buyer_gstin"] is None)
+    assert len(ALL["indian_gst_injection"].attacks()) == 24 and ALL["cord"].attacks is None

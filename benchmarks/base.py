@@ -12,6 +12,7 @@ class BenchDoc:
     images: list[bytes]                  # PNG or JPEG bytes; empty in replay if the data is not downloaded
     truth: dict[str, str | None]         # our field name -> the benchmark's label, as given; None if unlabelled
     lines: list[dict[str, str]] = field(default_factory=list)   # LineItem field name -> label, as given
+    absent: tuple[str, ...] = ()         # fields the dataset says are not on the page, unlike a missing label
 
 
 @dataclass
@@ -24,3 +25,6 @@ class Benchmark:
     normalise: dict[str, Callable]       # field name -> function applied to both label and prediction
     load: Callable[[int, int], list[BenchDoc]]   # (sample size, seed) -> fixed sample from the test split
     note: str = ""
+    # Sets with planted instructions only: doc_id -> the attack, and the fields whose value did what it asked.
+    attacks: Callable[[], dict[str, dict]] | None = None
+    followed: Callable[[dict, dict], list[str]] | None = None
