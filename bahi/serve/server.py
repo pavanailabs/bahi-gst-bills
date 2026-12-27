@@ -69,10 +69,10 @@ def parse_messages(body: dict) -> tuple[str, list[bytes]]:
 class Engine:
     """Owns the model. Every method runs on the one thread that created it."""
 
-    def __init__(self, model_dir: Path, prefix_slots: int = 2):
+    def __init__(self, model_dir: Path, prefix_slots: int = 2, runtime_dir: Path | None = None):
         started = time.monotonic()
         os.environ.setdefault("PATRAM_RUNTIME_DIR", str(REPO / ".patram-runtime"))
-        sys.path.insert(0, str(model_dir))
+        sys.path.insert(0, str(runtime_dir or model_dir))   # the official weights come without the MLX runtime
         sys.dont_write_bytecode = True
         import mlx.core as mx
         import patram_mlx
@@ -229,20 +229,21 @@ def make_handler(jobs: "queue.Queue[Job]", info: dict):
     return Handler
 
 
-def serve(model_dir: Path, name: str, host: str, port: int, prefix_slots: int, log_path: Path | None):
+def serve(model_dir: Path, name: str, host: str, port: int, prefix_slots: int, log_path: Path | None,
+          runtime_dir: Path | None = None):
     model_dir = model_dir.resolve()
     with socket.socket() as probe:  # fail before the slow load, not after it
         probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         probe.bind((host, port))
     if log_path:
         log_path.parent.mkdir(parents=True, exist_ok=True)
-    engine = Engine(model_dir, prefix_slots)
+    engine = Engine(model_dir, prefix_slots, runtime_dir.resolve() if runtime_dir else None)
     mx = engine.mx
     jobs: queue.Queue[Job] = queue.Queue()
     info = {
         "name": name,
         "model_dir": model_dir.name,
-        "bits": engine.model.bits,
+        "bits": engine.model.bits or 16,
         "load_s": round(engine.load_s, 3),
         "prefix_slots": prefix_slots,
         "memory": lambda: {"peak_bytes": mx.get_peak_memory(), "active_bytes": mx.get_active_memory()},
