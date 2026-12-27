@@ -291,9 +291,9 @@ def line_item(raw: dict[str, str | None]) -> LineItem:
     if not raw.get("unit") or _TIMES.fullmatch(raw["unit"]):
         printed = re.search(r"\d\s*([A-Za-z]{2,})\.?$", raw.get("quantity") or "")
         raw = raw | {"unit": printed[1] if printed else None}
+    if LINE_FIELDS["gst_rate"](raw.get("gst_rate")) is None and total_rate(raw):
+        raw = raw | {"gst_rate": total_rate(raw)}     # worked out from the parts, so that raw and value never disagree
     values = {k: normalise(raw.get(k)) for k, normalise in LINE_FIELDS.items()}
-    if values["gst_rate"] is None:
-        values["gst_rate"] = total_rate(raw)
     return LineItem(**values, raw=raw)
 
 
