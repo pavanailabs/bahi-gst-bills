@@ -12,6 +12,7 @@ from matplotlib import pyplot as plt  # noqa: E402
 # Colour says who read the page, line style says whether our checks were used.
 STYLE = {
     "bahi": ("#257de0", "-", "o"),
+    "patram_single_pass_checked": ("#257de0", (0, (1, 1.5)), "^"),
     "patram_single_pass": ("#257de0", (0, (4, 2)), "s"),
     "ocr_rules_checked": ("#f47230", "-", "o"),
     "ocr_rules": ("#f47230", (0, (4, 2)), "s"),
@@ -29,7 +30,7 @@ def _legend(label: str, point: dict | None) -> str:
 def risk_coverage_plot(target: dict, path: Path) -> None:
     from .tables import LABELS
 
-    fig, ax = plt.subplots(figsize=(8, 5.8), dpi=160)
+    fig, ax = plt.subplots(figsize=(8, 6), dpi=160)
     for system, (colour, line, marker) in STYLE.items():
         x = target["systems"][system]
         curve, point = x["risk_coverage"]["present"]["curve"], x["risk_coverage"]["present"]["operating_point"]
@@ -56,7 +57,7 @@ def risk_coverage_plot(target: dict, path: Path) -> None:
     fig.legend(frameon=False, loc="lower left", bbox_to_anchor=(0.07, 0.0), fontsize=9, labelcolor=INK, handlelength=4,
                title="Lines take the most trusted fields first. Marks show the policy in use.", title_fontsize=9,
                alignment="left")
-    fig.tight_layout(rect=(0, 0.2, 1, 1))
+    fig.tight_layout(rect=(0, 0.23, 1, 1))
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, metadata={"Software": None})
     plt.close(fig)

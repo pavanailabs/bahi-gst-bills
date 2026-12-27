@@ -1,7 +1,7 @@
 """Line items: find the table header, then sort each row's words into its columns.
 
-A page with no table header is treated as a till receipt: one item per row that
-ends in an amount, above the totals.
+If the header was not read, rows that look like bill rows by themselves are used. A page
+with none is treated as a till receipt: one item per row that ends in an amount, above the totals.
 """
 
 from __future__ import annotations
@@ -156,6 +156,23 @@ def table_items(rows: list[Row], header: int, columns: list[tuple[str, int, int]
     return out
 
 
+# "2 7318 MS Hex Bolt M10 8 Kg 112.00 18% 896.00", with the HSN code before or after the description
+_ROW = re.compile(r"^\W*(?:\d{1,2}\W+)?(?:(?P<hsn>\d{4,8})\W+)?(?P<description>[A-Za-z].*?)\W+(?:(?P<hsn2>\d{4,8})\W+)?"
+                  r"(?:(?P<unit>[A-Za-z]{2,6})\W+)?(?P<quantity>\d+)\W+(?:(?P<unit2>[A-Za-z]{2,6})\W+)?"
+                  r"(?P<rate>[\d,]+\.\d{2})\W+(?:(?P<gst_rate>\d{1,2})\s*%\W*)?(?P<taxable_amount>[\d,]+\.\d{2})\W*$")
+
+
+def headless_items(rows: list[Row]) -> list[tuple[LineItem, list[Word]]]:
+    out = []
+    for row in rows:
+        m = _ROW.match(row.text)
+        if m and not _END.match(m["description"]):
+            raw = {name: m[name] for name in ("description", "quantity", "rate", "gst_rate", "taxable_amount")}
+            raw |= {"hsn": m["hsn"] or m["hsn2"], "unit": m["unit"] or m["unit2"]}
+            out.append((LineItem(**{k: LINE_FIELDS[k](v) for k, v in raw.items()}, raw=raw), row.words))
+    return out
+
+
 def receipt_items(rows: list[Row]) -> list[tuple[LineItem, list[Word]]]:
     out = []
     for row in rows:
@@ -178,6 +195,6 @@ def find_lines(rows: list[Row]) -> tuple[list[LineItem], float | None]:
     found = times_items(rows)
     if not found:
         header = find_header_row(rows)
-        found = table_items(rows, *header) if header else receipt_items(rows)
+        found = table_items(rows, *header) if header else headless_items(rows) or receipt_items(rows)
     confidence = min((w.conf for _, words in found for w in words), default=None)
     return [item for item, _ in found], confidence

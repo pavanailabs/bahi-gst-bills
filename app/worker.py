@@ -17,7 +17,7 @@ import requests
 from PIL import Image, ImageOps
 
 from bahi import pipeline
-from bahi.client import PatramClient, PatramError
+from bahi.client import PatramClient, PatramError, UnnamedBuild
 from bahi.schemas import FIELD_NAMES, BillResult, FieldResult, Reason, Status
 
 from .store import Batch
@@ -55,12 +55,18 @@ class PatramReader:
     def __init__(self, endpoint: str, model_id: str | None, cache_dir: Path):
         self.endpoint, self.model_id, self.cache_dir, self._client = endpoint, model_id, cache_dir, None
 
+    def _connect(self, model_id: str | None) -> PatramClient:
+        try:
+            return PatramClient(self.endpoint, model_id=model_id, cache_dir=self.cache_dir)
+        except UnnamedBuild:    # the official server; keep its answers apart from any other server's
+            return self._connect(f"patram at {self.endpoint}")
+
     def read(self, batch: Batch, bill: dict) -> tuple[BillResult, dict]:
         images = load(batch, bill)
         batch.save_pages(bill["id"], images)
         try:
             if self._client is None:    # asks the server for its model name
-                self._client = PatramClient(self.endpoint, model_id=self.model_id, cache_dir=self.cache_dir)
+                self._client = self._connect(self.model_id)
             result, extraction = pipeline.run_bill(self._client, bill["id"], "demo", images)
         except requests.RequestException as exc:
             raise ServerDown from exc

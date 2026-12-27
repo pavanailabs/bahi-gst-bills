@@ -1,0 +1,30 @@
+{
+  "patram_single_pass_checked": {
+    "fitted": false,
+    "target": null,
+    "documents": 0,
+    "thresholds": {
+      "class": 0.75,
+      "text": 0.75,
+      "id": 0.75,
+      "date": 0.75,
+      "amount": 0.75,
+      "state": 0.75,
+      "words": 0.75
+    }
+  },
+  "ocr_rules_checked": {
+    "fitted": false,
+    "target": null,
+    "documents": 0,
+    "thresholds": {
+      "class": 0.75,
+      "text": 0.75,
+      "id": 0.75,
+      "date": 0.75,
+      "amount": 0.75,
+      "state": 0.75,
+      "words": 0.75
+    }
+  }
+}

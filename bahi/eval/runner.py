@@ -6,7 +6,7 @@ questions from the recorded calls. Both write the same files:
     results/raw/<model_id>/<corpus>.jsonl                 calls (written by Recorder)
     results/extractions/<model_id>/<corpus>.jsonl         what each pass read
     results/records/<model_id>/<corpus>.<system>.jsonl    what each system decided
-    results/records/<model_id>/<corpus>.run.json          sample size, seed, calls that failed
+    results/records/<model_id>/<corpus>.run.json          sample, hardware, thresholds, calls that failed
 
 The tables are built from these files alone (see tables.py).
 """
@@ -24,13 +24,13 @@ from datetime import date
 from pathlib import Path
 
 from ..client import RAW_DIR, REPO, Recorder, _safe
-from ..pipeline import accept_everything, load_pages, run_bill
+from ..pipeline import accept_everything, load_pages, one_pass, run_bill
 from ..schemas import (FIELD_NAMES, BillResult, CallInfo, Extraction, LineItem, LinesReading, Reading, Reason, State,
                        read_manifest)
 from . import metrics as M
 
 AS_OF = date(2026, 12, 28)
-SYSTEMS = ("bahi", "patram_single_pass", "ocr_rules", "ocr_rules_checked")
+SYSTEMS = ("bahi", "patram_single_pass", "patram_single_pass_checked", "ocr_rules", "ocr_rules_checked")
 BENCH_SEED = 20261228
 MAX_LOST = 3                      # give up when the endpoint is unreachable for this many documents in a row
 RESULTS = REPO / "results"
@@ -149,6 +149,17 @@ class WatchedClient:
             raise
 
 
+def policies() -> dict[str, dict]:
+    """A trust score means something different for one read than for three, so each system with
+    checks has thresholds fitted on its own development output. The rules are the same for all."""
+    from baselines.fit import baseline_thresholds
+
+    from ..verify.policy import load_policy
+
+    shared = load_policy()
+    return {"bahi": shared} | {s: shared | own for s, own in baseline_thresholds().items()}
+
+
 def _complete(result: BillResult, corpus: Corpus) -> BillResult:
     missing = [f for f in corpus.fields if f not in result.fields]
     if missing:
@@ -156,19 +167,12 @@ def _complete(result: BillResult, corpus: Corpus) -> BillResult:
     return result
 
 
-def _ocr_accept_all(extraction: Extraction) -> BillResult:
-    """The OCR readings name their own pass; taking the wrong one would blank every field."""
-    passes = {r.pass_id for readings in extraction.readings.values() for r in readings}
-    if len(passes) != 1:
-        raise ValueError(f"expected one OCR pass, got {sorted(passes)}")
-    return accept_everything(extraction, "ocr_rules", passes.pop())
-
-
 def can_run_ocr() -> bool:
     return shutil.which("tesseract") is not None and importlib.util.find_spec("cv2") is not None
 
 
-def read_document(client, doc: Doc, corpus: Corpus, recorded_ocr: bool, ocr_root: Path) -> tuple[dict[str, BillResult], dict[str, Extraction]]:
+def read_document(client, doc: Doc, corpus: Corpus, policy: dict[str, dict], recorded_ocr: bool,
+                  ocr_root: Path) -> tuple[dict[str, BillResult], dict[str, Extraction]]:
     """Every system on one document. A system that fails gets a failed result, never a gap."""
     from baselines.ocr_rules import extract_ocr
 
@@ -191,24 +195,30 @@ def read_document(client, doc: Doc, corpus: Corpus, recorded_ocr: bool, ocr_root
 
     def bahi() -> BillResult:
         result, seen["patram"] = run_bill(client, doc.doc_id, corpus.name, images, fields=corpus.fields,
-                                          lines=corpus.lines, as_of=AS_OF)
+                                          lines=corpus.lines, policy=policy["bahi"], as_of=AS_OF)
         return result
+
+    def first_pass() -> Extraction:
+        """Bahi's own first read. Only a failure there leaves nothing to take; a later call that
+        fails costs Bahi one answer and this baseline nothing."""
+        if "patram" not in seen:
+            raise ValueError("there is no first read, see bahi")
+        return one_pass(seen["patram"])
 
     def ocr() -> BillResult:
         seen["ocr"] = extract_ocr(images, doc.doc_id, corpus.name, fields=corpus.fields, lines=corpus.lines,
                                   replay=recorded_ocr, root=ocr_root)
-        return _ocr_accept_all(seen["ocr"])
+        return accept_everything(seen["ocr"], "ocr_rules")
 
-    def single_pass() -> BillResult:
-        if "patram" not in seen:
-            raise ValueError("there is no extraction to take the first pass from")
-        return accept_everything(seen["patram"], "patram_single_pass")
+    def checked(system: str, extraction: Extraction) -> BillResult:
+        return decide(extraction, policy=policy[system], as_of=AS_OF)
 
     images = doc.load()
     attempt("bahi", bahi)
-    attempt("patram_single_pass", single_pass)
+    attempt("patram_single_pass", lambda: accept_everything(first_pass(), "patram_single_pass"))
+    attempt("patram_single_pass_checked", lambda: checked("patram_single_pass_checked", first_pass()))
     attempt("ocr_rules", ocr)
-    attempt("ocr_rules_checked", lambda: decide(seen["ocr"], as_of=AS_OF))
+    attempt("ocr_rules_checked", lambda: checked("ocr_rules_checked", seen["ocr"]))
     return results, seen
 
 
@@ -238,9 +248,10 @@ def _check_replay(corpus: Corpus, results: dict, failed_calls: list, published: 
 
 
 def run_corpus(client, corpus: Corpus, out: Paths, published: Paths, *, recorder: Recorder | None = None,
-               replay: bool = False) -> None:
+               replay: bool = False, hardware: str | None = None) -> None:
     """Read every document and write the files. A replay is compared with the published run."""
     watched = WatchedClient(client)
+    policy = policies()
     results: dict[str, dict[str, BillResult]] = {s: {} for s in SYSTEMS}
     extractions: list[Extraction] = []
     recorded_ocr = replay or not can_run_ocr()
@@ -250,7 +261,7 @@ def run_corpus(client, corpus: Corpus, out: Paths, published: Paths, *, recorder
     lost = 0
     started = time.monotonic()
     for i, doc in enumerate(corpus.docs, 1):
-        by_system, seen = read_document(watched, doc, corpus, recorded_ocr, ocr_root)
+        by_system, seen = read_document(watched, doc, corpus, policy, recorded_ocr, ocr_root)
         for system, result in by_system.items():
             results[system][doc.doc_id] = result
         extractions += seen.values()
@@ -262,10 +273,15 @@ def run_corpus(client, corpus: Corpus, out: Paths, published: Paths, *, recorder
                                  "Nothing was published. Run the same command again to continue.")
     if replay:
         _check_replay(corpus, results, watched.failed, published, client.model_id)
-    _write_corpus(client.model_id, corpus, results, extractions, watched.failed, out, recorder)
+        hardware = json.loads(published.run(client.model_id, corpus.name).read_text(encoding="utf-8")).get("hardware")
+    run = {"corpus": corpus.name, "documents": len(corpus.docs), "seed": corpus.seed, "hardware": hardware,
+           "thresholds": {s: {k: p.get(k) for k in ("fitted", "target", "documents", "thresholds")}
+                          for s, p in policy.items()},
+           "failed_calls": sorted(set(watched.failed))}
+    _write_corpus(client.model_id, corpus, results, extractions, run, out, recorder)
 
 
-def _write_corpus(model_id: str, corpus: Corpus, results: dict, extractions: list, failed_calls: list, out: Paths,
+def _write_corpus(model_id: str, corpus: Corpus, results: dict, extractions: list, run: dict, out: Paths,
                   recorder: Recorder | None) -> None:
     if recorder:
         recorder.write()
@@ -274,8 +290,6 @@ def _write_corpus(model_id: str, corpus: Corpus, results: dict, extractions: lis
                    "".join(_extraction_json(x) for x in extractions if x.model_id == reader))
     for system, by_doc in results.items():
         write_text(out.records(model_id, corpus.name, system), "".join(r.to_json() + "\n" for r in by_doc.values()))
-    run = {"corpus": corpus.name, "documents": len(corpus.docs), "seed": corpus.seed,
-           "failed_calls": sorted(set(failed_calls))}
     write_text(out.run(model_id, corpus.name), json.dumps(run, indent=1) + "\n")
     failed = _failures(results)
     if failed:

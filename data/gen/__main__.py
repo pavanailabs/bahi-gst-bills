@@ -1,4 +1,4 @@
-"""uv run python -m data.gen --dev 40 --test 80 --seed 20261228"""
+"""uv run python -m data.gen --dev 60 --test 120 --seed 20261228"""
 
 import argparse
 import hashlib
@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 from bahi.schemas import ManifestEntry
 
 from . import bill as B
-from .degrade import degrade, encode, obscure
+from .degrade import degrade, encode, obscure, print_look
 from .plan import HELD_OUT, Slot, schedule
 from .render import Renderer
 
@@ -30,19 +30,23 @@ def make(renderer: Renderer, seed: int, split: str, index: int, slot: Slot, out:
         gen = np.random.default_rng(int.from_bytes(digest[:8], "big"))
         if bill.obscured:
             image = obscure(image, boxes, bill.obscured, rng)
-        data, ext = encode(degrade(image, boxes, slot.degradation, rng, gen), slot.degradation)
+        image = print_look(image, boxes, slot, rng, gen)
+        data, ext = encode(degrade(image, boxes, slot, rng, gen), slot)
         path = f"{split}/{doc_id}{f'-p{page_no}' if slot.pages > 1 else ''}.{ext}"
         (out / path).write_bytes(data)
         paths.append(path)
+    looks = [slot.variant, slot.print_style.replace("_", " ") if slot.print_style != "laser" else "",
+             "small print" if slot.dense else "", "faded thermal print" if slot.faded else ""]
     return ManifestEntry(doc_id, split, slot.layout, slot.degradation, slot.case_type, paths, bill.truth(),
                          bill.line_items(), bill.expected_reasons, bill.expected_flagged,
-                         slot.layout in HELD_OUT, seed, bill.note)
+                         held_out_layout=slot.layout in HELD_OUT, severity=slot.severity, seed=seed,
+                         note="; ".join(x for x in [bill.note, *looks] if x))
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="data.gen")
-    parser.add_argument("--dev", type=int, default=40)
-    parser.add_argument("--test", type=int, default=80)
+    parser.add_argument("--dev", type=int, default=60)
+    parser.add_argument("--test", type=int, default=120)
     parser.add_argument("--seed", type=int, default=20261228)
     parser.add_argument("--out", type=Path, default=TARGET)
     args = parser.parse_args()
@@ -54,7 +58,7 @@ def main() -> None:
             (args.out / split).mkdir(parents=True, exist_ok=True)
             for index, slot in enumerate(schedule(args.seed, split, count)):
                 entries.append(make(renderer, args.seed, split, index, slot, args.out))
-                print(entries[-1].doc_id, slot.layout, slot.degradation, slot.case_type, flush=True)
+                print(entries[-1].doc_id, slot.layout, slot.degradation, slot.severity, slot.case_type, flush=True)
         browser.close()
     used = {p for e in entries for p in e.image_paths}
     for split in ("dev", "test"):

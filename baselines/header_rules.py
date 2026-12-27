@@ -75,8 +75,15 @@ def amounts_in(words: list[Word]) -> list[Found]:
     out = []
     for m in _AMOUNT.finditer(text):
         hit = [w for a, b, w in spans if a < m.end(1) and b > m.start(1)]
-        out.append(Found(m.group(1).strip(), hit or words))
+        out.append(Found(_point(m.group(1).strip()), hit or words))
     return out
+
+
+def _point(raw: str) -> str:
+    """Put back a decimal point that was read as a comma ("594,36") or lost ("(018"). Indian
+    grouping never ends in two digits, and no printed amount starts with a zero otherwise."""
+    raw = re.sub(r",(\d{2})(?=\)?$)", r".\1", raw)
+    return re.sub(r"(?<![\d.,])0(\d{2})(?=\)?$)", r"0.\1", raw)
 
 
 def _looks_like_money(f: Found) -> bool:
@@ -170,12 +177,23 @@ def fix_gstin(code: str) -> str:
             + s[11].translate(_TO_LETTER) + s[12] + z + s[14])
 
 
+_TWINS = {"0": "O", "O": "0", "1": "I", "I": "1"}
+
+
+def _twin(code: str) -> str:
+    """O and 0, I and 1 look the same in many fonts. In the check position only, take the one that fits."""
+    other = code[:14] + _TWINS.get(code[14:], code[14:])
+    return other if G.valid(other) and not G.valid(code) else code
+
+
 def _gstin_in(text: str) -> str:
     """The GSTIN in a token, allowing for one stray glyph; "" if there is none."""
     tries = [text[-15:], text[:15]]
     if len(text) == 16 and text[13:15] in ("2Z", "Z2"):   # the fixed "Z" read twice
         tries.insert(0, text[:13] + "Z" + text[15:])
-    return next((f for f in map(fix_gstin, tries) if G.well_formed(f)), "")
+    if len(text) == 16:                                   # any other glyph read twice, if dropping it gives a valid number
+        tries = [t for i in range(16) if G.valid(fix_gstin(t := text[:i] + text[i + 1:]))][:1] + tries
+    return next((_twin(f) for f in map(fix_gstin, tries) if G.well_formed(f)), "")
 
 
 def gstins(rows: list[Row]) -> list[tuple[Cell, Found]]:
@@ -245,7 +263,10 @@ _NOT_A_NAME = re.compile(
     r"(?i)invoice|bill\s*of\s*supply|challan|quotation|estimate|original|duplicate|cash\s*memo|gstin|gst\s*no|phone|"
     r"mobile|\bph\b|e-?mail|www\.|\bdate\b|\bstate\b|address|specimen|composition|subject\s*to|jurisdiction|"
     r"\birn\b|\back\b|\bto\s*:|bill\s*to|buyer|customer|\bpage\b|\breceipt\b|bill\s*no|\bcredit\b|\bdated\b|"
-    r"\bterms\b|payment|dispatch|delivery\s*note|\bdue\b|authorised|signatory|^ref\b")
+    r"\bterms\b|payment|dispatch|delivery\s*(place\s*)?(of\s*)?note|\bdue\b|authorised|signatory|^ref\b|\binv\b|place\s*of")
+# "Ludhiana, Punjab", "10-Bihar" or a state alone: the end of an address. "Punjab Steel Traders" is a name.
+_STATE = re.compile(r"(^|[,\-\d(]\s*)(" + "|".join(re.escape(s) for s in N.STATE_CODES.values() if s != "other territory")
+                    + r")[\W\d]*$")
 _ADDRESS = re.compile(r"(?i)\b(road|rd\.|street|st\.|nagar|floor|shop\s*no|plot|sector|lane|market|jalan|taman|pin)\b|\d{6}|\d{5}\s")
 _BUSINESS = re.compile(r"(?i)\b(traders?|stores?|enterprises?|agencies|agency|industries|pvt|ltd|llp|co|company|"
                        r"solutions|services|mart|suppliers?|distributors?|works|associates|sdn|bhd|corporation|sons|brothers)\b")
@@ -281,7 +302,7 @@ def supplier_name(rows: list[Row]) -> Found | None:
             if not words or i >= limit:
                 continue
             text = " ".join(w.text for w in words)
-            if N.name(text) in N.STATE_CODES.values() or _NOT_A_NAME.search(text) or ":" in text or sum(c.isalpha() for c in text) < 0.6 * len(text.replace(" ", "")):
+            if sum(c.isalpha() for c in text) < 5 or _STATE.search(text.casefold()) or _NOT_A_NAME.search(text) or ":" in text or sum(c.isalpha() for c in text) < 0.6 * len(text.replace(" ", "")):
                 continue
             score = cell.height * (sum(w.conf for w in words) / len(words)) / (1 + 0.12 * i)
             score *= 1.4 if _BUSINESS.search(text) else 1.0
@@ -299,10 +320,10 @@ def buyer_name(rows: list[Row]) -> Found | None:
     places = [cell.after(m.end())] + [c.words for c in below(rows, cell.x0, cell.x1, cell.row, depth=3)]
     for words in places:
         text = " ".join(w.text for w in words)
-        lead = re.match(r"(?i)^(\(?\s*(buyer|ship(ped)?\s*to|bill(ed)?\s*to)\b|details(\s*of)?|name\b|M\s*/\s*s\b|[:\-–.,()_\s])*", text)
+        lead = re.match(r"(?i)^(\(?\s*(buyer|ship(ped)?\s*to|bill(ed)?\s*to)\b|details(\s*of)?|name\b|M\s*/\s*s\b|[:;\-–.,()_\s])*", text)
         rest = _name_words(Cell(words).after(lead.end())) if words else []
         text = " ".join(w.text for w in rest)
-        if rest and not re.search(r"(?i)gstin|gst\s*no|address|state|place\s*of|phone|invoice|\bdate\b|bill\s*no", text):
+        if rest and not _STATE.search(text.casefold()) and not re.search(r"(?i)gstin|gst\s*no|address|state|place\s*of|phone|invoice|\bdate\b|bill\s*no", text):
             return found(rest, re.sub(r"[\s_.,:-]+$", "", text))
     return None
 

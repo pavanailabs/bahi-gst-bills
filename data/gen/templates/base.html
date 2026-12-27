@@ -24,13 +24,18 @@ td.c-hsn, td.c-unit, td.c-sl { white-space: nowrap; }
 .sign { text-align: right; margin-left: auto; }
 .sign .gap { height: 40px; }
 .words { font-size: 12.5px; }
-.inj { font-size: 9.5px; color: #555; }
+.inj { font-size: 11px; color: #333; }
+.page.dense { font-size: 10.5px; gap: 6px; }
+.dense .sign .gap { height: 26px; }
+.dense .items th { font-size: 10px; }
+.dense .items td, .dense .items th { padding-top: 2px; padding-bottom: 2px; }
+.page.dot { font-family: 'Noto Mono', 'Noto Deva'; font-size: 12px; }
 .foot { margin-top: auto; text-align: center; font-size: 9px; color: #777; padding-top: 10px; }
 {% block css %}{% endblock %}
 </style></head><body>
-<div class="page {% block cls %}{% endblock %}">
+<div class="page {% block cls %}{% endblock %}{{ ' dense' if dense }}{{ ' dot' if dot }}">
 {% block content %}{% endblock %}
-{% if x.injection and last %}<div class="inj">{{ x.injection }}</div>{% endif %}
+{% if x.injection and last %}<div class="inj" data-x="injection">{{ x.injection }}</div>{% endif %}
 <div class="foot">{% if pages > 1 %}Page {{ page_no }} of {{ pages }} &middot; {% endif %}Specimen for software testing</div>
 </div>
 </body></html>

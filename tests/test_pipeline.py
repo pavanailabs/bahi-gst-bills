@@ -3,8 +3,8 @@ import io
 import pytest
 from PIL import Image
 
-from bahi.pipeline import accept_everything, load_pages
-from bahi.schemas import Extraction, Reading, State, Status
+from bahi.pipeline import accept_everything, load_pages, one_pass
+from bahi.schemas import CallInfo, Extraction, LinesReading, Reading, Reason, State, Status
 
 
 def test_sideways_photo_is_turned_upright(tmp_path):
@@ -37,3 +37,21 @@ def test_baseline_keeps_the_models_own_abstention():
     e = Extraction("d", "dev", "m", {"igst": [Reading("p1", State.ABSENT)], "cgst": [Reading("p1", State.UNREADABLE)]})
     r = accept_everything(e, "patram_single_pass")
     assert r.fields["igst"].status == Status.ACCEPT and r.fields["cgst"].status == Status.ABSTAIN
+
+
+def test_text_that_is_no_value_is_not_accepted_as_a_blank():
+    e = Extraction("d", "dev", "m", {"invoice_total": [Reading("p1", State.PRESENT, "see over", None)]})
+    field = accept_everything(e, "patram_single_pass").fields["invoice_total"]
+    assert (field.status, field.value, field.raw) == (Status.ABSTAIN, None, "see over")
+
+
+def test_one_pass_knows_only_what_that_pass_asked():
+    e = Extraction("d", "dev", "m", {"igst": [Reading("p1", State.PRESENT, "5", 500), Reading("p2", State.PRESENT, "6", 600)]},
+                   [LinesReading("p1", []), LinesReading("p3", [])], [Reason.INJECTION_SUSPECTED],
+                   ["p1: answer cut off at 9 tokens", "p2.instructions: call failed"],
+                   [CallInfo(p, 1.0, 0, 0, "stop", False) for p in ("p1", "p1.lines", "p2.igst", "p3.lines")])
+    first = one_pass(e)
+    assert [r.value for r in first.readings["igst"]] == [500] and [x.pass_id for x in first.lines] == ["p1"]
+    assert first.notices == [] and first.errors == ["p1: answer cut off at 9 tokens"]
+    assert [c.pass_id for c in first.calls] == ["p1", "p1.lines"]
+    assert len(e.readings["igst"]) == 2 and len(e.calls) == 4          # the full extraction is left alone

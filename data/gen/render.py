@@ -17,9 +17,9 @@ FONTS = (("Noto Sans", "NotoSans.ttf"), ("Noto Deva", "NotoSansDevanagari.ttf"),
 LONG_SIDE = 2000
 
 MEASURE = """() => {
-  const boxes = [...document.querySelectorAll('[data-f],[data-l]')].map(e => {
+  const boxes = [...document.querySelectorAll('[data-f],[data-l],[data-x]')].map(e => {
     const r = e.getBoundingClientRect();
-    return {f: e.dataset.f || null, l: e.dataset.l || null, text: e.textContent,
+    return {f: e.dataset.f || null, l: e.dataset.l || null, x: e.dataset.x || null, text: e.textContent,
             box: [r.left, r.top, r.right, r.bottom]};
   });
   const p = document.querySelector('.page').getBoundingClientRect();
@@ -53,7 +53,11 @@ class Renderer:
     def html(self, bill: Bill, page_no: int, pages: int) -> str:
         def f(name):
             text = bill.raw.get(name)
-            return Markup('<span data-f="{}">{}</span>').format(name, text) if text is not None else ""
+            if text is not None:
+                return Markup('<span data-f="{}">{}</span>').format(name, text)
+            # marks where a blank field would be, so that nothing is later drawn there
+            blank = bill.slot.case_type == "blank_field" and name in bill.expected_flagged
+            return Markup('<span data-x="blank"></span>') if blank else ""
 
         def cell(i, key):
             text = bill.lines[i].get(key)
@@ -67,7 +71,8 @@ class Renderer:
         return self.env.get_template(f"{bill.slot.layout}.html").render(
             f=f, cell=cell, raw=bill.raw, x=bill.extra, s=bill.style, rows=rows, summary=summary,
             page_no=page_no, pages=pages, last=page_no == pages, fonts=self.fonts,
-            round_label="Round Off", qr=self.qr)
+            round_label="Round Off", qr=self.qr, dense=bill.slot.dense,
+            dot=bill.slot.print_style == "dot_matrix")
 
     def render(self, bill: Bill) -> list[tuple[Image.Image, list[dict]]]:
         """One (image, boxes) per page; boxes are in image pixels."""

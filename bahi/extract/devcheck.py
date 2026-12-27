@@ -1,6 +1,7 @@
 """How well do the two reads do on the development bills? Used to tune prompts.
 
     uv run python -m bahi.extract.devcheck --limit 10
+    uv run python -m bahi.extract.devcheck --limit 60 --out dev.jsonl     # then: bahi.verify.fit --extractions dev.jsonl
 
 Only the development split is ever loaded. The numbers for the write-up come from
 ``bahi.eval``, not from here.
@@ -9,8 +10,11 @@ Only the development split is ever loaded. The numbers for the write-up come fro
 from __future__ import annotations
 
 import argparse
+import json
 import statistics
 from collections import Counter, defaultdict
+from dataclasses import asdict
+from pathlib import Path
 
 from ..client import DEFAULT_CACHE, REPO, PatramClient
 from ..pipeline import load_pages
@@ -35,18 +39,20 @@ def majority(reads: list[Reading]) -> Reading | None:
     return next((a for i, a in enumerate(reads) if any(same(a, b) for b in reads[i + 1:])), None)
 
 
-def show(reading: Reading) -> str:
+def show(reading: Reading | None) -> str:
+    if reading is None:
+        return "not read"
     return repr(reading.raw) if reading.state == State.PRESENT else str(reading.state)
 
 
 def check_fields(entry: ManifestEntry, ex: Extraction, tally: dict[str, Counter]) -> None:
     for name in FIELD_NAMES:
         truth, reads = entry.truth[name], {r.pass_id: r for r in ex.readings[name]}
-        p1, p2 = reads["p1"], reads["p2"]
+        p1, p2 = reads["p1"], reads.get("p2")       # a failed call leaves no reading
         if not truth.legible:
             print(f"  {entry.doc_id} {name}: not legible; p1 {show(p1)}, p2 {show(p2)}")
             continue
-        ok1, ok2, agree = right(p1, truth), right(p2, truth), same(p1, p2)
+        ok1, ok2, agree = right(p1, truth), p2 is not None and right(p2, truth), p2 is not None and same(p1, p2)
         most = majority(ex.readings[name])
         tally[name].update(n=1, p1=ok1, p2=ok2, agree=agree, agree_wrong=agree and not ok1, reread="p3" in reads,
                            most=most is not None and right(most, truth), most_wrong=most is not None and not right(most, truth))
@@ -77,16 +83,18 @@ def main() -> None:
     p.add_argument("--limit", type=int, default=10)
     p.add_argument("--endpoint", default="http://127.0.0.1:8077/v1")
     p.add_argument("--cache-dir", default=DEFAULT_CACHE, help="use an empty folder to time every call afresh")
+    p.add_argument("--out", type=Path, help="write the readings here, one bill per line")
     p.add_argument("--docs", nargs="*", help="only these development bills")
     a = p.parse_args()
     client = PatramClient(a.endpoint, cache_dir=a.cache_dir)
     entries = [e for e in read_manifest(MANIFEST, "dev") if not a.docs or e.doc_id in a.docs][:a.limit]
     tally: dict[str, Counter] = defaultdict(Counter)
-    cells, seconds, notices = Counter(), defaultdict(list), []
+    cells, seconds, notices, written = Counter(), defaultdict(list), [], []
     for entry in entries:
         pages = [page for path in entry.image_paths for page in load_pages(MANIFEST.parent / path)]
         ex = extract_bill(client, entry.doc_id, "dev", pages)
-        print(f"{entry.doc_id} {entry.layout}, {entry.degradation}, {entry.case_type}: "
+        written.append(json.dumps(asdict(ex), ensure_ascii=False) + "\n")
+        print(f"{entry.doc_id} {entry.layout}, {entry.degradation} ({entry.severity}), {entry.case_type}: "
               f"{sum(c.latency_s for c in ex.calls):.1f} s, {len(ex.calls)} calls")
         for error in ex.errors:
             print(f"  {entry.doc_id} error: {error}")
@@ -101,6 +109,8 @@ def main() -> None:
             seconds[name].append(by_pass[name])
         seconds["total"].append(sum(by_pass.values()))
 
+    if a.out:
+        a.out.write_text("".join(written), encoding="utf-8")
     print(f"\n{'field':<18}{'bills':>6}{'p1':>8}{'p2':>8}{'agree':>8}{'agree, wrong':>14}{'re-read':>9}{'2 agree, right':>16}{'2 agree, wrong':>16}")
     total = sum(tally.values(), Counter())
     for name, t in [*((n, tally[n]) for n in FIELD_NAMES), ("all", total)]:

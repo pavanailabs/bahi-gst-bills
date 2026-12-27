@@ -1,65 +1,73 @@
-"""Two builds of the model on the same bills, for example 4-bit against 8-bit.
+"""Builds of the same model on the same bills: the official BF16 weights, 8-bit, 4-bit.
 
-    uv run python -m bahi.eval.compare patram1.5-7b-mlx-4bit patram1.5-7b-mlx-8bit
-
-Both must have been run already; this reads their records and calls no model.
+Every build that has records for the split is compared with every other one, on the
+bills that all of them read. Records are read, no model is called.
 """
 
 from __future__ import annotations
 
-import argparse
 import json
+import re
+from itertools import combinations
 from pathlib import Path
 
+import numpy as np
+
 from . import metrics as M
-from .runner import MANIFEST, Paths, write_text
-from .tables import Scored, comparison_table, plain, score_target
-
-MEASURES = {
-    "reading_accuracy": (lambda c: c.correct, M.present),
-    "coverage": (lambda c: c.accepted, M.present),
-    "silent_error": (M.silent, M.everything),
-}
+from . import score as S
+from .runner import Paths, read_extractions
 
 
-def compare(first: Scored, second: Scored) -> dict:
-    bills = [b for b in first.bills if b in set(second.bills)]
-    kept = set(bills)
-    a, b = ([c for c in s.cells["bahi"] if c.doc_id in kept] for s in (first, second))
-    values = {(c.doc_id, c.field): c.value for c in b}
-
-    def lines(s: Scored, bill: str):
-        return [M.line_values(x) for x in s.results["bahi"][bill].lines]
-
-    out = {"bills": len(bills), "unpaired": sorted(set(first.bills) ^ set(second.bills)),
-           "first": {}, "second": {}, "difference": {},
-           "values": len(a), "values_differ": sum(c.value != values[c.doc_id, c.field] for c in a),
-           "bills_with_different_lines": sum(lines(first, x) != lines(second, x) for x in bills)}
-    for name, (hit, among) in MEASURES.items():
-        pairs = [M.per_bill(cells, bills, hit, among) for cells in (a, b)]
-        out["first"][name], out["second"][name] = (M.estimate(p) for p in pairs)
-        out["difference"][name] = M.paired_difference(*pairs)
-    return out
+def bits(model_id: str) -> int:
+    """How precise a build is, going by its name; 0 when the name does not say."""
+    found = re.search(r"(?i)bf(16)|(\d+)[-_ ]?bit", model_id)
+    return int(found[1] or found[2]) if found else 0
 
 
-def other_models(paths: Paths, model_id: str, split: str) -> list[str]:
-    return sorted(p.parent.name for p in (paths.root / "records").glob(f"*/{split}.run.json") if p.parent.name != model_id)
+def recorded_builds(paths: Paths, split: str) -> list[str]:
+    """Most precise first, so that differences read as "what quantising changed"."""
+    found = [p.parent.name for p in (paths.root / "records").glob(f"*/{split}.run.json")]
+    return sorted(found, key=lambda m: (-bits(m), m))
 
 
-def main(argv: list[str] | None = None) -> None:
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("model_a")
-    p.add_argument("model_b")
-    p.add_argument("--split", choices=("test", "dev"), default="test")
-    a = p.parse_args(argv)
-    first, second = (score_target(Paths(), m, a.split, Path(MANIFEST)) for m in (a.model_a, a.model_b))
-    result = compare(first, second)
-    table = comparison_table(a.model_a, a.model_b, result)
-    folder = Paths().root / "tables" / ("" if a.split == "test" else a.split)
-    write_text(folder / f"{table.name}.md", table.markdown())
-    write_text(folder / f"{table.name}.json", json.dumps(plain(table.data()), ensure_ascii=False, indent=1) + "\n")
-    print(table.markdown())
+def compare_builds(paths: Paths, models: list[str], split: str, manifest: Path) -> dict | None:
+    """None when there is only one build, or no bill that all of them read."""
+    scored = {m: S.score_target(paths, m, split, manifest) for m in sorted(models, key=lambda m: (-bits(m), m))}
+    seconds = {m: M.seconds_per_bill(read_extractions(paths.extractions(m, split)).values()) for m in scored}
+    return compare_scored(scored, seconds)
 
 
-if __name__ == "__main__":
-    main()
+def compare_scored(scored: dict[str, S.Scored], seconds: dict[str, dict[str, float]]) -> dict | None:
+    shared = set.intersection(*(set(s.bills) & set(seconds[m]) for m, s in scored.items()))
+    bills = [b for b in next(iter(scored.values())).bills if b in shared]
+    if len(scored) < 2 or not bills:
+        return None
+    rows = {m: S.per_bill(s, "bahi", bills) for m, s in scored.items()}
+    return {
+        "bills": len(bills),
+        "left_out": sorted(set().union(*(s.bills for s in scored.values())) - shared),
+        "builds": {m: {"measures": {k: M.estimate(v) for k, v in rows[m].items()},
+                       "seconds_mean": float(np.mean([seconds[m][b] for b in bills])),
+                       "seconds_median": float(np.median([seconds[m][b] for b in bills])),
+                       "hardware": s.run.get("hardware")} for m, s in scored.items()},
+        "pairs": [_pair(scored, rows, seconds, bills, better, other) for better, other in combinations(scored, 2)],
+    }
+
+
+def _pair(scored: dict[str, S.Scored], rows: dict, seconds: dict, bills: list[str], better: str, other: str) -> dict:
+    """The less precise build minus the more precise one."""
+    values = {m: {(c.doc_id, c.field): c.value for c in scored[m].cells["bahi"]} for m in (better, other)}
+    keys = [k for k in values[better] if k[0] in set(bills)]
+    machines = {scored[m].run.get("hardware") for m in (better, other)}
+    times = [[(seconds[m][b], 1) for b in bills] for m in (other, better)]
+    return {
+        "first": other, "second": better, "measures": S.compare(rows[other], rows[better]),
+        # Seconds on two machines say nothing about precision.
+        "seconds": M.paired_difference(*times) if len(machines) == 1 and None not in machines else None,
+        "values": len(keys), "values_differ": sum(values[better][k] != values[other][k] for k in keys),
+        "tables_differ": sum(_lines(scored[better], b) != _lines(scored[other], b) for b in bills),
+    }
+
+
+def _lines(scored: S.Scored, bill: str) -> str:
+    return json.dumps([M.line_values(x) for x in scored.results["bahi"][bill].lines])

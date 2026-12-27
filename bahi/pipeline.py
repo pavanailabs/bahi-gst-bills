@@ -4,6 +4,7 @@ so what we measure is what the user runs."""
 from __future__ import annotations
 
 import io
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
@@ -54,14 +55,29 @@ def run_bill(client, doc_id: str, corpus: str, images: list[bytes], *, fields=FI
     return decide(extraction, policy=policy, as_of=as_of), extraction
 
 
+def one_pass(extraction: Extraction, pass_id: str = "p1") -> Extraction:
+    """What the reader would have known after a single pass: that pass's answers and calls
+    only. Page-level notices come from a later question, so they are dropped too."""
+    def mine(tag: str) -> bool:
+        return tag.split(".")[0] == pass_id
+
+    return replace(extraction, notices=[],
+                   readings={f: [r for r in rs if mine(r.pass_id)] for f, rs in extraction.readings.items()},
+                   lines=[x for x in extraction.lines if mine(x.pass_id)],
+                   errors=[e for e in extraction.errors if mine(e.split(":")[0])],
+                   calls=[c for c in extraction.calls if mine(c.pass_id)])
+
+
 def accept_everything(extraction: Extraction, system: str, pass_id: str = "p1") -> BillResult:
     """Baseline: take one pass at its word, with no checks and no review. Where the
-    model itself says it cannot read a value, that is an abstention, not an answer."""
+    model itself says it cannot read a value, or wrote something that is no value of
+    that kind, there is nothing to accept: that is an abstention, not an answer."""
     fields = {}
     for name, readings in extraction.readings.items():
         r = next((r for r in readings if r.pass_id == pass_id), None)
         value = r.value if r and r.state == State.PRESENT else None
-        status = Status.ABSTAIN if r and r.state == State.UNREADABLE else Status.ACCEPT
+        nothing = r is not None and (r.state == State.UNREADABLE or (r.state == State.PRESENT and value is None))
+        status = Status.ABSTAIN if nothing else Status.ACCEPT
         fields[name] = FieldResult(value, status, [], r.confidence or 0.0 if r else 0.0, r.raw if r else None)
     items: list[LineItem] = next((x.items for x in extraction.lines if x.pass_id == pass_id), [])
     seconds = sum(c.latency_s for c in extraction.calls if c.pass_id.split(".")[0] == pass_id)

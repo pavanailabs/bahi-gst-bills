@@ -19,6 +19,7 @@ from .. import gstin
 from ..normalise import STATE_CODES
 from ..schemas import LineItem, Reason, State
 
+CALL_FAILED = "call failed"      # ends the error that extraction records when a question got no answer
 TAXES = ("cgst", "sgst", "igst")
 UNREGISTERED = {"URP", "UNREGISTERED", "NA", "NIL"}
 INVOICE_TYPES = ("tax_invoice", "bill_of_supply")
@@ -111,6 +112,34 @@ class _Bill:
         return self.get("place_of_supply")
 
 
+# --- What an answer can mean in its field ------------------------------------------
+
+_DIGIT = {"O": "0", "I": "1", "Z": "2", "S": "5", "G": "6", "B": "8"}
+_LETTER = {digit: letter for letter, digit in _DIGIT.items()}
+# Fifteen characters: 2 digits, 5 letters, 4 digits, a letter, either, Z, either.
+_GSTIN_SLOTS = "ddLLLLLddddL?Z?"
+MAX_ROUND_OFF_PAISE = 1000
+
+
+def plausible(name: str, value):
+    """The value as this field can hold it, or None if it cannot.
+
+    A GSTIN fixes which characters are digits and which are letters, so an S read
+    where only a digit can stand is a 5. The two open positions, the last of them the
+    check character, are never touched, and the check digit is not consulted: a GSTIN
+    printed with a wrong check digit stays wrong and is flagged. Rounding moves a total
+    by a rupee or so, never by hundreds, and a tax is never negative: such an answer is
+    some other amount."""
+    if value is None:
+        return None
+    if name in ("supplier_gstin", "buyer_gstin") and len(value) == len(_GSTIN_SLOTS):
+        swap = {"d": _DIGIT, "L": _LETTER, "Z": {"2": "Z"}, "?": {}}
+        return "".join(swap[slot].get(c, c) for slot, c in zip(_GSTIN_SLOTS, value))
+    if (name == "round_off" and abs(value) > MAX_ROUND_OFF_PAISE) or (name in TAXES and value < 0):
+        return None
+    return value
+
+
 def check(values: dict, states: dict[str, State], lines: list[LineItem], as_of: date,
           config: RulesConfig = RulesConfig()) -> list[Issue]:
     bill = _Bill(values, states, lines)
@@ -196,6 +225,21 @@ def _rates(bill: _Bill, config: RulesConfig):
     known = {Decimal(s) for s in slabs}
     if any(x.gst_rate is not None and Decimal(x.gst_rate) not in known for x in bill.lines):
         yield Issue(Reason.RATE_UNUSUAL, TAXES, hard=False)
+
+
+def rows_multiply(lines: list[LineItem], tolerance_paise: int = 100) -> bool:
+    """Whether quantity times rate gives the amount on every row that has all three. A
+    discount breaks it too, so a failure only asks for a second look at the table."""
+    return all(abs(Decimal(x.quantity) * Decimal(x.rate) * 100 - x.taxable_amount) <= tolerance_paise
+               for x in lines if None not in (x.quantity, x.rate, x.taxable_amount))
+
+
+def rounding_unexplained(values: dict, states: dict[str, State]) -> bool:
+    """The total is a few paise off and no round-off was found. Some bills round without
+    saying so; on others the small line is there and every pass missed it."""
+    bill = _Bill(values, states, [])
+    gap = bill.total_gap()
+    return bill.absent("round_off") and gap is not None and 0 < abs(gap) <= 100
 
 
 def support(values: dict, states: dict[str, State], lines: list[LineItem],

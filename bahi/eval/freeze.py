@@ -4,8 +4,15 @@
 
 writes results/FREEZE.json: the commit, and the SHA-256 of every file that can
 change a result. The runner refuses a live run on test data unless the files
-still match, so prompts and thresholds cannot be tuned after seeing test results.
-Freezing again needs --reason, and the earlier freeze stays in the file's history.
+still match, so prompts and thresholds cannot be tuned after seeing test results, and a
+replay with changed files does not touch the published tables. Freezing again
+needs --reason; every freeze stays in the file, with whether test data had been
+read by then, and is named under each test table.
+
+Scoring is frozen too. What is built on it is not (tables.py, compare.py, plot.py,
+__main__.py), so that a note can be corrected between two precisions of one run. Those
+files also select and group: the breakdowns, the equal-coverage table and the build
+comparison are put together there, from frozen functions only.
 """
 
 from __future__ import annotations
@@ -22,7 +29,7 @@ from ..schemas import read_manifest
 
 FOLDERS = ("bahi/extract", "bahi/verify", "baselines", "benchmarks")
 FILES = ("bahi/normalise.py", "bahi/gstin.py", "bahi/schemas.py", "bahi/client.py", "bahi/pipeline.py",
-         "bahi/eval/metrics.py", "bahi/eval/runner.py")
+         "bahi/eval/metrics.py", "bahi/eval/score.py", "bahi/eval/runner.py")
 MANIFEST = "data/target/manifest.jsonl"
 SKIPPED_PARTS = {"__pycache__", "data"}      # benchmarks/data is downloaded, not part of the repository
 
@@ -49,14 +56,21 @@ def hashes(root: Path) -> dict[str, str]:
 
 
 def status(root: Path = REPO) -> dict:
-    """{"state": "missing" | "matches" | "changed", "commit": ..., "changed": [...]}"""
+    """{"state": "missing" | "matches" | "changed", "commit": ..., "changed": [...], "refrozen": [...]}"""
     path = root / "results" / "FREEZE.json"
     if not path.exists():
-        return {"state": "missing", "commit": None, "changed": []}
+        return {"state": "missing", "commit": None, "changed": [], "refrozen": []}
     freeze = json.loads(path.read_text(encoding="utf-8"))
     now = hashes(root)
     changed = sorted(f for f in freeze["files"].keys() | now.keys() if freeze["files"].get(f) != now.get(f))
-    return {"state": "changed" if changed else "matches", "commit": freeze["commit"], "changed": changed}
+    later = [*freeze["history"], freeze][1:]
+    return {"state": "changed" if changed else "matches", "commit": freeze["commit"], "changed": changed,
+            "refrozen": [{k: f[k] for k in ("reason", "after_test_data")} for f in later]}
+
+
+def test_data_read(root: Path) -> bool:
+    """Whether some system has already answered on the test split or a benchmark."""
+    return any(p.name != "dev.run.json" for p in (root / "results" / "records").glob("*/*.run.json"))
 
 
 def _git(root: Path, *args: str) -> str:
@@ -70,7 +84,7 @@ def freeze(root: Path = REPO, reason: str | None = None) -> dict:
         if not reason:
             raise SystemExit("Already frozen. Freezing again is recorded; say why with --reason.")
         old = json.loads(path.read_text(encoding="utf-8"))
-        history = old["history"] + [{k: old[k] for k in ("commit", "frozen_at", "reason")}]
+        history = old["history"] + [{k: old[k] for k in ("commit", "frozen_at", "reason", "after_test_data")}]
     files = hashes(root)
     if MANIFEST not in files:
         raise SystemExit("There is no manifest to freeze yet.")
@@ -79,7 +93,8 @@ def freeze(root: Path = REPO, reason: str | None = None) -> dict:
         raise SystemExit(f"Commit these first, so that the commit describes what is frozen:\n{dirty}")
     record = {"commit": _git(root, "rev-parse", "HEAD"),
               "frozen_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-              "reason": reason or "first freeze", "history": history, "files": files}
+              "reason": reason or "first freeze", "after_test_data": test_data_read(root), "history": history,
+              "files": files}
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
     return record

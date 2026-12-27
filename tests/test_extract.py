@@ -5,10 +5,12 @@ import json
 import random
 
 import pytest
-from PIL import Image
+from PIL import Image, ImageDraw
 
-from bahi.client import CallTag, Response, Token
+from bahi import gstin
+from bahi.client import CallTag, PatramClient, PatramError, Recorder, ReplayClient, Response, Token
 from bahi.extract import addresses_software, extract_bill, parse, prompts
+from bahi.extract.image import straighten, tilt
 from bahi.pipeline import accept_everything
 from bahi.schemas import FIELD_NAMES, Reason, State
 
@@ -172,6 +174,21 @@ def test_gstin_is_not_looked_up_by_a_name_that_is_in_doubt():
     assert "Traders" not in asked["p3.supplier_gstin.1"] and "Tunga" not in asked["p3.supplier_gstin.1"]
 
 
+def test_gstin_is_settled_on_the_loaded_image_when_its_check_digit_holds():
+    right, wrong = "2 9 A A A Z K 1 2 3 4 K 1 Z " + gstin.check_char("29AAAZK1234K1Z"), "29AAAZK234K1ZA"
+    client = Scripted(**{"p2.supplier_gstin": wrong, "p3.supplier_gstin.half": right})
+    assert reading(run(client), "supplier_gstin", "p3").value == right.replace(" ", "")
+    assert "p3.supplier_gstin.1" not in client.tags
+    client = Scripted(**{"p2.supplier_gstin": wrong, "p3.supplier_gstin.half": wrong, "p3.supplier_gstin.1": right})
+    assert reading(run(client), "supplier_gstin", "p3").value == right.replace(" ", "")
+
+
+def test_a_gstin_one_read_did_not_find_is_not_asked_for_by_name():
+    client = Scripted(**{"p2.supplier_gstin": "none", "p2.supplier_gstin.bottom": "none"})
+    assert reading(run(client), "supplier_gstin", "p3").state == State.ABSENT
+    assert "p3.supplier_gstin.half" not in client.tags and "p3.supplier_gstin.2" in client.tags
+
+
 def test_conflict_is_read_again_closer_up():
     client = Scripted(**{"p2.supplier_gstin": "29AAAZK234K1ZA", "p3.supplier_gstin.1": "2 9 A A A Z K 1 2 3 4 K 1 Z A",
                          "p2.cgst": "80.00", "p3.cgst.1": "none", "p3.cgst.2": "90.00"})
@@ -205,6 +222,99 @@ def test_states():
     date = reading(ex, "invoice_date", "p1")
     assert (date.state, date.raw, date.value) == (State.PRESENT, "05/11/2O26", None)
     assert reading(ex, "invoice_number", "p2").state == State.UNREADABLE
+
+
+@pytest.mark.parametrize("spelled, name", [
+    ("S-h-r-e-e T-r-a-d-e-r-s", "Shree Traders"), ("M-i-s N-i-l-v-a-n-i R-e-t-a-i-l", "M/s Nilvani Retail"),
+    ("S-h-a-r-m-a & S-o-n-s", "Sharma & Sons"), ("A-B-C C-o-.", "ABC Co."), ("K i r n o", "Kirno"),
+    ("A-1 Traders", "A-1 Traders"), ("Jai-Hind Stores", "Jai-Hind Stores"), ("Rituvan Industries", "Rituvan Industries"),
+])
+def test_names_come_back_from_letters(spelled, name):
+    ex = run(Scripted(**{"p2.buyer_name": spelled}))
+    assert reading(ex, "buyer_name", "p2").raw == name
+
+
+def test_hyphens_outside_names_are_kept():
+    ex = run(Scripted(**{"p2.invoice_date": "1-2-26", "p2.invoice_number": "A-1-2"}))
+    assert reading(ex, "invoice_date", "p2").value == "2026-02-01"
+    assert reading(ex, "invoice_number", "p2").value == "A-1-2"
+
+
+# --- Tilted pages ---------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("angle", [-8, -2, 0, 3, 11])
+def test_tilt_is_measured_and_taken_out(angle):
+    sheet = Image.new("RGB", (700, 900), "white")
+    draw = ImageDraw.Draw(sheet)
+    for y in range(120, 780, 30):
+        draw.text((90, y), "Steel Plate 12 inch  7323  4 Pcs  130.00  520.00 " * 2, fill="black")
+    buf = io.BytesIO()
+    sheet.rotate(angle, fillcolor="white").save(buf, "PNG")
+    assert tilt(Image.open(buf)) == pytest.approx(-angle, abs=0.5)
+    fixed = straighten(buf.getvalue())
+    assert (fixed == buf.getvalue()) == (angle == 0)
+    assert abs(tilt(Image.open(io.BytesIO(fixed)))) <= 0.5
+
+
+def test_blank_page_is_left_alone():
+    assert straighten(page()) == page()
+
+
+# --- Failed calls ---------------------------------------------------------------------
+
+
+class Failing(Scripted):
+    """Refuses the listed passes; a name ending in a dot refuses every pass that starts with it."""
+
+    def __init__(self, *refuse, **script):
+        super().__init__(**script)
+        self.refuse = refuse
+
+    def read(self, images, prompt, max_tokens, tag):
+        if any(tag.pass_id == r or (r[-1] == "." and tag.pass_id.startswith(r)) for r in self.refuse):
+            raise PatramError(f"HTTP 500 at {id(tag)}")
+        return super().read(images, prompt, max_tokens, tag)
+
+
+def test_a_failed_later_call_costs_only_its_own_answer():
+    ex = run(Failing("p2.cgst", **{"p3.cgst.1": "none", "p3.cgst.2": "90.00"}))
+    assert ex.errors == ["p2.cgst: call failed"]
+    assert [(r.pass_id, r.value) for r in ex.readings["cgst"]] == [("p1", 9000), ("p3", 9000)]
+    assert [r.pass_id for r in ex.readings["sgst"]] == ["p1", "p2"]
+
+
+def test_every_later_call_failing_still_gives_the_first_read():
+    ex = run(Failing("p2.", "p3.", **{"p1.lines": TABLE.replace("1,000.00", "1,00.00")}))
+    assert all([r.pass_id for r in rs] == ["p1"] for rs in ex.readings.values())
+    assert len(ex.lines) == 1 and "p2.instructions: call failed" in ex.errors
+    assert all(c.pass_id.startswith("p1") for c in ex.calls)
+
+
+def test_a_failed_first_read_is_reported_to_the_caller():
+    with pytest.raises(PatramError):
+        run(Failing("p1"))
+
+
+def test_replay_of_a_run_with_failed_calls_is_the_same(tmp_path):
+    class Live(PatramClient):
+        """The real client, cache and recorder, with a scripted endpoint."""
+        script = Failing("p2.cgst", "p2.instructions", "p3.cgst.1")
+
+        def read(self, images, prompt, max_tokens, tag):
+            self.tag = tag
+            return super().read(images, prompt, max_tokens, tag)
+
+        def _call(self, images, prompt, max_tokens):
+            return self.script.read(images, prompt, max_tokens, self.tag)
+
+    recorder = Recorder(tmp_path / "raw")
+    live = run(Live(model="m", cache_dir=tmp_path / "cache", recorder=recorder))
+    recorder.write()
+    replayed = run(ReplayClient("m", tmp_path / "raw"))
+    for call in replayed.calls:
+        call.cached = False
+    assert replayed == live and len(live.errors) == 3
 
 
 # --- Parser ---------------------------------------------------------------------------
@@ -258,7 +368,7 @@ def test_rows_that_do_not_add_up_are_read_again_in_another_format(wrapped):
 @pytest.mark.parametrize("row", [
     "| Total | | 245 | PCS | | 70,368.00 | | | | |", "| CGST | | | | 9 % | 6,333.12 | | | | |",
     "| Output SGST @ 9% | | | | 9 | 6,333.12 | | | | |", "| Less: Round Off | | | | | (-) 0.24 | | | | |",
-    "| Grand Total | | 3 | | | 10.00 | | | | |", "| Add: IGST 18% | | | | | 5.00 | | | | |", "| Rounded off | | | | | 0.10 | | | | |",
+    "| | | | | | 9,739.00 | | | | |", "| Grand Total | | 3 | | | 10.00 | | | | |", "| Add: IGST 18% | | | | | 5.00 | | | | |", "| Rounded off | | | | | 0.10 | | | | |",
 ])
 def test_total_and_tax_rows_are_not_items(row):
     items = run(Scripted(**{"p1.lines": TABLE + "\n" + row})).lines[0].items
@@ -276,10 +386,11 @@ def test_table_leaves_out_totals_and_repairs_a_missing_unit_column():
     rows = "\n| Pipe | 3917 | 3 Mtr | x | 62.00 | 186.00 | | | | |"
     items = run(Scripted(**{"p1.lines": TABLE + rows, "p3.lines": ""})).lines[0].items
     assert (items[1].quantity, items[1].unit, items[1].rate, items[1].taxable_amount) == ("3", "mtr", "62", 18600)
-    rows = "\n| Copper Wire | 8544 | 8 | 24.00 | 192.00 | | | | | |\n| Total | | | | | 1,192.00 | | | | |"
-    items = run(Scripted(**{"p1.lines": TABLE + rows, "p3.lines": ""})).lines[0].items
-    assert len(items) == 2
-    assert (items[1].unit, items[1].rate, items[1].taxable_amount) == (None, "24", 19200)
+    for amount in ("", "192.00"):
+        rows = f"\n| Copper Wire | 8544 | 8 | 24.00 | 192.00 | {amount} | | | | |\n| Total | | | | | 1,192.00 | | | | |"
+        items = run(Scripted(**{"p1.lines": TABLE + rows, "p3.lines": ""})).lines[0].items
+        assert len(items) == 2
+        assert (items[1].unit, items[1].rate, items[1].taxable_amount) == (None, "24", 19200)
 
 
 def test_confidence_survives_characters_split_over_tokens():

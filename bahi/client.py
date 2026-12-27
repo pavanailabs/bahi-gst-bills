@@ -32,6 +32,10 @@ class PatramError(RuntimeError):
     """The endpoint refused or failed. The page was not read."""
 
 
+class UnnamedBuild(PatramError):
+    """The server does not say which weights and precision it runs."""
+
+
 class ReplayMiss(PatramError):
     """The recorded run has no answer for this call."""
 
@@ -113,6 +117,10 @@ class PatramClient:
         self.timeout_s = timeout_s
         self.model = model or self._only_model()
         self.model_id = model_id or self.model
+        if self.model_id.lower() == "patram":
+            raise UnnamedBuild('the server calls its model "patram", which does not say which weights and precision '
+                               "it runs. Name them, or answers from two builds would share one cache: "
+                               "--model-id patram1.5-7b-bf16-vllm")
         self.recorder = recorder
         self.cache_path = Path(cache_dir) / f"{_safe(self.model_id)}.jsonl"
         self._cache: dict[str, dict] = {}

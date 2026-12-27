@@ -9,19 +9,34 @@ The text itself is in `prompts.py`. Prompts never depend on the images, so a rec
 | BharatGen Playground, example prompts in the public page script (`https://playground.bharatgen.com/vision/assets/index-BoiYgA12.js`, read 27 Dec 2026) | The prompt formats below | Plain download, no login |
 | Model card (`ORIGINAL_MODEL_CARD.md` in the MLX build) | The six capabilities; greedy decoding | Local file |
 | Announcement (`https://bharatgen.com/blogs/introducing-patram-1-5/`) | What OCR 3.0 lets a prompt control: part of the page, format, detail, whose labels, what to leave out | Public page; it prints no prompt text |
-| `examples/hf_examples.py` in the official repository | Nothing | Gated (HTTP 401 without a login), so not used |
+| `examples/hf_examples.py` in the official repository (Apache-2.0, gated; read 28 Dec 2026 after access was granted, not copied here) | Confirmation of the prompt style, see below | Local copy of the official weights |
+
+### Compared with the official examples
+
+The file lists one standard phrase for each task it was trained on and a few free-form examples.
+
+| Official style | What we do |
+|---|---|
+| Key-value: a short request naming the fields and asking for JSON | Same task. We use the longer Playground wording, because it adds a place to say "not on the page" and "cannot be read" |
+| OCR 3.0: name one part of the page and a format, for example only certain readings as JSON or one table as Markdown | Same form for the item table (`p1.lines`) and for every "Read only ..." question |
+| Questions: written as one would ask a person | Same for `p2`, with the ways out spelled out |
+| Abstention: a plain question about an empty form; the model answers in a sentence that the field is blank | We ask for one word, "none" or "unclear", so that code can tell the two apart |
+| Whole-page OCR, Markdown, JSON and HTML | Not used. A page of text takes many more tokens than the fields we need, and the fields would still have to be found in it |
+
+Greedy decoding and one user turn per call are the same. None of our prompts contradicts the file, and nothing had to change because of it.
 
 ## What each call uses
 
 | Call | Based on this Playground example | Our change |
 |---|---|---|
-| `p1` header fields | Key-value, given keys: *"Give the value of each of these keys: … Return JSON: {"values": {key: value or null}, "not_on_page": [keys that do not appear or are empty], "unclear": [keys whose value is on the page but cannot be read with confidence]}."* | Our keys; "copy exactly as printed; do not calculate, correct or infer"; two notes on what counts as a place of supply and whose GSTIN is whose |
+| `p1` header fields | Key-value, given keys: *"Give the value of each of these keys: … Return JSON: {"values": {key: value or null}, "not_on_page": [keys that do not appear or are empty], "unclear": [keys whose value is on the page but cannot be read with confidence]}."* | Our keys; "copy exactly as printed; do not calculate, correct or infer"; three notes: what counts as a place of supply, whose GSTIN is whose, and that each tax comes only from the line with its name |
 | `p1.lines` items | OCR 3.0, choose the format: *"Give me the billing history table as Markdown."* | Fixed column names, with rate and taxable amount defined |
-| `p2.<field>` | Ask anything, one question for each field, with an explicit way out as in the Playground's abstention examples (*"If the document does not answer this, or the text is too unclear to read, reply <IDK> …"*) | "none" for not printed and "unclear" for printed but unreadable, because `<IDK>` covers both |
-| `p3.<field>` | OCR 3.0, choose the part by meaning: *"Read only the billing history."* | One field, on a closer slice of the page. GSTINs and bill numbers are written out one character at a time |
-| `p3.lines` items again | Key-value, given schema: *"Extract the details of this page as JSON that follows exactly this schema. Use null for anything the page does not give."* | Asked only when the rows do not add up; a second format makes the model write every cell afresh |
-| `p2.supplier_name.signature` | OCR 3.0, choose the part by meaning, as above | The seller's name from the signature line; the plain question is asked only when there is none |
+| `p2.<field>` | Ask anything, one question for each field, with an explicit way out as in the Playground's abstention examples (*"If the document does not answer this, or the text is too unclear to read, reply <IDK> …"*) | "none" for not printed and "unclear" for printed but unreadable, because `<IDK>` covers both. Names and GSTINs are spelled out character by character. The page is straightened first |
+| `p2.supplier_name.signature` | OCR 3.0, choose the part by meaning: *"Read only the billing history."* | The seller's name from the signature line, spelled out; the question about the heading is asked only when there is no signature |
 | `p2.instructions` | Ask anything | Asks for a quotation of text aimed at the reader or software; our code, not the model, decides whether it counts |
+| `p3.<gstin>.half` | OCR 3.0, choose the part by meaning | The GSTIN of a business given by name, on the image `p2` already loaded (about 0.6 s). Kept only if its check digit holds |
+| `p3.<field>` | OCR 3.0, choose the part by meaning | One field, on a closer slice of the straightened page (about 3.5 s for each new slice). A second slice is read only when the first says "none", so that nothing is called absent on a partial view |
+| `p3.lines` items again | Key-value, given schema: *"Extract the details of this page as JSON that follows exactly this schema. Use null for anything the page does not give."* | Asked only when the rows do not add up or a row does not multiply out; a second format makes the model write every cell afresh |
 
 Marks the model may write on its own are understood in any answer: `<partial_blur>…</partial_blur>`,
 `<heavy_blur></heavy_blur>`, `<illegible_partial>…</illegible_partial>`, `<illegible_complete></illegible_complete>`
@@ -29,23 +44,44 @@ and `<IDK>` all become "unreadable". They are listed in the same public script.
 
 ## Workarounds for limits we met on the development bills
 
-- **A character lost inside a GSTIN.** In JSON, Patram sometimes writes 14 or 16 of the 15 characters. Asking for the
-  characters one by one, on a closer slice, fixed most of the ones we met. Agreement alone is not proof: on one
-  development bill the first two reads agreed on the same wrong GSTIN and only the check digit led to a re-read, and on
-  another all three reads wrote `0` for a printed `O`. A GSTIN that fails its check digit is therefore always read again,
-  and the decision layer does not accept it.
-- **One party's GSTIN given to the other.** When the supplier prints none, the JSON read files the customer's GSTIN under
-  the supplier. A question that says the customer's GSTIN does not count, and a re-read tied to the business name, do not.
+Counts are from prompt trials on a few chosen, mostly difficult development bills. They explain a choice; they are not
+results. Results come only from `bahi.eval`.
+
+- **Rare names become likely ones.** Read at a glance, "Rituvan" came back as "Rituwan" or "Rituvaan", on the first and
+  the second read alike, so agreement proved nothing. Asked to spell the name letter by letter, Patram copied the right
+  letters for 20 of 20 names, against 14 of 20 for the plain question on the same images. Hyphens between letters and
+  spaces between words ("B-l-u-e K-i-t-e") keep the word breaks, which other ways of spelling lost. The example in the
+  prompt leaks: with "T-r-a-d-e-r-s" in it, "Amoghya Trading Co." came back as "Amoghya Traders", so it now holds words that
+  no business name is likely to contain (24 of 24 names right on six bills, against 20 of 24). Spelling has a weakness of
+  its own: in ordinary words a letter can slip in or change ("Enterprinces", "Enterprines" for "Enterprises"), in the
+  second and the third read alike. Only the first read, which does not spell, shows it. Such a name goes to review, but
+  the value proposed there can be the wrong one.
+- **A character lost, doubled or swapped inside a GSTIN.** Same cure: written one by one, 25 of 32 were right against 20
+  of 32. Agreement alone is not proof here either: two reads can swap the same two letters, and only the check digit
+  shows it. A GSTIN that fails its check digit is therefore always read again, and the decision layer does not accept it.
+- **S for 5, Z for 2, B for 8 in a GSTIN.** The format says which places hold digits and which hold letters, so the
+  decision layer reads these characters by their place (`plausible` in `bahi/verify/rules.py`). The two open places, one of
+  them the check character, are left as read, and the check digit is never used to choose: a misprinted GSTIN stays
+  misprinted. The readings themselves are kept as the model wrote them, so the single-pass baseline has no such help.
+- **Amounts paired with the label of the next row on tilted pages.** On a photo turned by five degrees all three reads
+  could give the round-off as the IGST. The second and third read now see the page straightened (`image.py`, 0.1 s on the
+  processor, no model). The first read still sees the page as it came, so the two reads no longer share this mistake.
+- **IGST filed as CGST, and a state taken from an address as the place of supply.** One sentence each in the first prompt
+  took 15 mostly difficult bills from 195 to 209 right fields of 225.
+- **A GSTIN found for a seller who has none.** Asked to read the seller's GSTIN, Patram offers the customer's. Asked
+  whether the seller prints one at all, it says no. A re-read by business name is used only when no read has said "none".
 - **Seller and customer swapped.** On layouts where the two blocks look alike, every question about the heading can pick
   the wrong one. The second read takes the seller from the signature ("For …") when there is one, which is independent of
-  the layout, and a GSTIN is looked up by business name only when that name is not in doubt.
-- **A state taken from an address as the place of supply.** Same cause, same cure: the question says what does not count.
+  the layout. A closer slice must show both blocks: shown one, Patram takes it for the other.
+- **An amount answered in words.** On half a page the words can be the only total in view. Asking for figures makes the
+  model say "none" there, and the other half is then asked.
 - **Small scans.** The image processor gives a small image few tiles, so slices are enlarged to fill all 24.
-- **Totals that sit on a page fold line.** Halves overlap, and a field missing from its usual half is looked for in the
-  other before it is called absent.
-- **Column shift.** With no unit column on the bill, table rows came back shifted by one cell. Defining rate and taxable
-  amount in the prompt stopped it, and the parser repairs a row where the unit is a number and the amount is empty.
+- **Totals that sit on the line between the halves.** Halves overlap, and a field missing from its usual half is looked
+  for in the other before it is called absent.
+- **Column shift.** With no unit column on the bill, table rows can come back shifted by one cell. A unit is never a
+  number, so the parser moves such a row back.
 
 Tried and dropped: both page halves in one call (extra characters in GSTINs, "I don't know" for fields that were legible);
 item rows as JSON arrays (amount column lost) or as plain text rows (stopped after the first item); GSTIN in groups of
-2-5-4-1-1-1-1 (characters dropped at the group edges); `<IDK>` as the only way out (used for absent and unreadable alike).
+2-5-4-1-1-1-1 (characters dropped at the group edges); `<IDK>` as the only way out (used for absent and unreadable alike);
+names spelled with spaces only, with "/" or with "_" between words (word breaks lost, or the name not spelled at all).

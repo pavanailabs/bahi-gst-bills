@@ -133,8 +133,21 @@ def name(text) -> str | None:
     return squash(s) or None
 
 
+# Superseded codes that name the same place as a current one.
+_SAME_STATE = {"28": "37", "25": "26"}
+# A number printed as the code of a state: '(29)', '29-', 'code: 29', '- 29' at the end.
+_BESIDE_NAME = re.compile(r"\(\s*(\d{1,2})\s*\)|^\s*(\d{1,2})\s*[-–:]|\bcode\W*(\d{1,2})\b|[-–:]\s*(\d{1,2})\s*$")
+
+
+def _contradicts(text: str, code: str) -> bool:
+    """Whether the text also carries the code of a different state."""
+    printed = {next(filter(None, m.groups())).zfill(2) for m in _BESIDE_NAME.finditer(text)} & STATE_CODES.keys()
+    return any(_SAME_STATE.get(p, p) != _SAME_STATE.get(code, code) for p in printed)
+
+
 def state_code(text) -> str | None:
-    """'Karnataka (29)', '29-Karnataka', '29' and 'KARNATAKA' -> '29'."""
+    """'Karnataka (29)', '29-Karnataka', '29' and 'KARNATAKA' -> '29'. A name with
+    another state's code beside it, 'Karnataka (27)', says two things and is not read."""
     if text is None:
         return None
     s = squash(str(text)).casefold()
@@ -148,7 +161,7 @@ def state_code(text) -> str | None:
         elif len(hits) > 1:
             by_name = max(((n, c) for n, c in _STATE_BY_NAME.items() if n in words), key=lambda t: len(t[0]))[1]
     if by_name:
-        return by_name
+        return None if _contradicts(s, by_name) else by_name
     m = re.search(r"(?<!\d)(\d{1,2})(?!\d)", s)
     if m and not words:
         code = m.group(1).zfill(2)
@@ -166,22 +179,28 @@ _SCALES = {"hundred": 100, "thousand": 1000, "lakh": 100_000, "lakhs": 100_000, 
 
 
 def _words_to_int(words: list[str]) -> int | None:
+    """None when the words do not make one number: 'Seventy Forty Eight' is a misreading, not 118."""
     total = current = 0
-    seen = False
+    last = None   # what the previous word of this group was
     for w in words:
         if w in _UNITS:
-            current += _UNITS[w]
+            if last == "unit" or (last == "tens" and not 0 < _UNITS[w] < 10):
+                return None
+            current, last = current + _UNITS[w], "unit"
         elif w in _TENS:
-            current += _TENS[w]
+            if last in ("unit", "tens"):
+                return None
+            current, last = current + _TENS[w], "tens"
         elif w == "hundred":
-            current = (current or 1) * 100
+            if last == "hundred":
+                return None
+            current, last = (current or 1) * 100, "hundred"
         elif w in _SCALES:
             total += (current or 1) * _SCALES[w]
-            current = 0
+            current, last = 0, "scale"
         else:
             return None
-        seen = True
-    return total + current if seen else None
+    return total + current if last else None
 
 
 def words_paise(text) -> int | None:

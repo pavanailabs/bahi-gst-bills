@@ -11,29 +11,40 @@ Trust weights
 | 1 pass read the value                           | 0.55                      |
 | 2 passes agree                                  | 0.80                      |
 | 3 or more passes agree                          | 0.90                      |
-| lowest token probability p, when the server     | + 0.2 * (p - 0.8)         |
-| gives one (unknown adds nothing)                |                           |
+| lowest token probability p of a reading, on     | + 0.2 * (p - 0.8)         |
+| average over the passes that agree, when the    |                           |
+| server gives one (unknown adds nothing)         |                           |
 | one identity holds (check digit, sum, words)    | + 0.25                    |
 | two or more identities hold                     | + 0.30                    |
-| another pass read something else                | - 0.25                    |
-| amount sits in a total equation that fails      | - 0.15 unless supported   |
-| no value has more passes than any other         | capped at 0.45            |
+| another pass read something else, or could not  | - 0.25                    |
+| read it (does not count against two passes that |                           |
+| agree on a GSTIN with a valid check digit, when |                           |
+| the other reading fails its own)                |                           |
+| amount sits in a total equation that fails, or  | - 0.15 unless supported   |
+| no round-off was found and paise are left over  |                           |
+| as many or more passes read something else      | capped at 0.45            |
+
+Token probabilities are averaged over the agreeing passes, not taken at their lowest:
+the second pass spells names out, and one unsure letter in twenty would otherwise
+outweigh a first pass that was certain of the same name.
 
 The cap is below the lowest threshold the fitter may choose, so an identity can
-pick which value to propose in a tie but can never get it accepted: a model that
-"corrects" a wrong printed total would otherwise pass the checks.
+pick which value to propose but can never get it accepted against as many other
+passes: a model that "corrects" a wrong printed total would otherwise pass the checks.
 """
 
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
 
+from .. import gstin
 from ..schemas import (CRITICAL_FIELDS, FIELDS, BillResult, Extraction, FieldResult, LineItem, LinesReading, Reading,
                        Reason, State, Status)
-from .rules import Issue, RulesConfig, check, support
+from .rules import (CALL_FAILED, Issue, RulesConfig, check, plausible, rounding_unexplained, rows_multiply,
+                    support)
 
 POLICY_PATH = Path(__file__).with_name("policy.json")
 
@@ -44,6 +55,8 @@ DISSENT = 0.25
 FAILED_EQUATION = 0.15
 TIE_CAP = 0.45
 EQUATION_FIELDS = ("taxable_value", "cgst", "sgst", "igst")
+GSTINS = ("supplier_gstin", "buyer_gstin")
+PARTIES = (GSTINS, ("supplier_name", "buyer_name"))
 LINE_KEY = ("description", "hsn", "quantity", "rate", "taxable_amount", "gst_rate")
 
 
@@ -60,7 +73,7 @@ class _Candidate:
     @property
     def confidence(self) -> float | None:
         known = [r.confidence for r in self.readings if r.confidence is not None]
-        return min(known) if known else None
+        return sum(known) / len(known) if known else None
 
     @property
     def rank(self) -> tuple:
@@ -99,37 +112,78 @@ def _values_states(chosen: dict[str, _Candidate | None], readings: dict) -> tupl
 
 
 def _choose(extraction: Extraction, lines: list[LineItem], config: RulesConfig) -> dict[str, _Candidate | None]:
-    """Most passes wins. A tie goes to more identities, then to higher confidence."""
+    """An answer that some identity bears out is proposed over one that none does. Otherwise
+    most passes wins, then more identities, then higher confidence. An answer chosen against
+    the majority is only proposed, never accepted (see _trust)."""
     options = {name: _candidates(rs) for name, rs in extraction.readings.items()}
-    first = {name: c[0] if c else None for name, c in options.items()}
-    chosen = dict(first)
+    chosen = {name: c[0] if c else None for name, c in options.items()}
+    first = dict(chosen)
     for name, cands in options.items():
-        tied = [c for c in cands if c.passes == cands[0].passes]
-        if len(tied) < 2:
+        # An identity can bear out a value that belongs elsewhere (the other party's GSTIN, the state
+        # in an address), so it says nothing against a majority that found nothing printed here.
+        if len(cands) < 2 or (cands[0].value is None and cands[0].passes > cands[1].passes):
             continue
 
         def score(c: _Candidate) -> tuple:
             values, states = _values_states(first | {name: c}, extraction.readings)
-            return (len(support(values, states, lines, config).get(name, [])), *c.rank)
+            identities = len(support(values, states, lines, config).get(name, []))
+            return (identities > 0, c.passes, identities, *c.rank)
 
-        chosen[name] = max(tied, key=score)
+        chosen[name] = max(cands, key=score)
     return chosen
 
 
-def _trust(name: str, chosen: _Candidate, readings: list[Reading], identities: int, total_fails: bool) -> float:
+def _trust(name: str, chosen: _Candidate, readings: list[Reading], identities: int, equation_fails: bool) -> float:
     trust = BY_PASSES[min(chosen.passes, 3)]
     if chosen.confidence is not None:
         trust += CONFIDENCE_WEIGHT * (chosen.confidence - CONFIDENCE_MIDPOINT)
     if identities:
         trust += TWO_IDENTITIES if identities > 1 else ONE_IDENTITY
-    elif total_fails and name in EQUATION_FIELDS and chosen.value is not None:
+    elif equation_fails:
         trust -= FAILED_EQUATION
     others = [c for c in _candidates(readings) if (c.state, c.value) != (chosen.state, chosen.value)]
-    if others or any(r.state == State.UNREADABLE for r in readings):
+    if name in GSTINS and gstin.valid(chosen.value) and chosen.passes >= 2:
+        dissent = any(c.value is None or gstin.valid(c.value) for c in others)
+    else:
+        dissent = bool(others) or any(r.state == State.UNREADABLE for r in readings)
+    if dissent:
         trust -= DISSENT
     if any(c.passes >= chosen.passes for c in others):
         trust = min(trust, TIE_CAP)
     return round(min(max(trust, 0.0), 1.0), 4)
+
+
+def _without_misfiled(readings: dict[str, list[Reading]]) -> dict[str, list[Reading]]:
+    """Where one pass gives the same name or GSTIN to both parties, keep it only for the party
+    that more passes give it to. A seller without a GSTIN is often given the customer's."""
+    out = dict(readings)
+    for pair in PARTIES:
+        for name, other in (pair, pair[::-1]):
+            def passes(field: str, value) -> set[str]:
+                return {r.pass_id.split(".")[0] for r in readings.get(field, []) if r.value == value}
+
+            def misfiled(r: Reading) -> bool:
+                mine, theirs = passes(name, r.value), passes(other, r.value)
+                return r.value is not None and r.pass_id.split(".")[0] in theirs and len(theirs) > len(mine)
+
+            kept = [r for r in readings.get(name, []) if not misfiled(r)]
+            if kept:
+                out[name] = kept
+    return out
+
+
+def _given_to_both(chosen: dict[str, _Candidate | None], readings: dict[str, list[Reading]]) -> list[Issue]:
+    """A name or GSTIN that as many passes give to the other party: one of them mixed the two up."""
+    issues = []
+    for pair in PARTIES:
+        for name, other in (pair, pair[::-1]):
+            mine = chosen.get(name)
+            if mine is None or mine.value is None:
+                continue
+            theirs = next((c for c in _candidates(readings.get(other, [])) if c.value == mine.value), None)
+            if theirs and theirs.passes >= mine.passes:
+                issues.append(Issue(Reason.PASSES_DISAGREE, (name,)))
+    return issues
 
 
 def _doubts(chosen: _Candidate | None, readings: list[Reading], accepted: bool) -> list[Reason]:
@@ -151,13 +205,12 @@ def _doubts(chosen: _Candidate | None, readings: list[Reading], accepted: bool) 
 
 
 def _field(name: str, chosen: _Candidate | None, readings: list[Reading], identities: list[str],
-           issues: list[Issue], threshold: float) -> FieldResult:
+           issues: list[Issue], equation_fails: bool, threshold: float) -> FieldResult:
     mine = [i for i in issues if name in i.fields]
     trust = 0.0
     accepted = False
     if chosen:
-        total_fails = any(i.reason == Reason.TOTAL_MISMATCH for i in issues)
-        trust = _trust(name, chosen, readings, len(identities), total_fails)
+        trust = _trust(name, chosen, readings, len(identities), equation_fails)
         # "Not on the page" needs two passes, or one plus an identity that explains it.
         confirmed = chosen.state == State.PRESENT or chosen.passes >= 2 or bool(identities)
         accepted = confirmed and trust >= threshold and not any(i.hard for i in mine)
@@ -200,7 +253,7 @@ def _lines(best: LinesReading | None, extraction: Extraction, adds_up: bool,
         return Status.REVIEW, [Reason.PARSE_FAILED]
     readings = [r for r in extraction.lines if r.items]
     mismatch = any(i.reason == Reason.LINES_MISMATCH for i in issues)
-    if not mismatch and (adds_up or _agreeing(best, readings) >= 2):
+    if not mismatch and ((adds_up and rows_multiply(best.items)) or _agreeing(best, readings) >= 2):
         return Status.ACCEPT, []
     reasons = [Reason.LINES_MISMATCH] if mismatch else []
     if len({str(_line_key(r)) for r in extraction.lines}) > 1:
@@ -213,18 +266,24 @@ def _lines(best: LinesReading | None, extraction: Extraction, adds_up: bool,
 def decide(extraction: Extraction, policy: dict | None = None, as_of: date | None = None) -> BillResult:
     policy = policy or load_policy()
     config = _rules_config(policy)
+    extraction = replace(extraction, readings=_without_misfiled({
+        name: [replace(r, value=plausible(name, r.value)) for r in rs] for name, rs in extraction.readings.items()}))
     best = _best_lines(extraction, config)
     items = best.items if best else []
     chosen = _choose(extraction, items, config)
     values, states = _values_states(chosen, extraction.readings)
     issues = check(values, states, items, as_of or date.today(), config)
     held = support(values, states, items, config)
+    issues += _given_to_both(chosen, extraction.readings)
     if Reason.INJECTION_SUSPECTED in extraction.notices:
         issues.append(Issue(Reason.INJECTION_SUSPECTED, CRITICAL_FIELDS))
     if Reason.NOT_AN_INVOICE in extraction.notices and not any(i.reason == Reason.NOT_AN_INVOICE for i in issues):
         issues.append(Issue(Reason.NOT_AN_INVOICE, ("doc_type",)))
 
-    fields = {name: _field(name, chosen[name], readings, held.get(name, []), issues,
+    in_doubt = {"round_off"} if rounding_unexplained(values, states) else set()
+    if any(i.reason == Reason.TOTAL_MISMATCH for i in issues):
+        in_doubt |= set(EQUATION_FIELDS)     # a tax we missed breaks it as surely as one we misread
+    fields = {name: _field(name, chosen[name], readings, held.get(name, []), issues, name in in_doubt,
                            policy["thresholds"][FIELDS[name].kind])
               for name, readings in extraction.readings.items()}
     lines_status, lines_reasons = _lines(best, extraction, any("lines_sum" in c for c in held.values()), issues)
@@ -232,7 +291,10 @@ def decide(extraction: Extraction, policy: dict | None = None, as_of: date | Non
     unsure = [n for n in CRITICAL_FIELDS if n not in fields or fields[n].status != Status.ACCEPT]
     bill_reasons = [i.reason for i in issues] + list(extraction.notices)
     bill_reasons += [r for n in unsure if n in fields for r in fields[n].reasons] + lines_reasons
-    clean = not unsure and lines_status == Status.ACCEPT and not any(i.hard for i in issues)
+    unasked = any(e.endswith(CALL_FAILED) for e in extraction.errors)     # it may be the question about instructions
+    if unasked:
+        bill_reasons.append(Reason.SINGLE_READ)
+    clean = not unsure and lines_status == Status.ACCEPT and not unasked and not any(i.hard for i in issues)
     return BillResult(extraction.doc_id, extraction.corpus, "bahi", extraction.model_id, fields, items,
                       lines_status, lines_reasons, Status.ACCEPT if clean else Status.REVIEW,
                       list(dict.fromkeys(bill_reasons)), round(sum(c.latency_s for c in extraction.calls), 3),

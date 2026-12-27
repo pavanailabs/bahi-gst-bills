@@ -26,7 +26,7 @@ PSM = 4                  # "a single column of text of variable sizes"; chosen o
 SPARSE_PSM = 11          # "sparse text": finds words PSM 4 drops; used only for fields still missing
 TARGET_LONG_SIDE = 2400  # small photos are enlarged to this before OCR
 MAX_SKEW_DEG = 6.0
-OCR_CONFIG = f"v1 eng psm={PSM}+{SPARSE_PSM} long_side={TARGET_LONG_SIDE} grey page-warp deskew flat"
+OCR_CONFIG = f"v4 eng psm={PSM}+{SPARSE_PSM} long_side={TARGET_LONG_SIDE} max-channel page-warp deskew flat, twice: no rules, softened"
 COLUMNS = ("left", "top", "width", "height", "conf", "text")
 
 
@@ -93,11 +93,27 @@ def crop_to_page(grey: np.ndarray) -> np.ndarray:
     return cv2.warpPerspective(grey, matrix, (width, height), borderValue=255)
 
 
+def without_rules(grey: np.ndarray) -> np.ndarray:
+    """Paint out table rules and boxes, which make Tesseract skip the text beside them."""
+    ink = cv2.adaptiveThreshold(grey, 255, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY_INV, 31, 12)
+    long = grey.shape[1] // 12
+    across = cv2.morphologyEx(ink, cv2.MORPH_OPEN, np.ones((1, long), np.uint8))
+    down = cv2.morphologyEx(ink, cv2.MORPH_OPEN, np.ones((long // 2, 1), np.uint8))
+    out = grey.copy()
+    out[cv2.dilate(across | down, np.ones((3, 3), np.uint8)) > 0] = 255
+    return out
+
+
+def softened(grey: np.ndarray) -> np.ndarray:
+    """Close the gaps between the dots of dot-matrix and faint print."""
+    return cv2.GaussianBlur(grey, (0, 0), 1.6)
+
+
 def preprocess(image: bytes) -> tuple[np.ndarray, float]:
-    grey = cv2.imdecode(np.frombuffer(image, np.uint8), cv2.IMREAD_GRAYSCALE)
-    if grey is None:
+    colour = cv2.imdecode(np.frombuffer(image, np.uint8), cv2.IMREAD_COLOR)
+    if colour is None:
         raise ValueError("not a readable image")
-    grey = crop_to_page(grey)
+    grey = crop_to_page(colour.max(axis=2))      # the brightest channel: coloured stamps and pen fade, black print stays
     scale = TARGET_LONG_SIDE / max(grey.shape)
     if scale > 1.15:
         grey = cv2.resize(grey, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
@@ -137,9 +153,11 @@ def _tesseract(png: bytes, psm: int) -> str:
 
 def ocr_page(image: bytes) -> dict:
     grey, angle = preprocess(image)
-    png = cv2.imencode(".png", grey)[1].tobytes()
-    return {"width": grey.shape[1], "height": grey.shape[0], "angle": round(angle, 2),
-            "tsv": _tesseract(png, PSM), "sparse": _tesseract(png, SPARSE_PSM)}
+    out = {"width": grey.shape[1], "height": grey.shape[0], "angle": round(angle, 2)}
+    for prefix, image in (("", without_rules(grey)), ("soft_", softened(grey))):
+        png = cv2.imencode(".png", image)[1].tobytes()
+        out |= {f"{prefix}tsv": _tesseract(png, PSM), f"{prefix}sparse": _tesseract(png, SPARSE_PSM)}
+    return out
 
 
 # --- stored records ----------------------------------------------------------

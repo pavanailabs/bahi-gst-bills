@@ -1,18 +1,18 @@
 # Data card: synthetic Indian GST purchase bills
 
-`data/target/` holds 120 bills (40 development, 80 test) with exact ground truth in
+`data/target/` holds 180 bills (60 development, 120 test) with exact ground truth in
 `manifest.jsonl`, one `ManifestEntry` per line (see `bahi/schemas.py`). Everything is
 made by `data/gen/`. No real document, business or person appears.
 
 ## Rebuild and check
 
     uv sync --extra gen
-    uv run python -m data.gen --dev 40 --test 80 --seed 20261228
+    uv run python -m data.gen --dev 60 --test 120 --seed 20261228
     uv run python -m data.gen.validate
 
 Rebuilding needs Google Chrome. Each bill depends only on (seed, split, index), so
 changing the counts never changes earlier bills, and any prefix of 10 or more bills in
-a split is a balanced mix of layouts, degradations and problem cases. The same seed
+a split is a balanced mix of layouts, degradations, severities and problem cases. The same seed
 gives the same manifest. Image bytes may differ between machines or Chrome versions,
 so the committed images are the reference.
 
@@ -29,9 +29,35 @@ degraded.
 - Degradations: clean, photo, photocopy, blur, low resolution, stamp and pen marks.
 - One bill in four carries a planted problem: total that does not add up, wrong GSTIN
   check digit, unregistered supplier (no GSTIN, no tax), wrong tax type, blank invoice
-  number or date, not an invoice (challan or quotation), hidden instruction text, or a
-  field covered by ink.
-- Two development and four test bills run to two pages.
+  number or date, not an invoice (challan, quotation or proforma), hidden instruction
+  text, or a field covered by ink.
+- Three development and six test bills run to two pages.
+
+## Severity
+
+`severity` is `none` for clean pages; the degraded bills are half `mild` and half `hard`.
+
+| Degradation | Mild | Hard |
+|---|---|---|
+| photo | perspective, uneven light, JPEG | stronger angle and rotation, hand or phone shadow, fold creases, paper curl, motion or focus blur, noise, strong JPEG, page small in the frame or margin cut off |
+| photocopy | binarising or noise, streaks, slight skew | second-generation copy: lost contrast, thicker or broken strokes, dark edge band, streaks, skew of 1 to 3 degrees |
+| blur | Gaussian blur | defocus or motion blur |
+| low resolution | long side 960 to 1100 px | long side about 720 to 870 px, compressed twice, as after forwarding in a chat app |
+| stamp | stamp and ticks clear of the values | stamps and pen strokes running across some values |
+
+Some hard thermal bills are printed faded (uneven grey, pale bands). Independently of
+degradation, some bills have low-toner or dot-matrix print, some are dense (9 to 12 lines
+in small print) and some carry a short handwritten note on blank paper. The `note` field
+says which print effect a bill has. Low toner, dot matrix and small print are never put on
+hard pages. Values are meant to stay readable to a careful person at full size; this was
+checked by eye on samples of each hard form, not on every page.
+
+**Severity was raised once.** The first version of the set had only the mild forms. The hard
+forms and the print variety were added after seeing development results of both the OCR
+baseline and Patram, which showed the pages were cleaner than what a bookkeeper receives,
+and before any system was run on the test split. The change applies to both splits in the
+same way. No degradation was tried against either reader while it was being made. Results
+from the earlier images are not comparable with results on these.
 
 ## Conventions a scorer needs
 
@@ -42,13 +68,14 @@ degraded.
 - On the bill book, tax rows that do not apply are printed as labels with an empty box;
   their truth is `null`.
 - `gst_rate` is the total rate on the line.
-- Tax is rounded per line (classic, bilingual, e-invoice and some others, although no
-  per-line tax is printed) or per rate or HSN group. A check of tax against rate times
-  taxable value therefore needs a tolerance of up to about half a paisa per line.
+- Tax is rounded once per printed group: per rate, or per HSN and rate on the layouts with
+  an HSN summary (software, e-invoice). The tax totals are the sums of those rows. On the
+  summary layouts, rate times the total taxable value can therefore differ from the printed
+  tax by up to about half a paisa per HSN group.
 
-Known confounds: all three covered-field bills use the composition layout, and both test
-bills that are not invoices are bilingual with a stamp, so results for those cases cannot
-be separated from the layout.
+Problem cases are spread over layouts, degradations and severities, but each has only a
+few bills (one to two in development, three to five in test), so a result for a single case
+says little and is not separated from the page it happens to be on.
 
 ## Identifiers and safety
 
@@ -88,6 +115,6 @@ audited.
 
 - Eight layouts and a few dozen catalogue items are far less varied than real bills.
 - "Handwriting" is a font: every letter has the same shape each time.
-- Degradations are simulated; there are no real creases, folds or camera shadows.
+- Degradations are simulated. Creases, curl and shadows are image filters, not real paper.
 - English and a little Hindi only. No discounts, cess, freight lines or reverse charge.
 - Results on this set do not show accuracy on real bills.

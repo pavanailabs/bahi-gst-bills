@@ -16,7 +16,7 @@ def entry(seed, split, index, slot):
     b = B.build(seed, split, index, slot)
     return V.ManifestEntry(f"{split}-{index:03d}", split, slot.layout, slot.degradation, slot.case_type, [],
                            b.truth(), b.line_items(), b.expected_reasons, b.expected_flagged,
-                           slot.layout in HELD_OUT, seed, b.note)
+                           held_out_layout=slot.layout in HELD_OUT, severity=slot.severity, seed=seed, note=b.note)
 
 
 def test_grouping_and_words():
@@ -25,7 +25,7 @@ def test_grouping_and_words():
         assert N.words_paise(amount_words(paise, "Indian Rupees")) == paise
 
 
-@pytest.mark.parametrize("split,count", [("dev", 40), ("test", 80)])
+@pytest.mark.parametrize("split,count", [("dev", 60), ("test", 120)])
 def test_schedule(split, count):
     slots = schedule(20261228, split, count)
     assert schedule(20261228, split, 10) == slots[:10]
@@ -35,12 +35,20 @@ def test_schedule(split, count):
         assert all(cases[c] >= 2 for c in CASES)
     else:
         assert not any(s.layout in HELD_OUT for s in slots)
-    assert sum(s.pages == 2 for s in slots) == (2 if split == "dev" else 4)
+    assert sum(s.pages == 2 for s in slots) == (3 if split == "dev" else 6)
+    assert all((s.severity == "none") == (s.degradation == "clean") for s in slots)
+    for n in range(10, count + 1):
+        severities = Counter(s.severity for s in slots[:n])
+        assert abs(severities["mild"] - severities["hard"]) <= 2
+    for case in CASES:
+        hit = [s for s in slots if s.case_type == case]
+        assert len(hit) < 2 or (len({s.layout for s in hit}) > 1 and len({s.degradation for s in hit}) > 1), case
+    assert {s.variant for s in slots if s.case_type == "not_an_invoice"} == {"challan", "quotation"}
 
 
 def test_built_bills_follow_the_rules():
     for seed in SEEDS:
-        for split, count in (("dev", 40), ("test", 80)):
+        for split, count in (("dev", 60), ("test", 120)):
             for index, slot in enumerate(schedule(seed, split, count)):
                 e = entry(seed, split, index, slot)
                 problems = V.check_truth(e) + V.check_sums(e) + V.check_parties(e) + V.check_case(e)

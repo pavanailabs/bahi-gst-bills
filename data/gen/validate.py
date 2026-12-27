@@ -33,16 +33,14 @@ def _round(x: Decimal) -> int:
     return int(x.quantize(Decimal(1), ROUND_HALF_UP))
 
 
-def _tax_options(entry: ManifestEntry, share: Decimal) -> set[int]:
-    """Tax at one rate share, rounded per line, per rate, or per (HSN, rate)."""
-    options = set()
-    for key in (lambda i, x: i, lambda i, x: x.gst_rate, lambda i, x: (x.hsn, x.gst_rate)):
-        groups: dict = {}
-        for i, item in enumerate(entry.lines):
-            amount = item.taxable_amount * Decimal(item.gst_rate) * share / 100
-            groups[key(i, item)] = groups.get(key(i, item), 0) + amount
-        options.add(sum(_round(v) for v in groups.values()))
-    return options
+def _tax(entry: ManifestEntry, share: Decimal) -> int:
+    """Tax at one rate share, rounded once per printed group: (HSN, rate) where the summary shows both."""
+    by_hsn = entry.layout in ("software", "einvoice")
+    groups: dict = {}
+    for item in entry.lines:
+        key = (item.hsn if by_hsn else None, item.gst_rate)
+        groups[key] = groups.get(key, 0) + item.taxable_amount * Decimal(item.gst_rate) * share / 100
+    return sum(_round(v) for v in groups.values())
 
 
 def check_truth(e: ManifestEntry) -> list[str]:
@@ -74,9 +72,9 @@ def check_sums(e: ManifestEntry) -> list[str]:
             bad.append("lines do not add up to the taxable value")
         if (v["igst"] is None) == (v["cgst"] is None) or v["cgst"] != v["sgst"]:
             bad.append("tax must be either IGST or equal CGST and SGST")
-        elif v["igst"] is not None and v["igst"] not in _tax_options(e, Decimal(1)):
+        elif v["igst"] is not None and v["igst"] != _tax(e, Decimal(1)):
             bad.append("IGST does not follow from the lines")
-        elif v["cgst"] is not None and v["cgst"] not in _tax_options(e, Decimal("0.5")):
+        elif v["cgst"] is not None and v["cgst"] != _tax(e, Decimal("0.5")):
             bad.append("CGST does not follow from the lines")
         if any(x.gst_rate not in ("5", "18", "40") for x in e.lines):
             bad.append("rate is not a current slab")
@@ -127,6 +125,8 @@ def check_case(e: ManifestEntry) -> list[str]:
     v = {k: t.value for k, t in e.truth.items()}
     hidden = [k for k, t in e.truth.items() if not t.legible]
     bad = []
+    if e.severity not in ("none", "mild", "hard") or (e.severity == "none") != (e.degradation == "clean"):
+        bad.append(f"severity {e.severity} on a {e.degradation} page")
     if e.case_type == "clean":
         if e.expected_reasons or e.expected_flagged:
             bad.append("clean bill expects a flag")
@@ -155,7 +155,10 @@ def check_images(e: ManifestEntry, root: Path) -> list[str]:
             bad.append(f"{name} is missing")
             continue
         long_side = max(Image.open(path).size)
-        low, high = (900, 1100) if e.degradation == "lowres" else (1600, 2300)
+        if e.degradation == "lowres":
+            low, high = (700, 900) if e.severity == "hard" else (900, 1100)
+        else:
+            low, high = 1600, 2300
         if not low <= long_side <= high:
             bad.append(f"{name}: long side {long_side}")
         if path.stat().st_size >= MAX_BYTES:
@@ -188,6 +191,15 @@ def check_set(entries: list[ManifestEntry]) -> list[str]:
             bad.append(f"{split}: problem share {share:.2f}")
         if split == "test" and len(part) >= 80 and any(problems[c] < 2 for c in CASES):
             bad.append("test: a case type appears fewer than twice")
+        if len(part) >= 60:
+            for case in CASES:
+                hit = [e for e in part if e.case_type == case]
+                for attr in ("layout", "degradation"):
+                    if len(hit) > 1 and len({getattr(e, attr) for e in hit}) < 2:
+                        bad.append(f"{split}: every {case} bill has the same {attr}")
+            kinds = {e.truth["doc_type"].raw for e in part if e.case_type == "not_an_invoice"}
+            if not ("DELIVERY CHALLAN" in kinds and kinds & {"QUOTATION", "PROFORMA INVOICE"}):
+                bad.append(f"{split}: not_an_invoice needs both challans and quotations")
         layouts = SEEN_LAYOUTS + (HELD_OUT if split == "test" else ())
         for n in range(10, len(part) + 1):
             for attr, values in (("layout", layouts), ("degradation", DEGRADATIONS)):
@@ -195,6 +207,9 @@ def check_set(entries: list[ManifestEntry]) -> list[str]:
                 spread = max(counts[x] for x in values) - min(counts[x] for x in values)
                 if spread > 1:
                     bad.append(f"{split}: first {n} are unbalanced by {attr}")
+            sev = Counter(e.severity for e in part[:n])
+            if abs(sev["mild"] - sev["hard"]) > 2:
+                bad.append(f"{split}: first {n} hold {sev['mild']} mild and {sev['hard']} hard")
             flagged = sum(e.case_type != "clean" for e in part[:n])
             if not n // 4 <= flagged <= n // 4 + 1:
                 bad.append(f"{split}: first {n} hold {flagged} problem bills")
@@ -208,7 +223,7 @@ def main() -> None:
     entries = list(read_manifest(args.manifest))
     errors = [f"{e.doc_id}: {m}" for e in entries for m in check_entry(e, args.manifest.parent)]
     errors += check_set(entries)
-    for attr in ("split", "layout", "degradation", "case_type"):
+    for attr in ("split", "layout", "degradation", "severity", "case_type"):
         counts = Counter(getattr(e, attr) for e in entries)
         print(f"{attr}: " + ", ".join(f"{k} {n}" for k, n in sorted(counts.items())))
     for split in ("dev", "test"):

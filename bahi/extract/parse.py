@@ -213,6 +213,21 @@ def doubt(text: str) -> tuple[str | None, bool]:
     return clean.strip() or None, clean != text
 
 
+# --- Names spelled out letter by letter -------------------------------------------
+
+
+def unspell(text: str) -> str:
+    """"S-h-r-e-e T-r-a-d-e-r-s" -> "Shree Traders". A name that is not spelled out comes
+    back unchanged. For names only: in a date or a bill number the hyphens are part of it."""
+    pieces = re.split(r"[-\s]+", text)
+    if len(pieces) < 3 or sum(map(len, pieces)) > 1.5 * len(pieces):
+        return text
+    if "-" not in text:
+        return "".join(pieces)
+    words = " ".join(word.replace("-", "") for word in text.split())
+    return re.sub(r"^M\W?[i1l]?\W?s\b\.?(?= )", "M/s", words)     # the slash of "M/s" comes back as a letter
+
+
 # --- Token positions -------------------------------------------------------------
 
 

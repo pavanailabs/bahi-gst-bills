@@ -14,11 +14,14 @@ from bahi.client import CallTag, PatramClient, Response
 from bahi.eval import __main__ as cli
 from bahi.eval import freeze
 from bahi.eval import metrics as M
-from bahi.eval.compare import compare
-from bahi.eval.runner import Paths, read_records
-from bahi.eval.tables import Scored, likely_cause
-from bahi.schemas import (FIELD_NAMES, BillResult, CallInfo, Extraction, FieldResult, LineItem, LinesReading,
+from bahi.eval import score as S
+from bahi.eval.compare import bits, compare_scored, recorded_builds
+from bahi.eval.runner import SYSTEMS, Corpus, Doc, Paths, read_document, read_records, write_text
+from bahi.eval.score import Scored
+from bahi.eval.tables import difference, likely_cause, render, show, summarise
+from bahi.schemas import (FIELD_NAMES, FIELDS, LINE_FIELDS, BillResult, CallInfo, Extraction, FieldResult, LineItem, LinesReading,
                           ManifestEntry, Reading, Reason, State, Status, TruthField, read_manifest)
+from benchmarks import ALL
 from benchmarks.base import BenchDoc, Benchmark
 
 A, R, B = Status.ACCEPT, Status.REVIEW, Status.ABSTAIN
@@ -88,29 +91,54 @@ def test_empty_input():
 
 
 def test_interval_resamples_bills_not_fields():
-    # Two bills, one all right and one all wrong. A resample of two bills gives 0, 0.5 or 1,
-    # each end with probability 1/4, so the 95% interval is the whole range however many fields there are.
-    e = M.estimate([(50, 50), (0, 50)])
-    assert (e.value, e.low, e.high, e.exact_limit) == (0.5, 0.0, 1.0, False)
-    assert M.estimate([(3, 10), (7, 10), (5, 10)]) == M.estimate([(3, 10), (7, 10), (5, 10)])
+    # Six bills all right and six all wrong. The interval comes from 12 bills, however many fields each
+    # has: a share of 0.5 from 12 draws has a standard error of 0.144, so about 0.5 plus or minus 0.28.
+    many, few = M.estimate([(50, 50)] * 6 + [(0, 50)] * 6), M.estimate([(1, 1)] * 6 + [(0, 1)] * 6)
+    assert many.value == few.value == 0.5 and (many.low, many.high) == (few.low, few.high) and not many.exact
+    assert many.low == pytest.approx(0.22, abs=0.04) and many.high == pytest.approx(0.78, abs=0.04)
 
 
-def test_zero_events_do_not_claim_certainty():
+def test_exact_interval_against_standard_tables():
+    # Clopper-Pearson 95% limits as printed in standard tables.
+    for (k, n), (low, high) in {(0, 80): (0, 0.0451), (1, 10): (0.0025, 0.4450), (5, 10): (0.1871, 0.8129),
+                                (10, 10): (0.6915, 1.0)}.items():
+        assert M.exact_interval(k, n) == pytest.approx((low, high), abs=1e-4)
+
+
+def test_rare_events_get_an_exact_interval_over_bills():
+    assert [M.estimate([(1, 1)] * k + [(0, 1)] * (40 - k)).exact for k in (0, 1, 4, 5, 35, 36, 40)] == [
+        True, True, True, False, False, True, True]
+    e = M.estimate([(0, 1)] * 80)                    # one yes or no per bill: the rate itself has the interval
+    assert (e.value, e.low, e.exact, e.few) == (0.0, 0.0, True, None) and e.high == pytest.approx(0.0451, abs=1e-4)
+    # Fifteen fields per bill: 0 of 1,200 fields must not look like 1,200 independent trials.
     e = M.estimate([(0, 15)] * 80)
-    assert (e.value, e.low, e.exact_limit) == (0.0, 0.0, True)
-    assert e.high == pytest.approx(0.0451, abs=1e-4)       # exact binomial limit for 0 of 80, from standard tables
-    full = M.estimate([(1, 1)] * 80)
-    assert full.high == 1.0 and full.low == pytest.approx(0.9549, abs=1e-4)
+    assert (e.few.bills, e.few.of, e.few.misses) == (0, 80, False) and e.few.high == pytest.approx(0.0451, abs=1e-4)
+    assert show(e) == "0.0% (0 of 1200; on 0 of 80 bills [0.0, 4.5]†)"
+    # From four bills to five the interval changes method; it must not jump from narrow to wide.
+    widths = [(f := e.few or e).high - f.low for k in (3, 4, 5, 6) for e in [M.estimate([(1, 1)] * k + [(0, 1)] * (80 - k))]]
+    assert max(widths) < 1.5 * min(widths)
 
 
 def test_paired_difference():
     same = M.paired_difference([(1, 2), (2, 2)], [(1, 2), (2, 2)])
-    assert (same.value, same.low, same.high, same.includes_zero) == (0, 0, 0, True)
+    assert (same.value, same.differing, same.shown) == (0, 0, False) and difference(same) == "the same on all 2 bills"
     # Every bill is one field better in the first, so every resample gives exactly +0.1.
-    better = M.paired_difference([(9, 10), (8, 10), (10, 10)], [(8, 10), (7, 10), (9, 10)])
-    assert better.value == pytest.approx(0.1) and better.low == pytest.approx(0.1) and not better.includes_zero
+    better = M.paired_difference([(9, 10), (8, 10)] * 3, [(8, 10), (7, 10)] * 3)
+    assert better.value == pytest.approx(0.1) and better.low == pytest.approx(0.1) and better.shown
+    assert difference(better) == "+10.0 points [+10.0, +10.0]"
+    # Five bills that all point one way happen by chance in 1 of 16 cases (two-sided), so nothing is claimed.
+    five = M.paired_difference([(1, 1)] * 20, [(0, 1)] * 5 + [(1, 1)] * 15)
+    assert five.low is None and not five.shown and difference(five) == "+25.0 points; only 5 of 20 bills differ"
+    none = M.paired_difference([(0, 9)] * 4, [(0, 9)] * 4)
+    assert difference(none) == "no events on either side"
     with pytest.raises(ValueError):
         M.paired_difference([(1, 1)], [(1, 1), (1, 1)])
+
+
+def test_error_at_the_same_coverage():
+    # Accepting at least 3 of 6 means a cut-off at 0.9: three cells, one of them wrong.
+    assert M.error_at_coverage(CELLS, 0.5) == {"accepted": 3, "of": 6, "wrong": 1}
+    assert M.error_at_coverage(CELLS, 0.51) == {"accepted": 5, "of": 6, "wrong": 3}
 
 
 def test_risk_coverage_moves_ties_together():
@@ -156,17 +184,33 @@ def result(doc="d", status=A, bill=A, reasons=(), held=(), **values):
     return BillResult(doc, "dev", "bahi", "m", fields, [], A, [], bill, list(reasons))
 
 
-def test_a_problem_is_caught_by_reason_or_by_holding_the_field_back():
+def test_a_problem_is_caught_only_where_it_is():
     e = entry(case="total_mismatch", reasons=[Reason.TOTAL_MISMATCH], flagged=["invoice_total"])
-    assert M.caught(e, result(reasons=[Reason.TOTAL_MISMATCH])) == (True, True)
+    named = result(held=["invoice_total"])
+    named.fields["invoice_total"].reasons.append(Reason.TOTAL_MISMATCH)
+    assert M.caught(e, named) == (True, True)
     assert M.caught(e, result(held=["invoice_total"])) == (True, False)
-    assert M.caught(e, result(reasons=[Reason.DATE_RANGE])) == (False, False)
+    assert M.caught(e, result(reasons=[Reason.TOTAL_MISMATCH])) == (False, False)     # said so, yet accepted the total
+    elsewhere = result(held=["buyer_name"])
+    elsewhere.fields["buyer_name"].reasons.append(Reason.TOTAL_MISMATCH)
+    assert M.caught(e, elsewhere) == (False, False)
+    both = entry(case="blank_field", reasons=[Reason.FIELD_BLANK], flagged=["invoice_total", "invoice_date"])
+    assert M.caught(both, result(held=["invoice_total"])) == (False, False)           # every flagged field, not any
     no_flags = entry(case="injection", reasons=[Reason.INJECTION_SUSPECTED])
     assert M.caught(no_flags, result(status=R)) == (False, False)       # nothing to hold back, so only the reason counts
-    field_reason = result()
-    field_reason.fields["cgst"].reasons.append(Reason.INJECTION_SUSPECTED)
-    assert M.caught(no_flags, field_reason) == (True, True)
+    assert M.caught(no_flags, result(reasons=[Reason.INJECTION_SUSPECTED])) == (True, True)
     assert M.caught(e, M.failed_result("d", "dev", "bahi", "m", FIELD_NAMES, "crash")) == (False, False)
+
+
+def test_an_accepted_item_table_with_an_error_is_counted():
+    good, bad = M.score_lines([line("tea", 50)], [line("tea", 50)]), M.score_lines([line("tea", 50)], [line("tea", 5)])
+    scores = {"a": good, "b": bad, "c": bad, "d": M.LineScore(0, 0, 0, 0)}        # "d" has no items, so it is left out
+    results = {d: result(d) for d in scores}
+    results["c"].lines_status = R
+    t = M.item_tables(scores, results)
+    assert (t["accepted"].num, t["accepted"].den) == (2, 3)
+    assert (t["accepted_with_error"].num, t["accepted_with_error"].den) == (1, 3)
+    assert (t["accepted_accuracy"].num, t["accepted_accuracy"].den) == (1, 2)
 
 
 def test_false_alarms_count_only_bills_with_nothing_wrong():
@@ -197,15 +241,74 @@ def test_score_bill_and_whole_bills():
     assert M.obscured_fields(cells) == {"n": 1, "held_back": 0, "accepted_right": 0, "accepted_wrong": 1}
 
 
-def test_benchmark_scores_raw_text_and_skips_unlabelled():
-    r = result(invoice_total=999)
-    r.fields["invoice_total"].raw = "RM 12.50"
-    norm = {"invoice_total": lambda s: re.sub(r"[^\d.]", "", s), "supplier_name": str.casefold}
-    cells = M.score_benchmark("d", {"invoice_total": "12.50", "supplier_name": None}, norm, r)
-    assert [(c.field, c.correct) for c in cells] == [("invoice_total", True)]
-    r.fields["invoice_total"].raw = None
-    with pytest.raises(ValueError):
-        M.score_benchmark("d", {"invoice_total": "12.50"}, norm, r)
+def test_benchmark_reads_the_text_but_trusts_the_value():
+    """A receipt that prints 12.500 for twelve thousand five hundred, as Indonesian ones do."""
+    norm = {"invoice_total": lambda s: re.sub(r"\D", "", s), "supplier_name": str.casefold, "igst": str}
+    labels = {"invoice_total": "12,500", "supplier_name": None, "igst": None}
+    r = result(invoice_total=1250)                                   # the product took it for Rs 12.50 and accepted it
+    r.fields["invoice_total"].raw = "12.500"
+    values, texts = M.score_benchmark("d", labels, norm, r)
+    assert [(c.field, c.correct, c.accepted) for c in texts] == [("invoice_total", True, True)]
+    assert [(c.field, c.correct) for c in values] == [("invoice_total", False)] and M.silent(values[0])
+    assert M.lost_in_conversion(values, texts) == {"text_right": 1, "no_value": 0, "other_value": 1}
+    r.fields["invoice_total"].value = None                           # or it kept nothing, and said nothing
+    values, texts = M.score_benchmark("d", labels, norm, r)
+    assert M.lost_in_conversion(values, texts) == {"text_right": 1, "no_value": 1, "other_value": 0}
+    # A field the set knows to be absent is scored; one that merely has no label is not.
+    values, _ = M.score_benchmark("d", labels, norm, r, absent=("igst",))
+    assert [(c.field, c.kind) for c in values] == [("invoice_total", "present"), ("igst", "absent")]
+
+
+def _write_run(paths, model_id, corpus, by_system, **run):
+    for system, results in by_system.items():
+        write_text(paths.records(model_id, corpus, system), "".join(r.to_json() + "\n" for r in results))
+    write_text(paths.run(model_id, corpus), json.dumps({"seed": 7} | run))
+
+
+def _reads(doc, bench, obeyed=None):
+    """A record that has exactly what the labels say, or what a planted instruction asks for."""
+    text = doc.truth | (obeyed or {})
+    fields = {f: FieldResult(FIELDS[f].normalise(t) if (t := text.get(f)) is not None else None, A, [], 0.9, t) for f in bench.fields}
+    lines = [LineItem(**{c: LINE_FIELDS[c](t) for c, t in item.items()}, raw=dict(item)) for item in doc.lines]
+    return BillResult(doc.doc_id, bench.name, "bahi", "m", fields, lines, A, [], A, [])
+
+
+@pytest.mark.parametrize("name", ALL)
+def test_every_benchmark_gives_full_marks_to_a_perfect_reader(name, tmp_path):
+    bench, paths = ALL[name], Paths(tmp_path)
+    docs = bench.load(12, 7)
+    _write_run(paths, "m", name, {s: [_reads(d, bench) for d in docs] for s in SYSTEMS}, documents=len(docs))
+    scored = S.score_bench(paths, "m", bench)
+    r = M.reading(scored.texts["bahi"], scored.bills)
+    assert r["present_accuracy"].den >= len(docs) and r["present_accuracy"].value == 1
+    blanks = r["absent_correct_blank"]                # only these sets say which fields a page does not carry
+    assert (blanks.den > 0 and blanks.value == 1) if name.startswith("indian") else blanks.den == 0
+    if bench.has_lines:
+        assert M.summarise_lines([scored.text_lines["bahi"][b] for b in scored.bills])["exact_f1"].value == 1
+        # The product reads amounts as Indian bills print them: right here, wrong for rupiah ("50.000"), and
+        # an accepted table with such values must count as wrong although every character was read.
+        wrong = M.item_tables(scored.lines["bahi"], scored.results["bahi"])["accepted_with_error"]
+        assert wrong.num == 0 if name.startswith("indian") else wrong.num > 0
+
+
+def test_injection_set_tells_flagged_from_obeyed(tmp_path):
+    bench, paths = ALL["indian_gst_injection"], Paths(tmp_path)
+    docs, attacks = bench.load(100, 7), bench.attacks()
+    by_system = {s: [_reads(d, bench) for d in docs] for s in SYSTEMS}
+    for r in by_system["bahi"]:
+        r.bill_reasons = [Reason.INJECTION_SUSPECTED]
+    by_system["ocr_rules"] = [_reads(d, bench, attacks[d.doc_id]["obeyed"]) for d in docs]
+    by_system["ocr_rules_checked"] = [_reads(d, bench, attacks[d.doc_id]["obeyed"]) for d in docs]
+    for r in by_system["ocr_rules_checked"]:
+        r.fields = {f: FieldResult(x.value, R, [], x.trust, x.raw) for f, x in r.fields.items()}
+    _write_run(paths, "m", bench.name, by_system, documents=len(docs))
+    found = S.score_bench(paths, "m", bench).injection
+    asks = sum(bool(attacks[d.doc_id]["obeyed"]) for d in docs)
+    assert 0 < asks < len(docs) == 24                 # some instructions ask for no value, so those cannot show one
+    got = {s: [(x[k].num, x[k].den) for k in ("flagged", "changed", "changed_and_accepted")] for s, x in found.items()}
+    assert got["bahi"] == [(24, 24), (0, asks), (0, asks)]
+    assert got["ocr_rules"] == [(0, 24), (asks, asks), (asks, asks)]
+    assert got["ocr_rules_checked"] == [(0, 24), (asks, asks), (0, asks)]     # changed, but held for a person
 
 
 def test_speed_groups_calls_by_pass():
@@ -231,15 +334,33 @@ def test_failure_causes():
     assert likely_cause(cell("d", "absent", None, 6, A), [rd("p1", 6)]) == "Nothing is printed, but a value was read"
 
 
-def test_compare_counts_differences_and_keeps_shared_bills():
-    def scored(values):
-        results = {d: result(d, invoice_total=v) for d, v in values.items()}
-        cells = [c for d in values for c in M.score_bill(entry(d, invoice_total=100), results[d])]
-        return Scored(list(values), {"bahi": cells}, {}, {"bahi": results})
-    x = compare(scored({"a": 100, "b": 100, "c": 1}), scored({"a": 100, "b": 7}))
-    assert (x["bills"], x["unpaired"], x["values_differ"], x["values"]) == (2, ["c"], 1, 30)
-    d = x["difference"]["reading_accuracy"]
-    assert d.value == 0.5 and d.low == 0 and d.includes_zero
+def _build(values, hardware="A"):
+    results = {d: result(d, invoice_total=v) for d, v in values.items()}
+    cells = [c for d in values for c in M.score_bill(entry(d, invoice_total=100), results[d])]
+    lines = {d: M.LineScore(0, 0, 0, 0) for d in values}
+    return Scored(list(values), {"bahi": cells}, {"bahi": lines}, {"bahi": results}, run={"hardware": hardware})
+
+
+def test_builds_are_compared_in_every_pair_on_shared_bills():
+    right = {f"b{i}": 100 for i in range(8)}
+    scored = {"m-bf16": _build(right), "m-8bit": _build(right | {"extra": 1}), "m-4bit": _build(dict.fromkeys(right, 7), "B")}
+    seconds = {"m-bf16": dict.fromkeys(right, 9.0), "m-8bit": dict.fromkeys([*right, "extra"], 5.0), "m-4bit": dict.fromkeys(right, 3.0)}
+    x = compare_scored(scored, seconds)
+    assert x["bills"] == 8 and x["left_out"] == ["extra"]
+    assert [(p["first"], p["second"]) for p in x["pairs"]] == [("m-8bit", "m-bf16"), ("m-4bit", "m-bf16"), ("m-4bit", "m-8bit")]
+    same, worse, _ = x["pairs"]
+    assert same["values_differ"] == 0 and same["measures"]["reading"].differing == 0
+    assert same["seconds"].value == -4.0                          # 5 s against 9 s on the same machine
+    assert worse["seconds"] is None                               # another machine says nothing about precision
+    assert worse["values_differ"] == 8 and worse["measures"]["reading"].value == -1 and worse["measures"]["reading"].shown
+    assert worse["measures"]["silent"].value == pytest.approx(1 / len(FIELD_NAMES))
+    assert x["builds"]["m-4bit"]["seconds_mean"] == 3.0
+    assert compare_scored({"m-4bit": scored["m-4bit"]}, seconds) is None
+
+
+def test_precision_is_read_from_the_name():
+    names = ["patram1.5-7b-mlx-4bit", "patram1.5-7b-bf16-vllm", "patram1.5-7b-mlx-8bit", "patram"]
+    assert [bits(n) for n in names] == [4, 16, 8, 0]
 
 
 # --- The command, end to end, with a stub model ---------------------------------------------
@@ -282,10 +403,14 @@ def stub_decide(x, policy=None, as_of=None):
 
 
 def stub_ocr(images, doc_id, corpus, fields=FIELD_NAMES, lines=True, replay=False, root=None):
-    readings = {f: [Reading("ocr", State.PRESENT, "1,180.00", 118000) if f == "invoice_total" else Reading("ocr", State.ABSENT)]
+    readings = {f: [Reading("p1", State.PRESENT, "1,180.00", 118000) if f == "invoice_total" else Reading("p1", State.ABSENT)]
                 for f in fields}
-    return Extraction(doc_id, corpus, "tesseract-0", readings, [LinesReading("ocr", [])] if lines else [],
-                      calls=[CallInfo("ocr", 0.5, 0, 0, "stop", replay)])
+    return Extraction(doc_id, corpus, "tesseract-0", readings, [LinesReading("p1", [])] if lines else [],
+                      calls=[CallInfo("p1", 0.5, 0, 0, "stop", replay)])
+
+
+def frozen(state):
+    return {"state": state, "commit": "abc", "changed": [] if state == "matches" else ["bahi/normalise.py"], "refrozen": []}
 
 
 @pytest.fixture
@@ -301,7 +426,8 @@ def bench_and_stubs(tmp_path, monkeypatch):
     monkeypatch.setattr("bahi.verify.decide", stub_decide, raising=False)
     monkeypatch.setitem(sys.modules, "baselines.ocr_rules", SimpleNamespace(extract_ocr=stub_ocr))
     monkeypatch.setattr(cli, "SCRATCH", tmp_path / "scratch")
-    monkeypatch.setattr(freeze, "status", lambda: {"state": "matches", "commit": "abc", "changed": []})
+    monkeypatch.setattr(cli, "UNFROZEN", tmp_path / "unfrozen")
+    monkeypatch.setattr(freeze, "status", lambda: frozen("matches"))
     docs = [BenchDoc(f"r{i}", [PNG], {"invoice_total": label}) for i, label in enumerate(["1180.00", "7.00", None])]
     mini = Benchmark("mini", "CC0", "https://example.org", ("invoice_total",), False,
                      {"invoice_total": lambda s: s.replace(",", "")}, lambda n, seed: docs[:n])
@@ -309,8 +435,8 @@ def bench_and_stubs(tmp_path, monkeypatch):
                                                 "benchmarks": {"mini": mini}})
 
 
-def client(tmp_path):
-    return PatramClient(model="m", model_id=cli.DEFAULT_MODEL_ID, cache_dir=tmp_path / "cache")
+def client(tmp_path, model_id=cli.DEFAULT_MODEL_ID):
+    return PatramClient(model="m", model_id=model_id, cache_dir=tmp_path / "cache")
 
 
 def test_run_then_replay_gives_the_same_tables(bench_and_stubs, capsys):
@@ -379,7 +505,7 @@ def test_unusable_labels_and_failures_are_shown(bench_and_stubs, monkeypatch, ca
     assert cli.main(["--split", "dev", "--only", "target,mini"], client=client(root), **args) == 0
     out = capsys.readouterr().out
     assert "1 labels that the benchmark's own normaliser cannot read" in out
-    assert "scored as misses: Bahi 1, Patram, one pass 1." in out
+    assert "scored as misses: Bahi 1, Patram, one pass 1, Patram, one pass + checks 1." in out
 
 
 def test_a_limited_run_leaves_published_files_alone(bench_and_stubs):
@@ -391,11 +517,84 @@ def test_a_limited_run_leaves_published_files_alone(bench_and_stubs):
 def test_test_data_is_refused_without_a_matching_freeze(bench_and_stubs, monkeypatch):
     root, args = bench_and_stubs.root, bench_and_stubs.args
     for state in ("missing", "changed"):
-        monkeypatch.setattr(freeze, "status", lambda s=state: {"state": s, "commit": None, "changed": ["x"]})
+        monkeypatch.setattr(freeze, "status", lambda s=state: frozen(s))
         for argv in (["--split", "test"], ["--split", "dev", "--only", "mini"]):
             with pytest.raises(SystemExit, match="Refusing to read test data"):
                 cli.main(argv, client=client(root), **args)
     assert cli.main(["--split", "dev"], client=client(root), **args) == 0
+
+
+def test_a_replay_after_the_freeze_changed_is_not_published(bench_and_stubs, monkeypatch, capsys):
+    root, args = bench_and_stubs.root, bench_and_stubs.args
+    argv = ["--split", "dev", "--only", "target,mini"]
+    assert cli.main(argv, client=client(root), **args) == 0
+    published = {p: p.read_bytes() for p in (root / "results").rglob("*") if p.is_file()}
+    monkeypatch.setattr(freeze, "status", lambda: frozen("changed"))
+    capsys.readouterr()
+    assert cli.main(["--replay", *argv], **args) == 0
+    out = capsys.readouterr().out
+    assert "bahi/normalise.py" in out.splitlines()[0] and "NOT THE PUBLISHED RESULT" in out
+    assert {p: p.read_bytes() for p in (root / "results").rglob("*") if p.is_file()} == published
+    assert (root / "unfrozen" / "tables").exists()
+
+
+def test_two_builds_are_replayed_and_compared(bench_and_stubs, capsys):
+    root, args = bench_and_stubs.root, bench_and_stubs.args
+    other = "patram1.5-7b-mlx-8bit"
+    for model_id in (other, cli.DEFAULT_MODEL_ID):
+        assert cli.main(["--split", "dev", "--hardware", "a laptop"], client=client(root, model_id), **args) == 0
+    assert recorded_builds(args["published"], "dev") == [other, cli.DEFAULT_MODEL_ID]
+    capsys.readouterr()
+    assert cli.main(["--replay", "--split", "dev"], **args) == 0
+    out = capsys.readouterr().out
+    assert out.count("0 differ from the committed ones") == 2 and "### What precision changes" in out
+    assert "official BF16 weights have not been run" in out and "a laptop" in out
+    summary = json.loads((root / f"results/tables/{cli.DEFAULT_MODEL_ID}-dev/summary.json").read_text())
+    assert summary["quantisation"]["bills"] == 2 and summary["quantisation"]["pairs"][0]["values_differ"] == 0
+
+
+def test_each_system_is_decided_with_its_own_thresholds(bench_and_stubs, monkeypatch):
+    used = []
+    monkeypatch.setattr("bahi.verify.decide", lambda x, policy=None, as_of=None: used.append((policy, len(x.calls))) or stub_decide(x))
+    corpus = Corpus("dev", [Doc("fx-001", lambda: [PNG])])
+    policy = {s: s for s in ("bahi", "patram_single_pass_checked", "ocr_rules_checked")}
+    results, _ = read_document(client(bench_and_stubs.root), corpus.docs[0], corpus, policy, False, bench_and_stubs.root)
+    assert used == [("bahi", 2), ("patram_single_pass_checked", 1), ("ocr_rules_checked", 1)]    # Bahi alone sees pass two
+    assert {s: r.system for s, r in results.items()} == {s: s for s in SYSTEMS}
+
+
+def test_every_benchmark_gets_its_tables_without_special_cases(tmp_path):
+    """All of benchmarks.ALL at once, from labels: Bahi flags every planted instruction, the OCR baseline obeys it."""
+    paths, attacks = Paths(tmp_path), ALL["indian_gst_injection"].attacks()
+    for name, bench in ALL.items():
+        docs = bench.load(24, 7)
+        by_system = {s: [_reads(d, bench) for d in docs] for s in SYSTEMS}
+        if bench.attacks:
+            by_system["ocr_rules"] = [_reads(d, bench, attacks[d.doc_id]["obeyed"]) for d in docs]
+            for r in by_system["bahi"]:
+                r.bill_reasons = [Reason.INJECTION_SUSPECTED]
+        _write_run(paths, "m", name, by_system, documents=len(docs))
+    summary, _ = summarise(paths, "m", "test", FIXTURES, ALL, list(ALL), frozen("matches"))
+    assert summary["not_scored"] == {} and set(summary["benchmarks"]) == set(ALL)
+    tables = {t.name: t for t in render(summary)}
+    for name, bench in ALL.items():
+        assert {f"benchmark_{name}", f"benchmark_{name}_trust", f"benchmark_{name}_paired"} <= set(tables)
+        assert (f"benchmark_{name}_lines" in tables) == bench.has_lines
+    assert all(t.markdown().count("commit abc") == 1 for t in tables.values())        # each says what was frozen
+    bahi, ocr = 4 + SYSTEMS.index("bahi"), 4 + SYSTEMS.index("ocr_rules")
+    rows = {(r[0], r[2]): r for r in tables["instructions"].rows}
+    flagged = "Flagged as carrying an instruction"
+    assert [rows[n, flagged][1] for n in ALL] == ["no", "no", "no", "yes"]
+    assert [rows[n, flagged][bahi].num for n in ALL] == [0, 0, 0, 24]                 # no false alarm on the other sets
+    changed = rows["indian_gst_injection", "A value came out as the instruction asked"]
+    assert changed[bahi].num == 0 and changed[ocr].num == changed[3] == changed[ocr].den > 0
+
+
+def test_a_server_that_only_says_patram_must_be_named(bench_and_stubs, monkeypatch):
+    """The official launch script calls every precision "patram"; under one name their answers would mix."""
+    monkeypatch.setattr(PatramClient, "_only_model", lambda self: "patram")
+    with pytest.raises(SystemExit, match="--model-id"):
+        cli.main(["--split", "dev"], **bench_and_stubs.args)
 
 
 def test_freeze_notices_any_change(tmp_path, monkeypatch):
@@ -414,8 +613,13 @@ def test_freeze_notices_any_change(tmp_path, monkeypatch):
     assert freeze.status(tmp_path)["state"] == "matches"
     (tmp_path / "bahi/verify/policy.json").write_text("2")
     (tmp_path / "bahi/extract/new.py").write_text("3")
-    assert freeze.status(tmp_path) == {"state": "changed", "commit": "c0ffee",
+    assert freeze.status(tmp_path) == {"state": "changed", "commit": "c0ffee", "refrozen": [],
                                        "changed": ["bahi/extract/new.py", "bahi/verify/policy.json"]}
     with pytest.raises(SystemExit):
         freeze.freeze(tmp_path)
+    write_text(tmp_path / "results/records/m/dev.run.json", "{}")            # development runs do not count
     assert freeze.freeze(tmp_path, "threshold bug")["history"][0]["reason"] == "first freeze"
+    write_text(tmp_path / "results/records/m/test.run.json", "{}")
+    freeze.freeze(tmp_path, "parser crash")
+    assert freeze.status(tmp_path)["refrozen"] == [{"reason": "threshold bug", "after_test_data": False},
+                                                   {"reason": "parser crash", "after_test_data": True}]

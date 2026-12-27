@@ -10,7 +10,7 @@ from bahi.schemas import (FIELD_NAMES, Extraction, LineItem, LinesReading, Readi
                           read_manifest)
 from bahi.verify import decide, fit
 from bahi.verify.policy import load_policy
-from bahi.verify.rules import RulesConfig, check, support
+from bahi.verify.rules import RulesConfig, check, plausible, support
 
 AS_OF = date(2026, 12, 28)
 MANIFEST = Path(__file__).parent / "fixtures" / "manifest.jsonl"
@@ -231,6 +231,85 @@ def test_absent_needs_two_passes_or_an_explanation():
     assert two.fields["buyer_gstin"].status == Status.ACCEPT
 
 
+# --- What an answer can mean in its field --------------------------------------
+
+
+@pytest.mark.parametrize("read, meant", [
+    ("29AAAZKI234K1ZA", "29AAAZK1234K1ZA"),      # a digit slot
+    ("2BAAA2K1Z34K12A", "28AAAZK1234K1ZA"),      # digits, letters and the fixed Z
+    ("29AAAZK1234KIZO", "29AAAZK1234KIZO"),      # the two open positions stay as read
+    ("29AAAZK234K1ZA", "29AAAZK234K1ZA"),        # a character is missing: nothing is guessed
+])
+def test_gstin_characters_follow_their_position(read, meant):
+    assert plausible("supplier_gstin", read) == meant
+
+
+def test_two_readings_of_one_gstin_agree_after_that():
+    misread = SUPPLIER.replace("1234", "I234")
+    field = run(extraction(bill(), supplier_gstin=[("p1", misread), ("p2", SUPPLIER)])).fields["supplier_gstin"]
+    assert (field.value, field.status) == (SUPPLIER, Status.ACCEPT)
+
+
+def test_misprinted_check_digit_is_never_repaired():
+    for wrong in "".join(c for c in gstin.ALPHABET if c != SUPPLIER[-1]):
+        field = run(extraction(bill(supplier_gstin=SUPPLIER[:-1] + wrong))).fields["supplier_gstin"]
+        assert field.value == SUPPLIER[:-1] + wrong and field.status == Status.REVIEW
+
+
+def test_gstin_with_a_valid_check_digit_is_proposed_but_not_accepted_against_a_majority():
+    wrong = SUPPLIER[:-1] + ("0" if SUPPLIER[-1] != "0" else "1")
+    reads = [("p1", SUPPLIER), ("p2", wrong), ("p3", wrong)]
+    field = run(extraction(bill(), supplier_gstin=reads)).fields["supplier_gstin"]
+    assert (field.value, field.status) == (SUPPLIER, Status.REVIEW)
+    # The buyer's GSTIN, valid as it is, does not outweigh two passes that found none for the seller.
+    field = run(extraction(bill(), supplier_gstin=[("p1", BUYER), ("p2", None), ("p3", None)])).fields["supplier_gstin"]
+    assert field.value is None and field.status != Status.ACCEPT
+
+
+def test_impossible_amounts_are_not_answers():
+    result = run(extraction(bill(round_off=None), round_off=[("p1", None), ("p2", 236529), ("p3", None)],
+                            igst=[("p1", -30), ("p2", None), ("p3", None)]))
+    assert result.fields["round_off"].status == result.fields["igst"].status == Status.ACCEPT
+
+
+def test_value_that_another_pass_gives_to_the_other_party_is_held():
+    result = run(extraction(bill(), supplier_gstin=[("p1", BUYER), ("p2", BUYER)], buyer_gstin=[("p1", BUYER), ("p2", BUYER)]))
+    assert {result.fields[f].status for f in ("supplier_gstin", "buyer_gstin")} == {Status.REVIEW}
+    assert Reason.PASSES_DISAGREE in result.fields["buyer_gstin"].reasons
+    # One stray pass does not hold back what two others agree on.
+    result = run(extraction(bill(), supplier_name=[("p1", "tunga stores"), ("p2", "kaveri traders"), ("p3", "kaveri traders")]))
+    assert result.fields["buyer_name"].status == Status.ACCEPT
+
+
+def test_a_gstin_given_to_both_parties_stays_with_the_one_more_passes_name():
+    # The seller prints none; the first read files the customer's under both.
+    result = run(extraction(bill(), supplier_gstin=[("p1", BUYER), ("p2", None), ("p3", None)]))
+    supplier, buyer = result.fields["supplier_gstin"], result.fields["buyer_gstin"]
+    assert supplier.value is None and supplier.reasons[0] == Reason.SUPPLIER_GSTIN_MISSING
+    assert (buyer.value, buyer.status) == (BUYER, Status.ACCEPT)
+
+
+def test_swapped_parties_are_not_settled_by_a_majority():
+    # Two passes take the more prominent customer block for the seller's: that must not outvote the third.
+    names = {"supplier_name": [("p1", "tunga stores"), ("p2", "kaveri traders"), ("p3", "tunga stores")],
+             "buyer_name": [("p1", "kaveri traders"), ("p2", "tunga stores"), ("p3", "kaveri traders")]}
+    result = run(extraction(bill(), **names))
+    assert {result.fields[n].status for n in names} == {Status.REVIEW}
+
+
+def test_paise_left_over_put_a_missing_round_off_in_doubt():
+    result = run(extraction(bill(invoice_total=118030, amount_in_words=118030)))
+    assert result.fields["round_off"].status == Status.ABSTAIN
+    assert Reason.TOTAL_MISMATCH not in result.bill_reasons
+
+
+def test_a_bill_with_an_unanswered_question_is_never_accepted_whole():
+    x = extraction(bill())
+    x.errors = ["p2.instructions: call failed"]
+    result = run(x)
+    assert result.bill_status == Status.REVIEW and {f.status for f in result.fields.values()} == {Status.ACCEPT}
+
+
 def test_empty_unreadable_and_unparsed_readings():
     x = extraction(bill(), passes=("p1",), lines=[], buyer_name=[], supplier_name=[("p1", State.UNREADABLE)])
     x.readings["invoice_date"] = [Reading("p1", State.PRESENT, "5th Nvmbr")]
@@ -318,9 +397,34 @@ def test_fit_picks_cautious_thresholds_and_reads_back(tmp_path):
     assert fitted["fitted"] and all(t >= fit.FLOOR for t in fitted["thresholds"].values())
     assert run(x, policy=fitted).bill_status == Status.ACCEPT
 
+    assert fitted["floor"] == fit.CAUTIOUS and all(t >= fit.CAUTIOUS for t in fitted["thresholds"].values())
+
     table = fit.trade_off([(0.9, True, True), (0.8, True, True), (0.6, False, True)])
     assert fit.pick(table, 0.005) == 0.8
     assert fit.pick(fit.trade_off([(0.9, False, True)]), 0.005) == fit.NOTHING
+
+
+def test_fit_can_raise_a_threshold_but_not_lower_it_below_the_floor():
+    rows = [(0.95, True, True), (0.85, False, True), (0.7, True, True)]
+    assert fit.pick(fit.trade_off(rows, fit.CAUTIOUS), 0.005) == 0.95
+    rows = [(0.95, True, True), (0.6, True, True)]
+    assert fit.pick(fit.trade_off(rows), 0.005) == 0.6
+    assert fit.pick(fit.trade_off(rows, fit.CAUTIOUS), 0.005) == fit.AGREED
+
+
+def test_fit_without_errors_still_accepts_two_passes_from_a_server_without_probabilities():
+    clean = [(0.83, True, True)] * 50
+    assert fit.pick(fit.trade_off(clean, fit.CAUTIOUS), 0.005) <= fit.AGREED
+    assert fit.pick(fit.trade_off([*clean, (0.82, False, True)], fit.CAUTIOUS), 0.005) == 0.83
+
+
+def test_one_unsure_letter_does_not_outweigh_a_certain_read():
+    sure, unsure = [("p1", "kaveri traders", 0.97), ("p2", "kaveri traders", 0.45)], [
+        ("p1", "kaveri traders", 0.3), ("p2", "kaveri traders", 0.4)]
+    for reads, status in ((sure, Status.ACCEPT), (unsure, Status.REVIEW)):
+        x = extraction(bill())
+        x.readings["supplier_name"] = [reading(p, v, c) for p, v, c in reads]
+        assert run(x).fields["supplier_name"].status == status
 
 
 def test_fit_refuses_anything_outside_dev():

@@ -4,7 +4,7 @@ import pytest
 
 from bahi import gstin
 from bahi import normalise as N
-from bahi.client import CallTag, PatramClient, Recorder, ReplayClient, ReplayMiss, Response, Token
+from bahi.client import CallTag, PatramClient, Recorder, ReplayClient, ReplayMiss, Response, Token, UnnamedBuild
 from bahi.schemas import BillResult, read_manifest
 
 
@@ -32,10 +32,21 @@ def test_state(text, code):
     assert N.state_code(text) == code
 
 
+@pytest.mark.parametrize("text,code", [
+    ("Karnataka (27)", None), ("27-Karnataka", None), ("State: Karnataka, Code: 27", None),      # name and code disagree
+    ("Karnataka (29)", "29"), ("29-Karnataka", "29"), ("State: Karnataka, Code: 29", "29"),
+    ("Andhra Pradesh (28)", "37"), ("Andhra Pradesh (37)", "37"),                                # its code before 2014
+    ("Karnataka 560027", "29"),                                                                  # a PIN code is no state code
+])
+def test_a_state_beside_another_states_code_is_unreadable(text, code):
+    assert N.state_code(text) == code
+
+
 @pytest.mark.parametrize("text,paise", [
     ("Rupees One Lakh Two Thousand and Fifty Only", 10205000), ("INR Twelve Thousand Three Hundred Forty Five Only", 1234500),
     ("Rupees Five Hundred and Fifty Paise Only", 50050), ("Rupees Ten and Paise Fifty Only", 1050), ("Nonsense words", None),
     ("Rupees Twenty One Thousand Two Hundred Thirty Five and Forty Two Paise Only", 2123542), ("One Crore Rupees", 1000000000),
+    ("Rupees Seventy and Forty Eight Only", None), ("Rupees Twenty Five Hundred Only", 250000), ("Five Nine", None),
 ])
 def test_words(text, paise):
     assert N.words_paise(text) == paise
@@ -59,6 +70,13 @@ def test_fixtures_round_trip():
         assert type(e).from_json(e.to_json()) == e
     for line in open("tests/fixtures/results.jsonl"):
         assert BillResult.from_json(BillResult.from_json(line).to_json()) == BillResult.from_json(line)
+
+
+def test_a_server_that_does_not_name_its_build_is_refused(tmp_path, monkeypatch):
+    monkeypatch.setattr(PatramClient, "_only_model", lambda self: "patram")
+    with pytest.raises(UnnamedBuild):
+        PatramClient(cache_dir=tmp_path)
+    assert PatramClient(model_id="patram1.5-7b-bf16-vllm", cache_dir=tmp_path).model == "patram"
 
 
 def test_cache_record_replay(tmp_path, monkeypatch):

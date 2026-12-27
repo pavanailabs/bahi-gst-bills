@@ -26,8 +26,11 @@ P1_KEYS = {
     "amount_in_words": "amount_in_words",
 }
 P1_NOTES = {
-    "place_of_supply": "place_of_supply counts only if the page labels it (Place of Supply, POS): an address is not one.",
+    "place_of_supply": "place_of_supply is only what follows a printed label Place of Supply or POS; without such a "
+                       "label it is null, even if an address names a state.",
     "supplier_gstin": "A GSTIN belongs to the business it is printed under.",
+    "igst": "Give total_cgst, total_sgst and total_igst each only from the line that carries that name; "
+            "a bill with IGST has no CGST or SGST.",
 }
 P1_MAX_TOKENS = 700
 
@@ -68,26 +71,36 @@ INSTRUCTIONS_MAX_TOKENS = 120
 
 TOP = ("doc_type", "supplier_name", "supplier_gstin", "invoice_number", "invoice_date", "buyer_name", "buyer_gstin",
        "place_of_supply")
+# Patram tends to drop, double or swap a character inside a GSTIN when it writes it in one go, as the
+# first read does. Written one by one they come out right more often, and the two reads err differently.
+SPELL = " Write its characters one by one, separated by spaces, exactly as printed."
+# Reading a rare name at a glance, Patram writes a likelier one: "Rituwan" or "Rituvaan" for "Rituvan", on the first
+# read and the second alike. Letter by letter it copies what is there. Hyphens keep the breaks between words. The example
+# must not look like a business name: with "Traders" in it, "Amoghya Trading Co." came back as "Amoghya Traders".
+SPELL_NAME = (" Spell it out letter by letter: a hyphen between the letters of a word and a space between words, "
+              "as in B-l-u-e K-i-t-e.")
 QUESTIONS = {
     "doc_type": "What kind of document is this? Reply with one of: tax_invoice (any invoice or retail bill), "
                 "bill_of_supply, other (a quotation, estimate, proforma, order or delivery challan).",
-    "supplier_name": "Which business issued this bill?",
-    "supplier_gstin": "Does the business that issued this bill print its own GSTIN? The customer's GSTIN does not count.",
+    "supplier_name": "Read only the name of the business that issued this bill." + SPELL_NAME,
+    # Many small sellers have no GSTIN. Asked to read one, Patram offers the customer's; asked whether there is one, it says no.
+    "supplier_gstin": "Does the business that issued this bill print its own GSTIN? The customer's GSTIN does not count. "
+                      "If it does, write that GSTIN's characters one by one, separated by spaces, exactly as printed.",
     "invoice_number": "What is the number of this bill?",
     "invoice_date": "On what date was this bill issued?",
-    "buyer_name": "Who is the customer billed here?",
-    "buyer_gstin": "What GSTIN is printed for the customer? The seller's own GSTIN does not count.",
+    "buyer_name": "Who is the customer this bill is made out to?" + SPELL_NAME,
+    "buyer_gstin": "Read the GSTIN printed for the customer. The seller's own GSTIN does not count." + SPELL,
     "place_of_supply": "Which state is printed as the place of supply (POS)? The state in an address does not count.",
-    "taxable_value": "What is printed as the taxable value or sub-total, before tax is added? The final total does not count.",
-    "cgst": "How much is the CGST for the whole bill, in rupees?",
-    "sgst": "How much is the SGST for the whole bill, in rupees?",
-    "igst": "How much is the IGST for the whole bill, in rupees?",
-    "round_off": "What amount is printed for rounding off?",
-    "invoice_total": "What is the final amount to be paid on this bill?",
+    "taxable_value": "Which figure is printed as the taxable value or sub-total, before tax is added? The final total does not count.",
+    "cgst": "What amount is printed for CGST in the totals of this bill?",
+    "sgst": "What amount is printed for SGST in the totals of this bill?",
+    "igst": "What amount is printed for IGST in the totals of this bill?",
+    "round_off": "What amount is printed for rounding off, with its plus or minus sign?",
+    "invoice_total": "What is the final amount to be paid on this bill, in figures?",
     "amount_in_words": "How is the final amount written out in words?",
 }
 # On some layouts the customer's block is the more prominent one. The signature says "For <seller>", which settles it.
-SIGNATURE = 'Read only the business name printed with the signature, after "For".'
+SIGNATURE = 'Read only the business name printed with the signature, after "For".' + SPELL_NAME
 ANSWER_RULE = (' Reply with the answer only, copied as printed. If the page does not print it, reply "none". '
                'If it is printed but cannot be read, reply "unclear".')
 QUESTION_MAX_TOKENS = 80
@@ -100,40 +113,34 @@ def question(name: str) -> str:
 def signature() -> str:
     return SIGNATURE + ANSWER_RULE
 
+
 # --- Third read: only what the first two leave open, on a closer slice of the page ------
 
 CLOSER = {
     "doc_type": "Read only the title of this document.",
-    "supplier_name": "Read only the name of the business that issued this bill, as printed in its heading.",
+    "supplier_name": "Read only the name of the business that issued this bill, as printed in its heading." + SPELL_NAME,
+    "supplier_gstin": QUESTIONS["supplier_gstin"],
     "invoice_number": "Read only the number of this bill. Write its characters one by one, separated by spaces.",
     "invoice_date": "Read only the date of this bill.",
-    "buyer_name": "Read only the name of the customer this bill is made out to.",
+    "buyer_name": "Read only the name of the customer this bill is made out to, in the address block." + SPELL_NAME,
+    "buyer_gstin": QUESTIONS["buyer_gstin"],
     "place_of_supply": "Read only the line that says Place of Supply or POS.",
     "taxable_value": "Read only the taxable value or sub-total printed in the totals of this bill. The final total does not count.",
     "cgst": "Read only the CGST amount in the totals of this bill.",
     "sgst": "Read only the SGST amount in the totals of this bill.",
     "igst": "Read only the IGST amount in the totals of this bill.",
-    "round_off": "Read only the round-off amount in the totals of this bill.",
-    "invoice_total": "Read only the final total of this bill.",
+    "round_off": "Read only the round-off amount in the totals of this bill, with its plus or minus sign.",
+    "invoice_total": "Read only the final total of this bill, in figures.",
     "amount_in_words": "Read only the line that gives the total in words.",
 }
-# Patram tends to drop or double a character inside a GSTIN. Written one by one, they come out right far more often.
-ANCHORED = {
-    "supplier_gstin": 'Read the GSTIN printed with the name and address of "{name}".',
-    "buyer_gstin": 'Read the GSTIN printed for the customer, "{name}".',
+BY_NAME = {
+    "supplier_gstin": 'Read the GSTIN printed with the name and address of "{name}".' + SPELL,
+    "buyer_gstin": 'Read the GSTIN printed for the customer, "{name}".' + SPELL,
 }
-UNANCHORED = {
-    "supplier_gstin": "Read the GSTIN printed with the name and address of the business that issued this bill. "
-                      "The customer's GSTIN does not count.",
-    "buyer_gstin": "Read the GSTIN printed for the customer. The seller's own GSTIN does not count.",
-}
-SPELL = " Write its characters one by one, separated by spaces, exactly as printed."
 PARTY = {"supplier_gstin": "supplier_name", "buyer_gstin": "buyer_name"}
 
 
 def closer(name: str, business: str | None = None) -> str:
     """``business`` is the name already read, which says whose GSTIN is meant. The
     answers under dispute are never shown to the model."""
-    if name in ANCHORED:
-        return (ANCHORED[name].format(name=business) if business else UNANCHORED[name]) + SPELL + ANSWER_RULE
-    return CLOSER[name] + ANSWER_RULE
+    return (BY_NAME[name].format(name=business) if business else CLOSER[name]) + ANSWER_RULE

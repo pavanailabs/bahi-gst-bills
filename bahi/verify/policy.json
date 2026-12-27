@@ -1,13 +1,16 @@
 {
-  "fitted": false,
+  "fitted": true,
   "thresholds": {
-    "class": 0.75,
-    "text": 0.75,
-    "id": 0.75,
-    "date": 0.75,
-    "amount": 0.75,
-    "state": 0.75,
-    "words": 0.75
+    "class": 0.7684,
+    "text": 0.7518,
+    "id": 0.8,
+    "date": 0.7852,
+    "amount": 0.7813,
+    "state": 0.7945,
+    "words": 0.8
   },
-  "rules": {}
+  "rules": {},
+  "target": 0.005,
+  "floor": 0.75,
+  "documents": 60
 }
