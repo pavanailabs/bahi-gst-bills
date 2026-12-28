@@ -200,6 +200,9 @@ def render(value, fmt: str | None) -> str:
             number = (value.get("few") or {}).get(wanted)
         if number is None:
             raise FillError(f"this rate has no {wanted}")
+        num, den = value.get("num"), value["den"]
+        if wanted == "value" and num is not None and den and abs(num / den - number) < 1e-4:
+            number = num / den              # the stored value is rounded already; rounding it again can differ from the table
         return f"{number:.1%}"
     if value is None:
         raise FillError("the value is empty: it was not measured")

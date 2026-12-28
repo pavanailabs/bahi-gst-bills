@@ -8,12 +8,10 @@ Laptop INR 479,900 over 3 years x 250 days x 4 h/day of reading. Electricity INR
 | Model | Bits | Pages | s/page | J/page | Electricity only | With laptop |
 |---|---|---|---|---|---|---|
 | patram1.5-7b-bf16 | 16 | 22 | 54.00 | 3,065 | 6.47 | 2,406.04 |
-| patram1.5-7b-mlx-4bit | 4 | 22 | 32.47 | 2,001 | 4.23 | 1,447.00 |
+| patram1.5-7b-mlx-4bit | 4 | 22 | 32.96 | 1,983 | 4.19 | 1,468.59 |
 
 - patram1.5-7b-bf16: The laptop was on battery for part of the working window (not a checked path).
 - patram1.5-7b-bf16: The laptop was on battery for part of the idle window (not a checked path).
-- patram1.5-7b-mlx-4bit: The laptop was on battery for part of the working window (not a checked path).
-- patram1.5-7b-mlx-4bit: The laptop was on battery for part of the idle window (not a checked path).
 
 ## A rented GPU (measured speed, the price we were charged per hour, before tax)
 
@@ -33,7 +31,7 @@ Cloud GPU large enough for the full weights. **Its speed was not measured**; the
 
 | GPU | USD/hour | At the laptop's measured speed, INR per 1,000 pages |
 |---|---|---|
-| AWS g6.xlarge (1x NVIDIA L4, 24 GB), Linux on demand, Mumbai | 0.9664 | patram1.5-7b-bf16: 1,345.72; patram1.5-7b-mlx-4bit: 809.13 |
+| AWS g6.xlarge (1x NVIDIA L4, 24 GB), Linux on demand, Mumbai | 0.9664 | patram1.5-7b-bf16: 1,345.72; patram1.5-7b-mlx-4bit: 821.26 |
 
 Commercial invoice extraction APIs (list price; accuracy not compared):
 
