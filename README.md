@@ -83,6 +83,24 @@ Hidden instructions planted in invoices:
 
 Full tables, intervals and every missed field (`failures.md`) are in `results/tables/`.
 
+### Bills of two pages: a second version, tested on new bills
+
+Most silent errors above came from two-page bills whose totals stand at the top of page two. The first test cannot measure a repair that it prompted. So we changed the reader to search every page, practised on 24 other bills, froze again, and read 120 new bills once with both versions, 40 of them with two pages. The rule for keeping the new version was [written down first](docs/protocol.md). On the two-page bills:
+
+<!-- table: patram1.5-7b-mlx-4bit-test2/versions rows="more than one page" cols="Measure;n;First version;Current version;Current minus first" notes="no" -->
+TBD
+<!-- /table -->
+
+One-page bills are read the same way by both. The mix of bills differs from the first test, so do not compare the two tests' overall numbers.
+
+### Photographed bills
+
+<!--n: patram1.5-7b-mlx-4bit-photo/summary#target/bills-->TBD<!--/n--> further synthetic bills, photographed with a phone and read once by the version we kept. **They were photographed from a screen, not from paper**: the camera, angle, light and blur are real, the creases and ink are not.
+
+<!-- table: patram1.5-7b-mlx-4bit-photo/headline cols="System;Fields read correctly (present);Bills with every critical field correct;Fields accepted (present);Silent errors (header fields);Planted problems caught;Clean bills sent to a person" notes="no" -->
+TBD
+<!-- /table -->
+
 ### Speed and cost
 
 Measured on development bills, one request at a time, on <!--n: perf/patram1.5-7b-mlx-4bit.json#machine/chip-->Apple M5 Pro<!--/n--> (GPU cores: <!--n: perf/patram1.5-7b-mlx-4bit.json#machine/gpu_cores-->20<!--/n-->, memory in GB: <!--n: perf/patram1.5-7b-mlx-4bit.json#machine/memory_gb-->64<!--/n-->), 4-bit weights.

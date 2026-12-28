@@ -69,3 +69,15 @@ def test_only_frozen_test_tables_are_written(made, summary):
     (made / "tables" / "summary.json").write_text(json.dumps(summary))
     assert run(made, TEXT) == (1, TEXT)
     assert run(made, TEXT, "--stdout") == (0, TEXT)
+
+
+def test_only_tables_of_test_sets_may_be_published(tmp_path):
+    def reasons(split):
+        folder = tmp_path / split
+        folder.mkdir()
+        (folder / "summary.json").write_text(json.dumps({"split": split, "freeze": {"state": "matches"}}))
+        sources = fill.Sources(tmp_path, tmp_path)
+        sources.used.add(folder)
+        return fill.not_publishable(sources)
+    assert not any(reasons(s) for s in ("test", "test2", "photo"))
+    assert all(reasons(s) for s in ("dev", "practice", "another"))

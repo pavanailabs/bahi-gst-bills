@@ -36,6 +36,8 @@ import re
 import sys
 from pathlib import Path
 
+from bahi.eval.runner import SETS
+
 REPO = Path(__file__).resolve().parents[1]
 DOCUMENTS = ("README.md", "docs/writeup.md")
 MISSING = "TBD"
@@ -272,7 +274,7 @@ def not_publishable(sources: Sources) -> list[str]:
                 out.append(f"{_shown(folder)} has no summary.json")
             continue
         summary = json.loads(path.read_text(encoding="utf-8"))
-        if summary.get("split") != "test":
+        if summary.get("split") not in SETS or SETS[summary["split"]].development:
             out.append(f"{_shown(folder)} holds {summary.get('split')} tables, not test tables")
         elif summary.get("freeze", {}).get("state") != "matches":
             out.append(f"{_shown(folder)} is not from a frozen run")
