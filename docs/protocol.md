@@ -71,6 +71,13 @@ from test bills, so the first test cannot measure the repair. It keeps its numbe
    real, and there are ripples and pixels that paper does not have, but no creases, ink or paper. The photos were made smaller
    (3,000 pixels on the long side) and saved again without the data that a phone hides in them, such as the place.
 
+**After the practice bills and before the second freeze**, on the same day. The practice bills were read once by each version
+(`results/tables/patram1.5-7b-mlx-4bit-practice/versions.md`). The new version accepted no wrong value there and gave no value for
+a field that is not printed, so nothing was tuned and it was frozen as it was. The gain comes from 3 of the 24 bills. The second
+freeze also takes in three changes that alter no reading of the sets above: photos in the iPhone's HEIC format can be opened, a
+table compares the two versions, and the replay check no longer counts rounding in the last digits or timings as a difference.
+The photographed bills are read only after rule 4 has been applied. The second freeze is tagged `freeze-2`.
+
 ## The history of this repository
 
 Before the repository was published, its history was rebuilt once to leave out two files of private working notes, private links
