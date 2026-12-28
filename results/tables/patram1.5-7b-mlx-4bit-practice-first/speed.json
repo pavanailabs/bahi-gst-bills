@@ -1,0 +1,71 @@
+{
+ "title": "Seconds per document, as recorded when each call was made",
+ "columns": [
+  "Documents",
+  "Reader",
+  "Pass",
+  "n",
+  "Median s",
+  "95th percentile s",
+  "Machine that served Patram"
+ ],
+ "rows": [
+  [
+   "practice-first",
+   "patram",
+   "bill",
+   24,
+   56.1468,
+   80.8004,
+   "Apple M5 Pro, 64 GB"
+  ],
+  [
+   "practice-first",
+   "patram",
+   "p1",
+   24,
+   31.2993,
+   34.914,
+   "Apple M5 Pro, 64 GB"
+  ],
+  [
+   "practice-first",
+   "patram",
+   "p2",
+   24,
+   20.7039,
+   24.8002,
+   "Apple M5 Pro, 64 GB"
+  ],
+  [
+   "practice-first",
+   "patram",
+   "p3",
+   21,
+   6.6072,
+   29.4863,
+   "Apple M5 Pro, 64 GB"
+  ],
+  [
+   "practice-first",
+   "ocr",
+   "bill",
+   24,
+   2.974,
+   3.9989,
+   "none, it ran beside the evaluation"
+  ],
+  [
+   "practice-first",
+   "ocr",
+   "p1",
+   24,
+   2.974,
+   3.9989,
+   "none, it ran beside the evaluation"
+  ]
+ ],
+ "notes": [
+  "Model time only, one request at a time, model already loaded. \"bill\" is all passes together."
+ ]
+}

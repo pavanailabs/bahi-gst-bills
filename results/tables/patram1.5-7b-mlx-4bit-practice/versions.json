@@ -1,0 +1,456 @@
+{
+ "title": "First version of the reader against the current one",
+ "columns": [
+  "Bills",
+  "n",
+  "Measure",
+  "First version",
+  "Current version",
+  "Current minus first"
+ ],
+ "rows": [
+  [
+   "more than one page",
+   24,
+   "Fields read correctly (present)",
+   {
+    "value": 0.9642,
+    "num": 296,
+    "den": 307,
+    "low": 0.9318,
+    "high": 0.9904,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.987,
+    "num": 303,
+    "den": 307,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 4,
+     "of": 24,
+     "low": 0.0474,
+     "high": 0.3738
+    }
+   },
+   {
+    "value": 0.0228,
+    "low": null,
+    "high": null,
+    "differing": 4,
+    "bills": 24,
+    "events": true
+   }
+  ],
+  [
+   "more than one page",
+   24,
+   "Bills with every critical field correct",
+   {
+    "value": 0.875,
+    "num": 21,
+    "den": 24,
+    "low": 0.6764,
+    "high": 0.9734,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.9583,
+    "num": 23,
+    "den": 24,
+    "low": 0.7888,
+    "high": 0.9989,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0833,
+    "low": null,
+    "high": null,
+    "differing": 2,
+    "bills": 24,
+    "events": true
+   }
+  ],
+  [
+   "more than one page",
+   24,
+   "Exact line items (F1)",
+   {
+    "value": 0.967,
+    "num": 440,
+    "den": 455,
+    "low": 0.9352,
+    "high": 0.9926,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.967,
+    "num": 440,
+    "den": 455,
+    "low": 0.9352,
+    "high": 0.9926,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "low": null,
+    "high": null,
+    "differing": 0,
+    "bills": 24,
+    "events": true
+   }
+  ],
+  [
+   "more than one page",
+   24,
+   "Fields accepted (present)",
+   {
+    "value": 0.9088,
+    "num": 279,
+    "den": 307,
+    "low": 0.8502,
+    "high": 0.9518,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9153,
+    "num": 281,
+    "den": 307,
+    "low": 0.8558,
+    "high": 0.9583,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.0065,
+    "low": null,
+    "high": null,
+    "differing": 2,
+    "bills": 24,
+    "events": true
+   }
+  ],
+  [
+   "more than one page",
+   24,
+   "Silent errors (header fields)",
+   {
+    "value": 0.0139,
+    "num": 5,
+    "den": 360,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": false,
+     "bills": 3,
+     "of": 24,
+     "low": 0.0266,
+     "high": 0.3236
+    }
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 360,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": false,
+     "bills": 0,
+     "of": 24,
+     "low": 0.0,
+     "high": 0.1425
+    }
+   },
+   {
+    "value": -0.0139,
+    "low": null,
+    "high": null,
+    "differing": 3,
+    "bills": 24,
+    "events": true
+   }
+  ],
+  [
+   "more than one page",
+   24,
+   "Bills with an accepted item table that has an error",
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 24,
+    "low": 0.0,
+    "high": 0.1425,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 24,
+    "low": 0.0,
+    "high": 0.1425,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "low": null,
+    "high": null,
+    "differing": 0,
+    "bills": 24,
+    "events": false
+   }
+  ],
+  [
+   "more than one page",
+   24,
+   "Values given for fields that are not printed",
+   "0 of 53, 0 accepted",
+   "0 of 53, 0 accepted",
+   null
+  ],
+  [
+   "more than one page",
+   24,
+   "Seconds of model time per bill, median",
+   "56.1",
+   "60.7",
+   null
+  ],
+  [
+   "all bills",
+   24,
+   "Fields read correctly (present)",
+   {
+    "value": 0.9642,
+    "num": 296,
+    "den": 307,
+    "low": 0.9318,
+    "high": 0.9904,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.987,
+    "num": 303,
+    "den": 307,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 4,
+     "of": 24,
+     "low": 0.0474,
+     "high": 0.3738
+    }
+   },
+   {
+    "value": 0.0228,
+    "low": null,
+    "high": null,
+    "differing": 4,
+    "bills": 24,
+    "events": true
+   }
+  ],
+  [
+   "all bills",
+   24,
+   "Bills with every critical field correct",
+   {
+    "value": 0.875,
+    "num": 21,
+    "den": 24,
+    "low": 0.6764,
+    "high": 0.9734,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.9583,
+    "num": 23,
+    "den": 24,
+    "low": 0.7888,
+    "high": 0.9989,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0833,
+    "low": null,
+    "high": null,
+    "differing": 2,
+    "bills": 24,
+    "events": true
+   }
+  ],
+  [
+   "all bills",
+   24,
+   "Exact line items (F1)",
+   {
+    "value": 0.967,
+    "num": 440,
+    "den": 455,
+    "low": 0.9352,
+    "high": 0.9926,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.967,
+    "num": 440,
+    "den": 455,
+    "low": 0.9352,
+    "high": 0.9926,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "low": null,
+    "high": null,
+    "differing": 0,
+    "bills": 24,
+    "events": true
+   }
+  ],
+  [
+   "all bills",
+   24,
+   "Fields accepted (present)",
+   {
+    "value": 0.9088,
+    "num": 279,
+    "den": 307,
+    "low": 0.8502,
+    "high": 0.9518,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9153,
+    "num": 281,
+    "den": 307,
+    "low": 0.8558,
+    "high": 0.9583,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.0065,
+    "low": null,
+    "high": null,
+    "differing": 2,
+    "bills": 24,
+    "events": true
+   }
+  ],
+  [
+   "all bills",
+   24,
+   "Silent errors (header fields)",
+   {
+    "value": 0.0139,
+    "num": 5,
+    "den": 360,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": false,
+     "bills": 3,
+     "of": 24,
+     "low": 0.0266,
+     "high": 0.3236
+    }
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 360,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": false,
+     "bills": 0,
+     "of": 24,
+     "low": 0.0,
+     "high": 0.1425
+    }
+   },
+   {
+    "value": -0.0139,
+    "low": null,
+    "high": null,
+    "differing": 3,
+    "bills": 24,
+    "events": true
+   }
+  ],
+  [
+   "all bills",
+   24,
+   "Bills with an accepted item table that has an error",
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 24,
+    "low": 0.0,
+    "high": 0.1425,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 24,
+    "low": 0.0,
+    "high": 0.1425,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "low": null,
+    "high": null,
+    "differing": 0,
+    "bills": 24,
+    "events": false
+   }
+  ],
+  [
+   "all bills",
+   24,
+   "Values given for fields that are not printed",
+   "0 of 53, 0 accepted",
+   "0 of 53, 0 accepted",
+   null
+  ],
+  [
+   "all bills",
+   24,
+   "Seconds of model time per bill, median",
+   "56.1",
+   "60.7",
+   null
+  ]
+ ],
+ "notes": [
+  "Both versions read the same bills with the same prompts, checks and thresholds. The current one searches every half of every page before it takes an amount as not printed. On one page the two are the same."
+ ]
+}
