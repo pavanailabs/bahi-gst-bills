@@ -10,7 +10,7 @@ from docs import fill
 SYSTEMS = (("bahi", "Bahi"), ("patram_one_pass_accept_all", "Patram, one pass"),
            ("patram_one_pass_our_checks", "One pass + our checks"),
            ("tesseract_rules_accept_all", "Tesseract + rules"))
-BENCHMARKS = (("indian_gst", "public Indian GST invoice set", "public Indian GST invoices"),
+BENCHMARKS = (("indian_gst", "public Indian GST invoice set", "public synthetic GST invoices"),
               ("cord", "CORD receipts", "public receipts"), ("fatura", "FATURA invoices", "public invoices"))
 
 
@@ -86,7 +86,7 @@ def look_up(tables: Path, results: Path) -> dict:
             break
 
     test = split == "test"
-    what = f"{bills} test bills never used for tuning" if test else f"{bills} development bills"
+    what = f"{bills} synthetic test bills never used for tuning" if test else f"{bills} development bills"
     for row, (key, _) in zip(rows, SYSTEMS):
         row["critical"] = get(f"headline/{key}/bills_with_every_critical_field_correct")
         row["public"] = get(f"benchmark_{benchmark['name']}_trust/{key}:printed_fields/silent_errors") if benchmark else "-"
@@ -123,8 +123,9 @@ def look_up(tables: Path, results: Path) -> dict:
     if (sources.tables / "equal_coverage.json").is_file():
         ours = get("equal_coverage/bahi/of_which_wrong")
         theirs = get("equal_coverage/patram_one_pass_accept_all/of_which_wrong")
+        checked_theirs = get("equal_coverage/patram_one_pass_our_checks/of_which_wrong")
         same_coverage = (f"Held to the same number of accepted fields as Bahi: wrong among them, "
-                         f"Bahi {ours}; one Patram pass {theirs}.")
+                         f"Bahi {ours}; one Patram pass {theirs}; with our checks {checked_theirs}.")
 
     rupees = float(get(f"perf/cost.json#measured/model_id={BUILD}/electricity_inr"))
     refused = fill.not_publishable(sources)
@@ -137,6 +138,7 @@ def look_up(tables: Path, results: Path) -> dict:
         "gap_say": spoken(percent(single["silent"])), "gap_show": single["silent"],
         "checked_silent": checked["silent"],
         "checked_clean": get("headline/patram_one_pass_our_checks/clean_bills_sent_to_a_person"),
+        "laptop": float(get("perf/cost.json#assumptions/laptop/value")) / 1e5,
         "rupees": rupees, "rupees_say": f"{spoken_count(round(rupees))} rupees",
         "results_say": say,
         "results_caption": f"Measured on {what}",

@@ -187,7 +187,7 @@ def results(data: dict) -> tuple[str, int]:
         for n, (name, key, note) in enumerate(measures, 1))
     body = f"""{draft_note(data)}
 <h2>Tested once, after everything was frozen</h2>
-<p class="small" style="margin-top:10px;font-size:32px">{esc(data['what'])}, all synthetic. Patram 1.5, 4-bit, on a laptop.</p>
+<p class="small" style="margin-top:10px;font-size:32px">{esc(data['what'])}. Patram 1.5, 4-bit, on a laptop.</p>
 <table><tr><th></th>{head}</tr>{lines}</table>
 <p class="step" data-step="{len(measures)}" style="font-size:31px;margin-top:26px;line-height:1.35">Our checks on a single pass let
 {data['checked_silent']} through, but send {data['checked_clean']} of the clean bills to a person. {data['same_coverage']}</p>"""
@@ -233,7 +233,7 @@ def close(url: str, demo: str, data: dict) -> tuple[str, int]:
 <h1><span class="blue">Bahi</span> reads the bills,<br>and shows you where to look</h1>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:50px">{cards}</div>
 <div class="step" data-step="4" style="margin-top:42px;font-size:38px">1,000 pages: about <b>&#8377;{data['rupees']:.0f}</b> of electricity on this laptop.
-  <span class="soft">The laptop is the real cost.</span></div>
+  <span class="soft">The laptop, listed at &#8377;{data['laptop']:.1f} lakh, is the real cost.</span></div>
 <div class="step" data-step="5" style="margin-top:34px;display:flex;align-items:center;gap:34px;font-size:36px"><b>Open source</b>
   <span style="padding:18px 32px;border-radius:12px;background:#1c1f23;color:#fff;font:600 36px ui-monospace,Menlo,monospace">uv run python -m bahi.eval --replay</span>
   <span class="soft">rebuilds every accuracy result</span></div>
