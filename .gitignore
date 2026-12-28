@@ -24,3 +24,7 @@ __pycache__/
 # Benchmark data is downloaded, never redistributed
 benchmarks/data/
 docs/writeup-draft.pdf
+
+# Video build output and the narrator's own recordings
+docs/video/build/
+docs/video/voice/

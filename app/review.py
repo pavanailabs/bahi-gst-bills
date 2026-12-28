@@ -251,7 +251,8 @@ def sentence(reason: Reason, name: str | None, values: dict, readings: dict) -> 
     """``readings``: field -> [[pass id, state, printed text], ...]."""
     if reason == Reason.TOTAL_MISMATCH and (sums := arithmetic(values)):
         parts, total = sums
-        return f"The total does not add up: {' + '.join(map(indian, parts))} is not {indian(total)}."
+        added = " + ".join(map(indian, parts)).replace("+ -", "- ")
+        return f"The total does not add up: {added} is not {indian(total)}."
     if reason == Reason.TOTAL_MISMATCH:
         return "The tax on the line items does not match the tax on the bill."
     if reason == Reason.PASSES_DISAGREE and name:
