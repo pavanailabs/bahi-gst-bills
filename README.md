@@ -10,7 +10,7 @@ Built for the Patram Innovision Hackathon by BharatGen, Track 4 "Built for Bhara
 
 ## Results
 
-**Which weights:** every accuracy figure here comes from a 4-bit build of Patram 1.5, made by a third party and run on an Apple laptop. It is not the official full-precision release. [What lower precision changes](#what-lower-precision-changes) compares it with the 8-bit build and with the official weights on the same test bills.
+**Which weights:** every accuracy figure here comes from a 4-bit build of Patram 1.5, made by a third party and run on an Apple laptop. It is not the official full-precision release. We also ran the official weights on the same test bills, on the laptop and on BharatGen's own vLLM server: [what lower precision changes](#what-lower-precision-changes).
 
 Every result here is filled in by `uv run python -m docs.fill` from files that the scripts wrote.
 
@@ -103,44 +103,31 @@ TBD
 
 ### Speed and cost
 
-Measured on development bills, one request at a time, on <!--n: perf/patram1.5-7b-mlx-4bit.json#machine/chip-->Apple M5 Pro<!--/n--> (GPU cores: <!--n: perf/patram1.5-7b-mlx-4bit.json#machine/gpu_cores-->20<!--/n-->, memory in GB: <!--n: perf/patram1.5-7b-mlx-4bit.json#machine/memory_gb-->64<!--/n-->), 4-bit weights.
+Measured on <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/pages-->22<!--/n--> development pages, one request at a time. The laptop is an <!--n: perf/patram1.5-7b-mlx-4bit.json#machine/chip-->Apple M5 Pro<!--/n--> (GPU cores: <!--n: perf/patram1.5-7b-mlx-4bit.json#machine/gpu_cores-->20<!--/n-->, memory in GB: <!--n: perf/patram1.5-7b-mlx-4bit.json#machine/memory_gb-->64<!--/n-->). The GPU is a rented NVIDIA L4 with 24 GB, running BharatGen's vLLM server.
 
-| Measure | Value |
-|---|---|
-| Pages per minute | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/pages_per_minute-->1.8<!--/n--> |
-| Seconds per page, median | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/seconds_per_page/median-->33.1<!--/n--> |
-| Seconds per page, 95th percentile | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/seconds_per_page/p95-->43.0<!--/n--> |
-| Seconds before output, later question on a loaded page (median) | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/prompts/later_prompt/before_first_token_s/median fmt=.2f-->0.16<!--/n--> |
-| Peak model memory | <!--n: perf/patram1.5-7b-mlx-4bit.json#peak_memory_bytes fmt=gb-->13.8 GB<!--/n--> |
-| Electricity per 1,000 pages, INR | <!--n: perf/cost.json#measured/model_id=patram1.5-7b-mlx-4bit/electricity_inr fmt=,.2f-->4.23<!--/n--> |
-| Electricity plus laptop per 1,000 pages, INR | <!--n: perf/cost.json#measured/model_id=patram1.5-7b-mlx-4bit/total_inr fmt=,.2f-->1,447.00<!--/n--> |
+| Measure | Laptop, 4-bit | Laptop, official weights | NVIDIA L4, official weights |
+|---|---|---|---|
+| Pages per minute | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/pages_per_minute-->1.8<!--/n--> | <!--n: perf/patram1.5-7b-bf16.json#summary/pages_per_minute-->1.1<!--/n--> | <!--n: perf/patram1.5-7b-bf16-vllm.json#summary/pages_per_minute-->TBD<!--/n--> |
+| Seconds per page, median | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/seconds_per_page/median-->33.1<!--/n--> | <!--n: perf/patram1.5-7b-bf16.json#summary/seconds_per_page/median-->55.5<!--/n--> | <!--n: perf/patram1.5-7b-bf16-vllm.json#summary/seconds_per_page/median-->TBD<!--/n--> |
+| Seconds per page, 95th percentile | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/seconds_per_page/p95-->43.0<!--/n--> | <!--n: perf/patram1.5-7b-bf16.json#summary/seconds_per_page/p95-->72.4<!--/n--> | <!--n: perf/patram1.5-7b-bf16-vllm.json#summary/seconds_per_page/p95-->TBD<!--/n--> |
+| Seconds before output, later question on a loaded page (median) | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/prompts/later_prompt/before_first_token_s/median fmt=.2f-->0.16<!--/n--> | <!--n: perf/patram1.5-7b-bf16.json#summary/prompts/later_prompt/before_first_token_s/median fmt=.2f-->0.22<!--/n--> | <!--n: perf/patram1.5-7b-bf16-vllm.json#summary/prompts/later_prompt/before_first_token_s/median fmt=.2f-->TBD<!--/n--> |
+| Peak model memory | <!--n: perf/patram1.5-7b-mlx-4bit.json#peak_memory_bytes fmt=gb-->13.8 GB<!--/n--> | <!--n: perf/patram1.5-7b-bf16.json#peak_memory_bytes fmt=gb-->24.7 GB<!--/n--> | the card's 24 GB, which vLLM fills |
+| Electricity per 1,000 pages, INR | <!--n: perf/cost.json#measured/model_id=patram1.5-7b-mlx-4bit/electricity_inr fmt=,.2f-->4.23<!--/n--> | <!--n: perf/cost.json#measured/model_id=patram1.5-7b-bf16/electricity_inr fmt=,.2f-->6.47<!--/n--> | in the hourly price |
+| Everything per 1,000 pages, INR | <!--n: perf/cost.json#measured/model_id=patram1.5-7b-mlx-4bit/total_inr fmt=,.0f-->1,447<!--/n--> | <!--n: perf/cost.json#measured/model_id=patram1.5-7b-bf16/total_inr fmt=,.0f-->2,406<!--/n--> | <!--n: perf/cost.json#rented/model_id=patram1.5-7b-bf16-vllm/total_inr fmt=,.0f-->TBD<!--/n--> |
 
-The laptop figure spreads its list price, ₹<!--n: perf/cost.json#assumptions/laptop/value fmt=,.0f-->479,900<!--/n-->, over <!--n: perf/cost.json#duty_cycle/years-->3<!--/n--> years of <!--n: perf/cost.json#duty_cycle/days_per_year-->250<!--/n--> days with <!--n: perf/cost.json#duty_cycle/hours_per_day-->4<!--/n--> hours of reading a day. We assumed those hours, and with fewer the cost per page is higher. Assumptions, sources and cloud list prices are in [perf/assumptions.json](perf/assumptions.json) and `results/perf/cost.md`.
+The laptop figure spreads its list price, ₹<!--n: perf/cost.json#assumptions/laptop/value fmt=,.0f-->479,900<!--/n-->, over <!--n: perf/cost.json#duty_cycle/years-->3<!--/n--> years of <!--n: perf/cost.json#duty_cycle/days_per_year-->250<!--/n--> days with <!--n: perf/cost.json#duty_cycle/hours_per_day-->4<!--/n--> hours of reading a day. We assumed those hours, and with fewer the cost per page is higher. The GPU's is the price we paid, ₹<!--n: perf/cost.json#rented/model_id=patram1.5-7b-bf16-vllm/inr_per_hour-->TBD<!--/n--> an hour before tax, for a machine that is busy the whole hour. It is cheaper per page only if it is kept busy, and then the bills leave the office. Assumptions, sources and cloud list prices are in [perf/assumptions.json](perf/assumptions.json) and `results/perf/cost.md`.
 
 ### What lower precision changes
 
-The same test bills, prompts and thresholds, on three sets of weights:
+The same 120 test bills, prompts and thresholds, read three times: with the official full-precision weights on BharatGen's vLLM server (`bf16-vllm`, a rented NVIDIA L4 with 24 GB), with the same weights on our laptop (`bf16`), and with the 4-bit build on the laptop. We did not run the 8-bit build on them.
 
-<!-- table: quantisation -->
-| Measure | n | patram1.5-7b-bf16 | patram1.5-7b-mlx-4bit | patram1.5-7b-mlx-4bit minus patram1.5-7b-bf16 |
-|---|---|---|---|---|
-| Fields read correctly (present) | 1479 fields, 120 bills | 98.9% [97.9, 99.7] | 98.3% [97.1, 99.4] | -0.6 points [-1.5, +0.1], includes zero |
-| Bills with every critical field correct | 120 bills | 95.0% [90.8, 98.3] | 91.7% [86.7, 95.8] | -3.3 points [-7.5, +0.8], includes zero |
-| Exact line items (F1) | 120 bills | 97.4% [94.1, 99.7] | 98.5% (misses on 4 of 120 bills [0.9, 8.3]†) | +1.1 points; only 3 of 120 bills differ |
-| Fields accepted (present) | 1479 fields, 120 bills | 93.0% [90.5, 95.3] | 91.8% [89.0, 94.1] | -1.2 points [-2.4, +0.0], includes zero |
-| Silent errors (header fields) | 1800 fields, 120 bills | 0.4% (8 of 1800; on 3 of 120 bills [0.5, 7.1]†) | 0.7% (13 of 1800; on 3 of 120 bills [0.5, 7.1]†) | +0.3 points; only 3 of 120 bills differ |
-| Bills with an accepted item table that has an error | 120 bills | 1.7% [0.2, 5.9]† | 2.5% [0.5, 7.1]† | +0.8 points; only 1 of 120 bills differ |
-| Seconds per bill, mean (median) | 120 bills | 59.1 (56.0) | 34.6 (32.5) | -24.5 s [-26.2, -22.8] |
-| Header values that differ | 1800 fields, 120 bills | n/a | n/a | 19 of 1800 |
-| Item tables that differ | 120 bills | n/a | n/a | 4 of 120 |
-
-- Paired bootstrap over bills. "Includes zero" means that no difference is shown, not that there is none.
-- One set of thresholds, fitted on one build's development output, is used for all of them.
-- Seconds are model time. patram1.5-7b-bf16: Apple M5 Pro, 64 GB; patram1.5-7b-mlx-4bit: Apple M5 Pro, 64 GB.
-- Prompts, thresholds, test data and scoring are as frozen at commit fd91844a76eb.
-- Brackets: 95% bootstrap interval over bills (2000 resamples, seed 20261228).
-- † Fewer than 5 bills have the event, or a miss, so the brackets are the exact 95% binomial interval. Where bills are named it is for the share of bills with at least one, not for the rate.
+<!-- table: quantisation cols="Measure;patram1.5-7b-bf16-vllm;patram1.5-7b-bf16;patram1.5-7b-mlx-4bit" -->
+TBD
 <!-- /table -->
+
+The differences between the builds, with their intervals, are in `results/tables/quantisation.md`.
+
+**Full precision helps the plain pass more than it helps Bahi.** On the vLLM server one plain Patram pass read <!--n: patram1.5-7b-bf16-vllm-test/headline/patram_one_pass_accept_all/fields_read_correctly-->TBD<!--/n--> of the fields correctly, with silent errors at <!--n: patram1.5-7b-bf16-vllm-test/headline/patram_one_pass_accept_all/silent_errors-->TBD<!--/n--> and every critical field right on <!--n: patram1.5-7b-bf16-vllm-test/headline/patram_one_pass_accept_all/bills_with_every_critical_field_correct-->TBD<!--/n--> of the bills. Bahi's figures there are <!--n: patram1.5-7b-bf16-vllm-test/headline/bahi/fields_read_correctly-->TBD<!--/n-->, <!--n: patram1.5-7b-bf16-vllm-test/headline/bahi/silent_errors-->TBD<!--/n--> and <!--n: patram1.5-7b-bf16-vllm-test/headline/bahi/bills_with_every_critical_field_correct-->TBD<!--/n-->. So Bahi stays ahead with the official weights, but by less than the 4-bit tables above show.
 
 ## Reproduce every number
 
@@ -166,17 +153,18 @@ uv run hf download bharatgenai/Patram1.5-7B --revision 02bef1fe7f87ee19288aacca8
 bash models/Patram1.5-7B-official/vllm_patch/launch_vllm.sh 0 8000 models/Patram1.5-7B-official
 # wait until the server has started, then:
 uv run python -m benchmarks.download
-uv run python -m bahi.eval --endpoint http://localhost:8000/v1 --model-id patram1.5-7b-bf16-vllm --hardware "your GPU"
+uv run python -m bahi.eval --endpoint http://localhost:8000/v1 --model-id patram1.5-7b-bf16-rerun --hardware "your GPU"
 ```
 
 The launch arguments are GPU number, port and model folder.
 
-- `--model-id` is needed because that server calls every build "patram". It names the weights and precision in the results.
+- `--model-id` is needed because that server calls every build "patram". It names the weights and precision in the results. Do not use a name that is already in `results/raw/`, or our recorded answers are overwritten.
 - The server must return token probabilities (`logprobs`). The trust score uses them, so without them our accepted share and error rate do not apply.
-- **What we have not tested:** we ran the official weights through MLX on a Mac only. We have not run a real vLLM server, only a stub with vLLM's response format.
+- **What we ran this way:** the 120 bills of the first test, on a rented NVIDIA L4 (24 GB), with the settings above. No call failed. We have not run the benchmarks, the second test or the photographed bills on vLLM.
 - For a quick check first, add `--only target --limit 5`. It writes to `.cache/` and publishes nothing.
 - A live run on test data refuses to start if any frozen file differs from `results/FREEZE.json`. Do not edit prompts, checks or data before it.
-- Your tables go to `results/tables/patram1.5-7b-bf16-vllm-test/`. Ours are not overwritten.
+- To read only those 120 bills, add `--split test --only target`. That took us about an hour and a half on the L4.
+- Your tables go to `results/tables/patram1.5-7b-bf16-rerun-test/`.
 - The benchmark download is about 975 MB and took us over 20 minutes. On our laptop a target bill took about half a minute with the 4-bit weights.
 - Tesseract is optional. Without it the OCR baseline uses its recorded text.
 - Answers are cached, so a stopped run continues when you run the same command again.
