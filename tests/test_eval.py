@@ -551,6 +551,9 @@ def test_two_builds_are_replayed_and_compared(bench_and_stubs, capsys):
     assert "official BF16 weights have not been run" in out and "a laptop" in out
     summary = json.loads((root / f"results/tables/{cli.DEFAULT_MODEL_ID}-dev/summary.json").read_text())
     assert summary["quantisation"]["bills"] == 2 and summary["quantisation"]["pairs"][0]["values_differ"] == 0
+    one_pass = summary["quantisation"]["one_pass"]
+    assert list(one_pass["builds"]) == [other, cli.DEFAULT_MODEL_ID] and one_pass["pairs"][0]["critical"]["value"] == 0
+    assert "one plain Patram pass with each build" in out
 
 
 def test_each_system_is_decided_with_its_own_thresholds(bench_and_stubs, monkeypatch):
