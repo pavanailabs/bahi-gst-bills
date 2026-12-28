@@ -9,12 +9,13 @@ from jinja2 import Environment, FileSystemLoader
 from markupsafe import Markup
 from PIL import Image
 
-from .bill import Bill
+from .bill import Bill, _tax_paise, grouped
 
 HERE = Path(__file__).parent
 FONTS = (("Noto Sans", "NotoSans.ttf"), ("Noto Deva", "NotoSansDevanagari.ttf"),
          ("Noto Mono", "NotoSansMono.ttf"), ("Patrick Hand", "PatrickHand-Regular.ttf"))
 LONG_SIDE = 2000
+FOOT = '<div class="foot">'
 
 MEASURE = """() => {
   const boxes = [...document.querySelectorAll('[data-f],[data-l],[data-x]')].map(e => {
@@ -64,15 +65,25 @@ class Renderer:
             return Markup('<span data-l="{}.{}">{}</span>').format(i, key, text) if text is not None else ""
 
         rows = list(enumerate(bill.lines))
-        if pages == 2:
-            split = len(rows) - 3
+        slot = bill.slot
+        last = page_no == pages
+        if pages == 2 and slot.terms:
+            last = page_no == 1
+        elif pages == 2:
+            split = len(rows) - slot.tail
             rows = rows[:split] if page_no == 1 else rows[split:]
         summary = [r | {"half": f"{r['rate'] / 2:g}"} for r in bill.summary]
-        return self.env.get_template(f"{bill.slot.layout}.html").render(
+        name = "terms" if slot.terms and page_no == 2 else slot.layout
+        html = self.env.get_template(f"{name}.html").render(
             f=f, cell=cell, raw=bill.raw, x=bill.extra, s=bill.style, rows=rows, summary=summary,
-            page_no=page_no, pages=pages, last=page_no == pages, fonts=self.fonts,
+            page_no=page_no, pages=pages, last=last, fonts=self.fonts,
             round_label="Round Off", qr=self.qr, dense=bill.slot.dense,
             dot=bill.slot.print_style == "dot_matrix")
+        if slot.carried and not last:
+            so_far = grouped(sum(_tax_paise(row["taxable_amount"]) for _, row in rows), bill.style["group"])
+            assert html.count(FOOT) == 1, slot.layout
+            html = html.replace(FOOT, f'<div style="text-align:right">Carried over to next page: <b>{so_far}</b></div>{FOOT}')
+        return html
 
     def render(self, bill: Bill) -> list[tuple[Image.Image, list[dict]]]:
         """One (image, boxes) per page; boxes are in image pixels."""

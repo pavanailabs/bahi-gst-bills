@@ -28,6 +28,10 @@ class Slot:
     print_style: str = "laser"  # laser, low_toner or dot_matrix
     dense: bool = False        # many lines in small print
     faded: bool = False        # faded thermal paper
+    # Two-page bills only. The first two sets always have three rows before the totals on page 2.
+    tail: int = 3              # rows on page 2
+    carried: bool = False      # page 1 ends with the sum so far
+    terms: bool = False        # the whole bill is on page 1, and page 2 has only the terms of sale
 
 
 def compatible(case: str, layout: str) -> bool:
