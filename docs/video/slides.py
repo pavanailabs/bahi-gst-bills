@@ -144,7 +144,7 @@ def how(bill: Path, name: str) -> tuple[str, int]:
 <div class="box step" data-step="4" style="position:absolute;left:1165px;top:190px;width:330px;height:460px;
   padding:26px 26px;border-color:#1f4e9c">
   <b class="blue" style="font-size:38px">Then tested</b>
-  <ul><li>Readings agree?</li><li>Sums add up?</li><li>GST number valid?</li><li>Right kind of tax?</li><li>Amount in words?</li></ul></div>
+  <ul><li>Readings agree?</li><li>Sums add up?</li><li>GSTIN check digit?</li><li>Right kind of tax?</li><li>Amount in words?</li></ul></div>
 <div class="arrow step" data-step="5" style="left:1512px;top:385px">&#8594;</div>
 <div style="position:absolute;left:1590px;top:225px;width:225px;font-size:40px;font-weight:700;text-align:center">
   <div class="box ok step out" data-step="5">Accept</div>
@@ -176,7 +176,7 @@ def results(data: dict) -> tuple[str, int]:
     measures = [("Bills with every key field right", "critical", "higher is better"),
                 ("Values wrong with no warning", "silent", "lower is better")]
     if bench:
-        measures.append((f"The same, on {bench['documents']} public, synthetic GST invoices" if bench["name"] == "indian_gst"
+        measures.append((f"The same, printed fields of {bench['documents']} public, synthetic GST invoices" if bench["name"] == "indian_gst"
                          else f"The same, on {bench['documents']} {bench['label']}", "public", "lower is better"))
     measures.append(("Values accepted without a person", "accepted", "higher is better"))
     order = [rows[1], rows[0], rows[2], rows[3]]        # one plain pass first, as it is spoken
@@ -189,7 +189,7 @@ def results(data: dict) -> tuple[str, int]:
                 f"one plain pass {data['official']['single']}." if data.get("official") else "")
     body = f"""{draft_note(data)}
 <h2>Tested once, after everything was frozen</h2>
-<p class="small" style="margin-top:10px;font-size:32px">{esc(data['what'])}. Patram 1.5, a third-party 4-bit build, on a laptop.</p>
+<p class="small" style="margin-top:10px;font-size:32px">{esc(data['what'])}. First version of Bahi; Patram 1.5, a third-party 4-bit build, on a laptop.</p>
 <table><tr><th></th>{head}</tr>{lines}</table>
 <p class="step" data-step="{len(measures)}" style="font-size:31px;margin-top:26px;line-height:1.35">Our checks on a single pass let
 {data['checked_silent']} through, but send {data['checked_clean']} of the clean bills to a person. {data['same_coverage']}{official}</p>"""
