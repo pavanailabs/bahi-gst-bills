@@ -55,3 +55,17 @@ def test_one_pass_knows_only_what_that_pass_asked():
     assert first.notices == [] and first.errors == ["p1: answer cut off at 9 tokens"]
     assert [c.pass_id for c in first.calls] == ["p1", "p1.lines"]
     assert len(e.readings["igst"]) == 2 and len(e.calls) == 4          # the full extraction is left alone
+
+
+def test_an_iphone_photo_opens_the_right_way_up(tmp_path):
+    import io
+
+    from PIL import Image
+    from pillow_heif import from_pillow
+
+    from bahi.pipeline import load_pages
+
+    path = tmp_path / "IMG_0001.HEIC"
+    from_pillow(Image.new("RGB", (320, 480), "white")).save(path)
+    pages = load_pages(path)
+    assert len(pages) == 1 and Image.open(io.BytesIO(pages[0])).size == (320, 480)

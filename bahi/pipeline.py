@@ -10,7 +10,8 @@ from pathlib import Path
 
 from .schemas import FIELD_NAMES, BillResult, Extraction, FieldResult, LineItem, State, Status
 
-IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff", ".bmp"}
+IPHONE_SUFFIXES = {".heic", ".heif"}
+IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff", ".bmp"} | IPHONE_SUFFIXES
 MAX_PAGES = 3
 
 
@@ -29,6 +30,10 @@ def load_pages(path: str | Path, dpi: int = 200) -> list[bytes]:
         raise ValueError(f"{path.name} is not an image or a PDF")
     from PIL import Image, ImageOps, ImageSequence
 
+    if path.suffix.lower() in IPHONE_SUFFIXES:
+        from pillow_heif import register_heif_opener
+
+        register_heif_opener()
     data = path.read_bytes()
     image = Image.open(io.BytesIO(data))
     if image.format in ("PNG", "JPEG") and image.getexif().get(0x0112, 1) == 1:
