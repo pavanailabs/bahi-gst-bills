@@ -205,7 +205,7 @@ def handle(method, url, body, headers):
     setTimeout(() => {
       if (!matchMedia("(max-width: 900px)").matches) return;
       document.activeElement?.blur();
-      document.querySelector("#review").scrollTop = 0;
+      window.scrollTo(0, 0);
     }, 50);
   });
   atTop.observe(panel, { childList: true });
@@ -224,34 +224,18 @@ def handle(method, url, body, headers):
 
 DEMO_CSS = r'''
 /* --- web demo only ------------------------------------------------------ */
-#demo-banner { padding: 6px 14px; background: var(--check-back); border-bottom: 1px solid var(--check); }
-#demo-banner a, .demo-note a { color: var(--accent); }
-#demo-banner a { white-space: nowrap; }
-#demo-banner strong { display: block; }
-.demo-note { padding: 8px 10px; background: var(--check-back); border-radius: 4px; }
-#new-batch[inert] { opacity: 0.45; }
-#starting { position: fixed; left: 50%; top: 45%; transform: translate(-50%, -50%); margin: 0; z-index: 2; width: max-content; max-width: 90vw; background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 6px; }
-
-@media (max-width: 900px) {
-  #demo-banner { font-size: 13px; }
-  #top { flex-wrap: wrap; gap: 8px; }
-  #review { display: block; overflow: auto; }
-  aside { max-height: 30vh; border-right: 0; border-bottom: 1px solid var(--line); }
-  #viewer { height: 50vh; }
-  #stage { touch-action: pan-y pinch-zoom; }
-  #panel { overflow: visible; border-left: 0; }
-  #start, #export { padding: 14px; }
-  #name { width: 100%; margin-left: 0; }
-  .field { grid-template-columns: 96px minmax(0, 1fr) auto; }    /* a GSTIN has to fit */
-  .field input { padding: 4px 5px; }
-  .block { overflow-x: auto; }
-  .lines { min-width: 540px; }
-  .downloads { flex-wrap: wrap; }
-  #toast { width: max-content; max-width: 92vw; }
-}
+#demo-banner { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 16px; flex: none; min-height: 36px; padding: 7px var(--gutter); background: var(--cloth-deep); color: var(--thread); font-size: 13px; }
+#demo-banner a { margin-left: auto; padding: 2px 0; color: #fff; font-weight: 600; white-space: nowrap; text-underline-offset: 3px; }
+#demo-banner a:focus-visible { outline-color: #fff; }
+#demo-banner strong { flex-basis: 100%; color: #fff; }
+#start .demo-note { margin-top: 16px; padding: 12px 14px; background: var(--check-back); border-radius: var(--round-big); }
+.demo-note a { color: var(--pen); }
+#new-batch[inert] { opacity: 0.5; }
+#starting { position: fixed; left: 50%; top: 45%; z-index: 4; transform: translate(-50%, -50%); width: max-content; max-width: 90vw; padding: 14px 22px; border-radius: var(--round); background: var(--ink); color: #fff; box-shadow: var(--lift); }
+@media (max-width: 900px) { #demo-banner a { margin-left: 0; } }
 '''
 
-BANNER = f'''<div id="demo-banner">Web demo with recorded readings of made-up bills. No model runs here, and nothing you type leaves this page. Reload to start again. <a href="{URL}">Get the real app</a></div>'''
+BANNER = f'''<div id="demo-banner"><span>Web demo with recorded readings of made-up bills. No model runs here, and nothing you type leaves this page. Reload to start again.</span> <a href="{URL}">Get the real app</a></div>'''
 
 # The page may load its own files, Pyodide and the pinned packages, and may send nothing anywhere else.
 CSP = ("default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; "
@@ -283,6 +267,7 @@ def page_files() -> dict[str, str]:
         ('<meta charset="utf-8">',
          f'<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="{CSP}">'),
         ("<title>Bahi: bills to purchase register</title>", "<title>Bahi web demo: bills to purchase register</title>"),
+        ('href="/static/mark.svg"', 'href="mark.svg"'),
         ('href="/static/style.css"', 'href="style.css"'),
         ("<body>", f"<body>\n{BANNER}"),
         ("They are read on this laptop and stay on it.", "The real app reads them on your computer, and they stay there."),
@@ -293,10 +278,17 @@ def page_files() -> dict[str, str]:
          '<script src="demo.js"></script>\n<script src="app.js"></script>'),
     ):
         html = replaced(html, old, new, 1)
-    for name, text in (("index.html", html), ("app.js", js)):
-        if re.search(r"""["'`]/(api|static)\b""", text):
+    for name, text in (("index.html", html), ("app.js", js), ("style.css", css)):
+        if re.search(r"""["'`(]/(api|static|fonts)\b""", text):
             raise ValueError(f"an absolute address is left in {name}; update docs/webdemo.py")
     return {"index.html": html, "app.js": js, "style.css": css + DEMO_CSS}
+
+
+def assets() -> dict[str, bytes]:
+    """The mark and the fonts, with the fonts' licences, as the app serves them."""
+    static = REPO / "app" / "static"
+    return {path.relative_to(static).as_posix(): path.read_bytes()
+            for path in [static / "mark.svg", *sorted((static / "fonts").iterdir())] if not path.name.startswith(".")}
 
 
 def wheels() -> list[str]:
@@ -398,7 +390,7 @@ def build(data: Path, out: Path) -> None:
     for name, body in (files | code | library).items():
         check_private(name, body)
     files["bahi.zip"] = packed(code | library)
-    files |= {f"pages/{name}": body for name, body in pages.items()}
+    files |= {f"pages/{name}": body for name, body in pages.items()} | assets()
 
     if out.exists() and any(out.iterdir()) and not (out / "snapshots.json").exists():
         raise ValueError(f"{out.name} is not empty and is not a demo folder")

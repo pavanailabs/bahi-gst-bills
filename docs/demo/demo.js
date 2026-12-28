@@ -155,7 +155,7 @@ def handle(method, url, body, headers):
     setTimeout(() => {
       if (!matchMedia("(max-width: 900px)").matches) return;
       document.activeElement?.blur();
-      document.querySelector("#review").scrollTop = 0;
+      window.scrollTo(0, 0);
     }, 50);
   });
   atTop.observe(panel, { childList: true });

@@ -42,7 +42,7 @@ def main() -> None:
     frames = []
     with sync_playwright() as pw, appdemo.Server(args.data.resolve(), args.frames / "app.log", extra) as server:
         browser = pw.chromium.launch(channel="chrome")
-        context = browser.new_context(viewport={"width": 1280, "height": 640}, device_scale_factor=1.5)
+        context = browser.new_context(viewport={"width": 1280, "height": 640}, device_scale_factor=1.5, reduced_motion="reduce")
         context.add_init_script(f"localStorage.setItem('reviewer', {json.dumps(storyboard.REVIEWER)})")
         page = context.new_page()
         page.goto(server.url)

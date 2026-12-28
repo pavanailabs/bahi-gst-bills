@@ -191,7 +191,8 @@ class Stage:
 
     def __init__(self, browser, url: str, shots: Path, reviewer: str):
         self.context = browser.new_context(viewport={"width": VIEW[0], "height": VIEW[1]},
-                                           device_scale_factor=SCALE, accept_downloads=True)
+                                           device_scale_factor=SCALE, accept_downloads=True,
+                                           reduced_motion="reduce")
         self.context.add_init_script(f"localStorage.setItem('reviewer', {json.dumps(reviewer)})")
         self.page = self.context.new_page()
         self.url, self.shots, self.count = url, shots, 0
@@ -253,8 +254,8 @@ class Stage:
         fx, fy, wide = (*spot, 0)[:3]
         self.page.wait_for_function("() => document.querySelector('#page').naturalWidth > 0")
         now = self.page.evaluate("""() => ({...view, nw: img.naturalWidth, nh: img.naturalHeight,
-            w: stage.clientWidth, h: stage.clientHeight, left: stage.getBoundingClientRect().left})""")
-        fit = (now["w"] - 16) / now["nw"]
+            w: stage.clientWidth, h: stage.clientHeight, left: stage.getBoundingClientRect().left, margin: MARGIN})""")
+        fit = (now["w"] - 2 * now["margin"]) / now["nw"]
         seen_from = max(self.cam[0] / SCALE, now["left"])
         seen = now["left"] + now["w"] - seen_from
         zoom = min(most, 0.9 * seen / (wide * now["nw"] * fit)) if wide else most
@@ -264,8 +265,8 @@ class Stage:
         # Do not pull the page off the viewer: keep its edges outside where it is wider than the view.
         width = now["nw"] * scale
         wanted = (x, y)
-        x = min(seen_from - now["left"] + 8, max(now["w"] - width - 8, x))
-        y = min(8, y)
+        x = min(seen_from - now["left"] + now["margin"], max(now["w"] - width - now["margin"], x))
+        y = min(now["margin"], y)
         n = 12
         for i in range(1, n + 1):
             t = ease(i / n)

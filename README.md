@@ -351,7 +351,7 @@ Prompts, their sources and what failed are in [bahi/extract/PROMPTS.md](bahi/ext
 |---|---|---|
 | Code | this repository | [Apache 2.0](LICENSE) |
 | Synthetic bills and manifest (`data/target/`) | made by `data/gen/` | CC0 1.0 |
-| Fonts: Noto Sans, Noto Sans Devanagari, Noto Sans Mono, Patrick Hand | google/fonts | SIL OFL 1.1 |
+| Fonts: Noto Sans, Noto Sans Devanagari, Noto Sans Mono, Patrick Hand (on the made-up bills; the first and third, cut down to Latin letters, also in the app) | google/fonts | SIL OFL 1.1 |
 | CORD v2 | `naver-clova-ix/cord-v2` | CC BY 4.0 |
 | FATURA (Limam, Dhiaf, Kessentini) | Zenodo record 10371464 | CC BY 4.0 |
 | Indian GST invoices and injection set (synthetic) | `Divya52/indian-gst-invoices` | CC BY 4.0 |

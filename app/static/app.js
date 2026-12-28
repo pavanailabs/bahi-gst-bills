@@ -16,6 +16,27 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
+const SVG = "http://www.w3.org/2000/svg";
+function icon(name, tone = "") {
+  const svg = document.createElementNS(SVG, "svg");
+  svg.setAttribute("class", `icon ${tone}`);
+  svg.setAttribute("aria-hidden", "true");
+  const use = document.createElementNS(SVG, "use");
+  use.setAttribute("href", `#i-${name}`);
+  svg.append(use);
+  // The list is built again every second while a bill is read; this keeps the turn even.
+  if (name === "read") { svg.classList.add("spin"); svg.style.animationDelay = `-${Math.round(performance.now() % 1000)}ms`; }
+  return svg;
+}
+
+const note = (name, text, tone = "", ...more) =>
+  el("div", { className: `note ${tone}` }, icon(name), el("p", { textContent: text }), ...more);
+// GSTINs inside a sentence, in the face that tells 0 from O, so that two readings can be compared.
+const sentence = (text) => el("span", {}, ...text.split(/(\b[0-9A-Z]{8,}\b)/).map((part, i) =>
+  (i % 2 ? el("code", { textContent: part }) : part)));
+const rupees = (text) => (/^-?[\d,]+\.\d\d$/.test(text || "") ? `\u20b9${text}` : text || "");
+const count = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
 async function api(path, options = {}) {
   if (options.method === "POST") options.headers = { "X-Bahi": "1", ...options.headers };
   const response = await fetch(path, options);
@@ -38,7 +59,7 @@ function toast(message) {
 function choose(files) {
   state.chosen = [...files].filter((f) => !f.name.startsWith("."));
   $("#chosen").textContent = state.chosen.length
-    ? `${state.chosen.length} file${state.chosen.length > 1 ? "s" : ""} chosen` : "No files chosen";
+    ? `${count(state.chosen.length, "file")} chosen` : "No files chosen";
 }
 
 async function showStart() {
@@ -48,7 +69,7 @@ async function showStart() {
   $("#earlier-title").hidden = !data.batches.length;
   $("#earlier").replaceChildren(...data.batches.map((b) =>
     el("li", {}, el("a", { href: `#${b.id}` }, el("span", { textContent: b.name }),
-      el("span", { className: "state", textContent: `${b.bills} bill${b.bills > 1 ? "s" : ""}, ${b.created.slice(0, 10)}` })))));
+      el("span", { className: "state", textContent: `${count(b.bills, "bill")}, ${b.created.slice(0, 10)}` })))));
   show("start");
   $("#name").focus();
 }
@@ -130,13 +151,14 @@ async function refresh() {
   }
 }
 
+// tone, icon, words
 function describe(bill) {
-  if (bill.state === "waiting") return ["", "○ Waiting"];
-  if (bill.state === "reading") return ["", `◔ Reading, ${bill.seconds} s`];
-  if (bill.status === "left out") return ["", "– Left out"];
-  if (bill.outstanding) return [bill.failed ? "bad" : "check",
-    bill.failed ? "✕ Could not be read" : `! ${bill.outstanding} to check`];
-  return ["ok", bill.status === "accepted" ? "✓ Accepted" : "✓ Reviewed"];
+  if (bill.state === "waiting") return ["", "wait", "Waiting"];
+  if (bill.state === "reading") return ["now", "read", `Reading, ${bill.seconds} s`];
+  if (bill.status === "left out") return ["", "out", "Left out"];
+  if (bill.failed && bill.outstanding) return ["bad", "alert", "Could not be read"];
+  if (bill.outstanding) return ["check", "doubt", `${bill.outstanding} to check`];
+  return ["ok", "check", bill.status === "accepted" ? "Accepted" : "Reviewed"];
 }
 
 function renderList() {
@@ -144,20 +166,21 @@ function renderList() {
   const read = bills.filter((b) => b.state === "read");
   const reading = bills.find((b) => b.state === "reading");
   const toCheck = read.filter((b) => b.outstanding).length;
-  $("#progress progress").max = bills.length;
-  $("#progress progress").value = read.length;
-  $("#progress p").textContent = `${read.length} of ${bills.length} read, ${toCheck} to check` +
-    (reading ? `. Reading now: ${reading.seconds} s` : "") +
+  $("#progress h2").textContent = `${read.length} of ${bills.length} read`;
+  $("#progress .sub").textContent = (toCheck ? `${count(toCheck, "bill")} to check` : read.length < bills.length ? "Nothing to check yet" : "Nothing to check") +
+    (reading ? `, reading for ${reading.seconds} s` : "") +
     (state.batch.other_batch_reading ? ". Another batch is being read first." : "");
+  const segments = $("#segments");
+  segments.className = bills.length > 60 ? "many" : "";
+  segments.setAttribute("aria-label", `${read.length - toCheck} of ${bills.length} bills need nothing more`);
+  segments.replaceChildren(...bills.map((bill) => el("i", { className: describe(bill)[0] })));
   const focused = document.activeElement?.dataset?.bill;
   $("#bills").replaceChildren(...bills.map((bill) => {
-    const [tone, text] = describe(bill);
-    const extra = [bill.state === "read" && `${bill.seconds} s`, bill.duplicate && "duplicate?"].filter(Boolean);
-    const button = el("button", { "data-bill": bill.id, onclick: () => openBill(bill.id).then(focusNext) },
-      el("div", { className: "row" }, el("span", { className: "title", textContent: bill.supplier || bill.filename, title: bill.filename }),
-        el("span", { className: "num", textContent: bill.total || "" })),
-      el("div", { className: "row" }, el("span", { className: `state ${tone}`, textContent: text }),
-        el("span", { className: "state", textContent: extra.join(", ") })));
+    const [tone, shape, text] = describe(bill);
+    const button = el("button", { "data-bill": bill.id, title: bill.filename, onclick: () => openBill(bill.id).then(focusNext) },
+      icon(shape, tone), el("span", { className: "title", textContent: bill.supplier || bill.filename }),
+      el("span", { className: `state ${tone}` }, text, bill.duplicate && el("span", { className: "twin", textContent: ", duplicate?" })),
+      el("span", { className: "num", textContent: rupees(bill.total) }));
     if (bill.id === state.billId) button.setAttribute("aria-current", "true");
     return el("li", {}, button);
   }));
@@ -171,20 +194,23 @@ async function openBill(id) {
   renderList();
   renderPage();
   renderPanel();
-  $(`[data-bill="${id}"]`)?.scrollIntoView({ block: "nearest" });
+  $(`[data-bill="${id}"]`)?.scrollIntoView({ block: "nearest", inline: "nearest" });
 }
 
 // --- page image --------------------------------------------------------------
 
+const MARGIN = 20;    // desk left around the page
 const view = { scale: 1, x: 0, y: 0 };
 const img = $("#page");
 const stage = $("#stage");
 
-function place() { img.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.scale})`; }
+function place() {
+  img.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.scale})`;
+}
 
 function fit() {
   if (!img.naturalWidth || !stage.clientWidth) return;
-  Object.assign(view, { scale: (stage.clientWidth - 16) / img.naturalWidth, x: 8, y: 8 });
+  Object.assign(view, { scale: (stage.clientWidth - 2 * MARGIN) / img.naturalWidth, x: MARGIN, y: MARGIN });
   place();
 }
 
@@ -199,6 +225,9 @@ function zoom(factor, cx = stage.clientWidth / 2, cy = stage.clientHeight / 2) {
 function renderPage() {
   const { bill } = state;
   img.hidden = !bill.pages;
+  $("#file").textContent = bill.filename;
+  $("#page-count").textContent = bill.read
+    ? `${count(bill.pages, "page")}, read in ${bill.seconds} s` : "Not read yet";
   if (bill.pages) img.src = `${base()}/bills/${bill.id}/pages/${state.page}`;
   $("#pages").replaceChildren(...(bill.pages > 1 ? Array.from({ length: bill.pages }, (_, i) => {
     const button = el("button", { textContent: `Page ${i + 1}`, onclick: () => { state.page = i + 1; renderPage(); } });
@@ -265,7 +294,7 @@ async function advance(after = "") {
   if (state.bill.outstanding) {
     if (!after.startsWith("field:")) return focusNext();
     // Stay with the fields; going back to "Correct it" would loop.
-    if ($("#panel input[data-open]")) return focusOn($("#panel input[data-open]"));
+    if ($("#panel .field [data-open]")) return focusOn($("#panel .field [data-open]"));
     const waive = $("#panel [data-waive]");
     if (!waive) return focusNext();
     toast("The warning at the top still needs a decision.");
@@ -299,27 +328,28 @@ function focusOn(target) {
 }
 
 function focusField(name) {
-  const input = $(`#panel input[data-field="${name}"]`);
+  const input = $(`#panel [data-field="${name}"]`);
   if (!input) return;
   input.closest("details")?.setAttribute("open", "");
   input.focus();
   input.select();
 }
 
-function problemCard(problem) {
+function problemCard(problem, at, all) {
+  const first = all.findIndex((p) => p.open) === at;
   const card = el("div", { className: `card ${problem.open ? "" : "settled"}` },
-    el("p", { textContent: `${problem.open ? "▲" : "✓"} ${problem.text}` }));
+    icon(problem.open ? "alert" : "check"), el("p", { textContent: problem.text }));
   const actions = el("div", { className: "actions" });
   const target = `problem:${problem.reason}`;
   if (problem.open) {
-    const correct = el("button", { textContent: "Correct it", onclick: () => focusField(problem.fields[0] || state.bill.fields.find((f) => f.open)?.name || "doc_type") });
+    const correct = el("button", { textContent: "Correct it", className: first ? "primary" : "", onclick: () => focusField(problem.fields[0] || state.bill.fields.find((f) => f.open)?.name || "doc_type") });
     correct.dataset.open = "";    // focused first: Enter must not wave a problem through
     actions.append(correct,
       el("button", { textContent: "Use as printed", "data-waive": "", onclick: () => act(target, "as_printed") }),
       el("button", { textContent: "Leave bill out", onclick: () => act("out", "confirm") }));
   } else if (problem.decision) {
     actions.append(el("span", { textContent: "Using it as printed." }),
-      el("button", { textContent: "Undo", onclick: () => decide(target, "undo").then(focusNext) }));
+      el("button", { textContent: "Undo", className: "quiet", onclick: () => decide(target, "undo").then(focusNext) }));
   } else {
     actions.append(el("span", { textContent: "Corrected." }));
   }
@@ -329,12 +359,16 @@ function problemCard(problem) {
 
 const DECIDED = { confirm: "Confirmed", set: "Corrected", absent: "Marked as not on the bill" };
 
-function fieldRow(field) {
+const CODES = new Set(["supplier_gstin", "buyer_gstin", "invoice_number"]);    // set in a face that tells 0 from O
+
+function fieldRow(field, shared = "", settled = false) {
   const target = `field:${field.name}`;
-  const input = el("input", {
-    id: `f-${field.name}`, value: field.text, className: field.amount ? "num" : "", autocomplete: "off",
-    spellcheck: false, placeholder: field.status === "abstain" ? "Type the value" : "Not on the bill",
+  const long = field.name === "amount_in_words";    // has to be read to its end
+  const input = el(long ? "textarea" : "input", {
+    id: `f-${field.name}`, value: field.text, className: field.amount ? "num" : CODES.has(field.name) ? "code" : "", autocomplete: "off",
+    spellcheck: false, placeholder: field.status === "abstain" ? "Type the value" : "Not on the bill", title: field.text,
   });
+  if (long) input.rows = Math.min(4, Math.max(1, Math.ceil(field.text.length / 22)));
   input.dataset.field = field.name;
   if (field.open) input.dataset.open = "";
   input.addEventListener("keydown", (e) => {
@@ -348,20 +382,40 @@ function fieldRow(field) {
       else act(target, "confirm");
     } else advance();
   });
+  const absent = () => act(target, "absent");
   const button = field.decision
-    ? el("button", { textContent: "Undo", onclick: () => decide(target, "undo").then(focusNext) })
-    : field.open || field.text
-      ? el("button", { textContent: "Not on the bill", onclick: () => act(target, "absent") }) : el("span");
+    ? el("button", { textContent: "Undo", className: "quiet", onclick: () => decide(target, "undo").then(focusNext) })
+    : settled && field.text
+      ? el("button", { className: "quiet", title: "Not on the bill", "aria-label": `${field.label}: not on the bill`, onclick: absent }, icon("out"))
+      : field.open || field.text
+        ? el("button", { textContent: "Not on the bill", className: "quiet", onclick: absent }) : el("span");
   const row = el("div", { className: `field ${field.open ? "open" : ""}` },
     el("label", { htmlFor: input.id, textContent: field.label }), input, button);
-  if (field.decision) row.append(el("p", { className: "why done", textContent: `✓ ${DECIDED[field.decision]}` }));
-  else if (field.flagged && !field.open) row.append(el("p", { className: "why done", textContent: "✓ Using it as printed" }));
-  else if (field.reasons.length && !state.bill.failed) row.append(el("p", { className: "why", textContent: `! ${field.reasons.join(" ")}` }));
+  const why = field.reasons.join(" ");
+  const say = (tone, shape, text) => {
+    row.append(el("p", { className: `why ${tone}`, id: `why-${field.name}` }, icon(shape), sentence(text)));
+    input.setAttribute("aria-describedby", `why-${field.name}`);
+  };
+  if (field.decision) say("done", "check", DECIDED[field.decision]);
+  else if (field.flagged && !field.open) say("done", "check", "Using it as printed");
+  else if (why && !state.bill.failed) {
+    if (why === shared) input.setAttribute("aria-describedby", "shared-reason");
+    else say("", "doubt", why);
+  }
   return row;
+}
+
+// A reason that most of the open fields share is said once, above them.
+function sharedReason(fields) {
+  const seen = {};
+  for (const f of fields) if (f.open && f.reasons.length) seen[f.reasons.join(" ")] = (seen[f.reasons.join(" ")] || 0) + 1;
+  const [text, times] = Object.entries(seen).sort((a, b) => b[1] - a[1])[0] || ["", 0];
+  return times >= 3 && !state.bill.failed ? text : "";
 }
 
 const LINE_HEADS = { description: "Description", hsn: "HSN", quantity: "Qty", unit: "Unit", rate: "Rate",
   taxable_amount: "Amount", gst_rate: "GST%" };
+const FIGURES = new Set(["quantity", "rate", "taxable_amount", "gst_rate"]);
 
 function linesBlock() {
   const { bill } = state;
@@ -369,11 +423,11 @@ function linesBlock() {
   const rows = new Map();    // table row -> its inputs
   const body = el("tbody");
   const addRow = (line = {}) => {
-    const inputs = Object.keys(LINE_HEADS).map((key) => [key, el("input", { value: line[key] || "",
-      "aria-label": LINE_HEADS[key], className: ["quantity", "rate", "taxable_amount", "gst_rate"].includes(key) ? "num" : "" })]);
-    const remove = el("button", { textContent: "\u00d7", title: "Remove this row", "aria-label": "Remove this row",
-      onclick: () => { rows.delete(row); row.remove(); edited = true; } });
-    const row = el("tr", {}, ...inputs.map(([, input]) => el("td", {}, input)), el("td", {}, remove));
+    const inputs = Object.keys(LINE_HEADS).map((key) => [key, el("input", { value: line[key] || "", placeholder: LINE_HEADS[key],
+      "aria-label": LINE_HEADS[key], className: FIGURES.has(key) ? "num" : "" })]);
+    const remove = el("button", { title: "Remove this row", "aria-label": "Remove this row", className: "quiet",
+      onclick: () => { rows.delete(row); row.remove(); edited = true; } }, icon("cross"));
+    const row = el("tr", {}, ...inputs.map(([key, input]) => el("td", { className: key === "description" ? "wide" : "" }, input)), el("td", {}, remove));
     rows.set(row, Object.fromEntries(inputs));
     body.append(row);
     return inputs[0][1];
@@ -382,8 +436,8 @@ function linesBlock() {
   const save = () => act("lines", edited ? "set" : "confirm", edited
     ? [...rows.values()].map((row) => Object.fromEntries(Object.entries(row).map(([k, input]) => [k, input.value]))) : undefined);
   const table = el("table", { className: "lines" },
-    el("colgroup", {}, ...["24%", "13%", "8%", "9%", "13%", "18%", "9%", "6%"].map((w) => el("col", { style: `width:${w}` }))),
-    el("thead", {}, el("tr", {}, ...Object.values(LINE_HEADS).map((h) => el("th", { textContent: h })), el("th"))),
+    el("thead", {}, el("tr", {}, ...Object.entries(LINE_HEADS).map(([key, h]) =>
+      el("th", { textContent: h, className: key === "description" ? "wide" : FIGURES.has(key) ? "num" : "" })), el("th"))),
     body);
   table.addEventListener("input", () => (edited = true));
   table.addEventListener("keydown", (e) => {
@@ -391,60 +445,77 @@ function linesBlock() {
   });
   const confirm = el("button", { textContent: "Confirm line items", onclick: save });
   if (bill.lines_open) confirm.dataset.open = "";
-  const add = el("button", { textContent: "Add row", onclick: () => { edited = true; addRow().focus(); } });
+  const add = el("button", { onclick: () => { edited = true; addRow().focus(); } }, icon("plus"), "Add row");
   const block = el("div", { className: "block" }, table, el("div", { className: "foot" }, add, confirm));
   if (bill.lines_flagged) {
     const why = bill.lines_reasons.join(" ");
-    block.prepend(el("p", { className: "note", textContent: `${bill.lines_open ? "!" : "\u2713"} Check the line items. ${why}` }));
+    block.prepend(bill.lines_open ? note("doubt", `Check the line items. ${why}`) : note("check", `Line items checked. ${why}`, "fine"));
   }
   return block;
 }
 
-const STATUS_TONE = { accepted: "ok", reviewed: "ok", "not reviewed": "check", "left out": "" };
+const STATUS = { accepted: ["ok", "check"], reviewed: ["ok", "check"], "not reviewed": ["check", "doubt"], "left out": ["", "out"] };
+
+function fold(title, ...content) {
+  return el("details", {}, el("summary", {}, icon("turn"), el("span", { textContent: title })), ...content);
+}
 
 function renderPanel() {
   const { bill } = state;
   const panel = $("#panel");
   panel.scrollTop = 0;
-  const head = el("div", { className: "head" }, el("h1", { textContent: bill.filename }), el("span", { className: "grow" }));
+  const text = (name) => bill.fields?.find((f) => f.name === name)?.text || "";
+  const total = rupees(text("invoice_total"));
+  const [tone, shape] = !bill.read ? ["", "wait"] : bill.failed && bill.outstanding ? ["bad", "alert"] : STATUS[bill.status];
+  const words = !bill.read ? "Waiting" : bill.outstanding ? `${bill.outstanding} to check` : bill.status[0].toUpperCase() + bill.status.slice(1);
+  const head = el("div", { className: "bar" },
+    el("div", { className: "what" }, el("h1", { textContent: text("supplier_name") || bill.filename }),
+      el("p", { className: "sub", textContent: total ? `Total ${total}` : bill.read ? "No total read" : "Not read yet" })),
+    el("span", { className: "grow" }), el("span", { className: `badge ${tone}` }, icon(shape), words));
+  const parts = [];
+  const fill = () => panel.replaceChildren(head, el("div", { className: "sheet" }, ...parts));
   if (!bill.read) {
-    panel.replaceChildren(head, el("p", { textContent: "Not read yet. It will appear here when it is." }));
-    return;
+    parts.push(el("p", { className: "lead", textContent: "It will appear here when it has been read." }));
+    return fill();
   }
-  head.append(el("span", { className: `badge ${STATUS_TONE[bill.status]}`,
-    textContent: bill.outstanding ? `${bill.outstanding} to check` : bill.status[0].toUpperCase() + bill.status.slice(1) }));
-  const parts = [head];
   if (bill.left_out) {
     parts.push(el("p", { textContent: "This bill is left out of the register." }),
-      el("button", { textContent: "Put it back", onclick: () => decide("out", "undo").then(focusNext) }));
-    panel.replaceChildren(...parts);
-    return;
+      el("div", { className: "foot" }, el("button", { textContent: "Put it back", onclick: () => decide("out", "undo").then(focusNext) })));
+    return fill();
   }
-  if (bill.duplicate_of.length) parts.push(el("p", { className: "note",
-    textContent: `! Possible duplicate: same supplier GSTIN and invoice number as ${bill.duplicate_of.join(", ")}.` }));
-  if (bill.errors.length) parts.push(el("p", { className: "note", textContent: `! ${bill.errors.join(" ")}` }));
+  if (bill.duplicate_of.length) parts.push(note("doubt",
+    `Possible duplicate: same supplier GSTIN and invoice number as ${bill.duplicate_of.join(", ")}.`));
+  if (bill.errors.length) parts.push(note("alert", bill.errors.join(" "), "bad"));
   if (bill.failed) parts.push(el("p", { textContent: "Read it again, type the values from the paper bill, or leave it out." }),
-    el("button", { textContent: "Read again", onclick: () => reread(bill.id) }));
-  parts.push(...bill.notes.map((text) => el("p", { className: "note", textContent: `! ${text}` })));
+    el("div", { className: "foot" }, el("button", { textContent: "Read again", onclick: () => reread(bill.id) })));
+  parts.push(...bill.notes.map((line) => note("doubt", line)));
   parts.push(...bill.problems.map(problemCard));
 
   const flagged = bill.fields.filter((f) => f.flagged || f.decision);
-  if (flagged.length) parts.push(el("h2", { textContent: "Fields to check" }), ...flagged.map(fieldRow));
+  if (flagged.length) {
+    const shared = sharedReason(flagged);
+    parts.push(el("h2", { textContent: "Fields to check" }));
+    if (shared) parts.push(el("p", { className: "shared", id: "shared-reason",
+      textContent: shared.startsWith("See ") ? shared : `Unless noted below: ${shared[0].toLowerCase()}${shared.slice(1)}` }));
+    parts.push(el("div", { className: "fields" }, ...flagged.map((f) => fieldRow(f, shared))));
+  }
   if (bill.lines_flagged) parts.push(el("h2", { textContent: "Line items" }), linesBlock());
 
   if (bill.bill_open) {
     const ok = el("button", { textContent: "I have checked this bill", className: "primary",
       onclick: () => act("bill", "confirm") });
     ok.dataset.open = "";
-    parts.push(el("div", { className: "block" },
-      el("p", { className: "note", textContent: "! No single field is flagged, but this bill was not accepted. Compare it with the page." }), ok));
+    parts.push(note("doubt", "No single field is flagged, but this bill was not accepted. Compare it with the page.", "", ok));
   }
+  if (!parts.length) parts.push(note("check", "Every field on this bill was accepted. Nothing needs checking.", "fine"));
   const rest = bill.fields.filter((f) => !flagged.includes(f));
-  if (rest.length) parts.push(el("details", {}, el("summary", { textContent: `Accepted fields (${rest.length})` }), ...rest.map(fieldRow)));
-  if (!bill.lines_flagged) parts.push(el("details", {}, el("summary", { textContent: `Line items (${bill.lines.length})` }), linesBlock()));
+  if (rest.length) parts.push(fold(`Accepted fields (${rest.length})`, el("div", { className: "settled-fields" }, ...rest.map((f) => fieldRow(f, "", true)))));
+  if (!bill.lines_flagged) parts.push(fold(`Line items (${bill.lines.length})`, linesBlock()));
+  const key = (name) => el("kbd", { textContent: name });
   parts.push(el("div", { className: "foot" }, el("button", { textContent: "Leave bill out", onclick: () => act("out", "confirm") })),
-    el("p", { className: "hint", textContent: "Enter confirms and moves on. Type to replace a value. Esc restores it. Alt with arrow up or down changes bill." }));
-  panel.replaceChildren(...parts);
+    el("p", { className: "hint" }, el("span", {}, key("Enter"), " confirms and moves on"), el("span", {}, key("Esc"), " restores a value"),
+      el("span", {}, key("Alt"), " ", key("\u2191"), " ", key("\u2193"), " changes bill")));
+  fill();
 }
 
 document.addEventListener("keydown", (e) => {
@@ -460,25 +531,32 @@ document.addEventListener("keydown", (e) => {
 async function showExport() {
   const data = await api(`${base()}/export`);
   const s = data.summary;
-  const line = (label, names, tone) => names.length
-    ? el("p", { className: tone, textContent: `${label} (${names.length}): ${names.join(", ")}` }) : null;
+  const names = (label, list) => list.length ? el("p", { className: "names", textContent: `${label} (${list.length}): ${list.join(", ")}` }) : null;
   const unfinished = s.not_reviewed.length + s.not_read.length;
+  $("#export-lead").textContent = `${count(data.rows.length, "bill")} in ${state.batch.name}`;
+  const tally = (number, words, tone = "") => el("div", { className: number ? tone : "" }, el("b", { textContent: number }), el("span", { textContent: words }));
   $("#export-summary").replaceChildren(...[
-    el("p", { textContent: `✓ ${s.accepted} accepted without changes, ${s.reviewed} reviewed by a person, ${data.line_count} line items.` }),
-    unfinished ? el("p", { className: "note",
-      textContent: "! This register is a draft. Unfinished bills are marked in the Status column; do not file from them." }) : null,
-    line("Not reviewed", s.not_reviewed, "error"),
-    line("Not read yet", s.not_read, "error"),
-    line("Possible duplicates", s.duplicates, "error"),
-    line("Left out", s.left_out, ""),
+    el("div", { className: "tally" }, tally(s.accepted, "accepted without changes", "ok"), tally(s.reviewed, "reviewed by a person", "ok"),
+      tally(unfinished, "not finished", "check"), tally(data.line_count, "line items")),
+    unfinished ? note("doubt", "This register is a draft. Unfinished bills are marked in the Status column; do not file from them.", "",
+      el("span"), el("div", {}, names("Not reviewed", s.not_reviewed), names("Not read yet", s.not_read))) : null,
+    s.duplicates.length ? note("doubt", `Possible duplicates (${s.duplicates.length}): ${s.duplicates.join(", ")}`) : null,
+    names("Left out", s.left_out),
   ].filter(Boolean));
   const amounts = new Set(["Taxable value", "CGST", "SGST", "IGST", "Round-off", "Total"]);
+  const codes = new Set(["Supplier GSTIN", "Invoice number"]);
   const indian = (text) => text && Number(text).toLocaleString("en-IN", { minimumFractionDigits: 2 });
+  const cellOf = (text, head) => {
+    if (amounts.has(head)) return el("td", { className: "num", textContent: indian(text) });
+    if (head === "Status" && text) {
+      const [tone, shape] = STATUS[text] || ["", "wait"];
+      return el("td", {}, el("span", { className: `state ${tone}` }, icon(shape), text[0].toUpperCase() + text.slice(1)));
+    }
+    return el("td", { textContent: text, title: text, className: codes.has(head) ? "code" : head === "Note" && text ? "wrap" : "" });
+  };
   $("#register").replaceChildren(
-    el("tr", {}, ...data.header.map((h) => el("th", { textContent: h }))),
-    ...data.rows.map((row) => el("tr", {}, ...row.map((cell, i) => amounts.has(data.header[i])
-      ? el("td", { className: "num", textContent: indian(cell) })
-      : el("td", { textContent: cell, title: cell, className: data.header[i] === "Note" && cell ? "wrap" : "" })))));
+    el("thead", {}, el("tr", {}, ...data.header.map((h) => el("th", { textContent: h, className: amounts.has(h) ? "num" : "" })))),
+    el("tbody", {}, ...data.rows.map((row) => el("tr", {}, ...row.map((text, i) => cellOf(text, data.header[i]))))));
   $("#get-register").href = `${base()}/export/register`;
   $("#get-lines").href = `${base()}/export/lines`;
 }
