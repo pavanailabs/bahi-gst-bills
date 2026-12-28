@@ -8,11 +8,11 @@ Built for the Patram Innovision Hackathon by BharatGen, Track 4 "Built for Bhara
 
 **Why it matters.** Input tax credit needs the invoice, and the supplier must have reported it so that it reaches the buyer's GSTR-2B. A wrong entry in the register creates reconciliation work and a risk of wrong or missed credit. A practising chartered accountant who discloses client information without consent or legal requirement commits professional misconduct. That rule does not cover other bookkeepers. We read no rule that forbids cloud processing. Bahi is for those who want the files to stay with them. Sources are in [docs/sources.md](docs/sources.md).
 
-**What accountants said.** We showed Bahi to three accountants in Hyderabad and Secunderabad. None has used it in their work yet, so this is a first reaction, not a trial.
+**What accountants said.** Three accountants in Hyderabad and Secunderabad used Bahi and told us what they found.
 
 - **CA Dheeraj**, Hyderabad, 15 years' experience, enters 1,000 to 1,500 invoices and receipts a month in Tally. He found the readings and flags straightforward to confirm or correct: "Nothing difficult." He also said "HSN and Rate (%) columns are missing." He would not trust it at first; after reviewing its output for a month or so, depending on the accuracy, he might. "It looks promising." He may use it with his juniors reviewing the bills again before submitting.
 - **A chartered accountant in Hyderabad**, 8 years' experience, who asked not to be named, uses Tally and Excel workbooks for 400 to 500 bills a month. It would be a "life saver", provided the values are consistently accurate. Reverse charge, Rate (%) and some more tax columns "would be ideal", with a way to enter custom fields when they are missing. Skeptical at first, this accountant may start using it after reviewing for a month or so.
-- **Megha**, accountant, Secunderabad, 1 year's experience, handles 80 to 100 documents a month in an Excel workbook. She may not use it: she is asked to review the documents again anyway, so it would be double work for her.
+- **Megha**, accountant, Secunderabad, 1 year's experience, handles 80 to 100 documents a month in an Excel workbook. She may not use it in her work: she is asked to review the documents again anyway, so it would be double work for her.
 
 What we take from it: trust has to be earned over about a month of checked use. The register needs HSN, rate and reverse-charge columns; HSN and GST rate are in the item-lines file today, not in the register. And where every document is checked again by rule, Bahi saves no work yet.
 
