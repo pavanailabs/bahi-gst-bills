@@ -7,6 +7,7 @@ A beat is a list of pictures. Each is either shown for a set number of frames (a
 from __future__ import annotations
 
 import subprocess
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import Path
@@ -136,28 +137,41 @@ def compose(pic: Pic, band: str) -> Image.Image:
     return frame
 
 
-def encode(path: Path, segments: list[tuple[str, list[Item]]], audio: Path) -> None:
-    """``segments`` is (caption strip image, items) per beat. Frames go to ffmpeg through a pipe."""
-    # The picture first, then the sound. (ffmpeg 9.1's AAC encoder loops for ever on this narration at 192k.)
-    silent = path.with_name(path.stem + ".video.mp4")
+WORKERS = 5                      # scenes encoded at the same time
+
+
+def _encode_scene(band: str, items: list[Item], out: Path) -> None:
+    """Frames go to ffmpeg through a pipe."""
     command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
                "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
-               "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-threads", "4",
-               "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", str(silent)]
+               "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-threads", "2",
+               "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", str(out)]
     process = subprocess.Popen(command, stdin=subprocess.PIPE)
     last, data = None, b""
-    for band, items in segments:
-        for item in items:
-            if (band, item.pic) != last:
-                last, data = (band, item.pic), compose(item.pic, band).tobytes()
-            for _ in range(item.frames):
-                process.stdin.write(data)
+    for item in items:
+        if item.pic != last:
+            last, data = item.pic, compose(item.pic, band).tobytes()
+        for _ in range(item.frames):
+            process.stdin.write(data)
     process.stdin.close()
     if process.wait():
-        raise RuntimeError("ffmpeg failed")
+        raise RuntimeError(f"ffmpeg failed on {out.name}")
+
+
+def encode(path: Path, segments: list[tuple[str, list[Item]]], audio: Path) -> None:
+    """``segments`` is (caption strip image, items) per scene. Each scene becomes a file; they are joined unchanged."""
+    # The picture first, then the sound. (ffmpeg 9.1's AAC encoder loops for ever on this narration at 192k.)
+    parts = [audio.with_name(f"scene-{n:02d}.mp4") for n in range(len(segments))]
+    with ProcessPoolExecutor(WORKERS) as pool:
+        for job in [pool.submit(_encode_scene, band, items, out) for (band, items), out in zip(segments, parts)]:
+            job.result()
+    listed = audio.with_name("scenes.txt")
+    listed.write_text("".join(f"file '{p.name}'\n" for p in parts), encoding="utf-8")
+    silent = audio.with_name("silent.mp4")
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-i", str(listed),
+                    "-c", "copy", str(silent)], check=True)
     add_sound(silent, audio, path)
-    silent.unlink()
 
 
 def add_sound(video: Path, audio: Path, out: Path) -> None:

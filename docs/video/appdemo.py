@@ -290,6 +290,7 @@ class Demo:
         self.truth = truths()
         self.api = f"{stage.url}/api/batches/{batch.id}"
         self.read, self.seconds_in = len(batch.bills), 0
+        self.listing = requests.get(self.api, timeout=10).text
 
     # --- replaying the upload and the reading --------------------------------
 
@@ -299,7 +300,8 @@ class Demo:
         return route.fulfill(json={"batches": [], "demo": False})
 
     def _batch(self, route):
-        data = route.fetch().json()
+        # Not route.fetch(): it lets the page's next refresh in while this one is still being answered.
+        data = json.loads(self.listing)
         for number, row in enumerate(data["bills"]):
             if number < self.read:
                 continue

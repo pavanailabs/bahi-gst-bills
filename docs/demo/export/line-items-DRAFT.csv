@@ -1,0 +1,34 @@
+﻿Supplier GSTIN,Invoice number,Description,HSN/SAC,Quantity,Unit,Rate,Taxable amount,GST rate,Status,File
+03MSNZY6776B1ZE,INV-02241,Steel Plate 12 inch,7323,22,,131,2882.00,,not reviewed,dev-005.jpg
+19NQTZD5963H3ZA,TE-1318,LED Batten 20W,9405,39,,243,9477.00,,accepted,dev-010.png
+19NQTZD5963H3ZA,TE-1318,Flexible Cable 4 sqmm,8544,9,,62,558.00,,accepted,dev-010.png
+19NQTZD5963H3ZA,TE-1318,Copper Wire 1.5 sqmm,8544,11,,24,264.00,,accepted,dev-010.png
+19NQTZD5963H3ZA,TE-1318,Modular Switch 6A,8536,27,,48,1296.00,,accepted,dev-010.png
+19NQTZD5963H3ZA,TE-1318,Ceiling Fan 1200mm,8414,28,,1680,47040.00,,accepted,dev-010.png
+19NQTZD5963H3ZA,TE-1318,MCB 32A Single Pole,8536,27,,179.5,4846.50,,accepted,dev-010.png
+09SJSZS1706J2ZL,851,PVC Pipe 1 inch,3917,2,mtr,68.75,137.50,18,accepted,dev-012.jpg
+09SJSZS1706J2ZL,851,Ball Valve 25mm,8481,1,nos,213,213.00,18,accepted,dev-012.jpg
+09SJSZS1706J2ZL,851,Brass Bib Tap 15mm,8481,14,nos,287.5,4025.00,18,accepted,dev-012.jpg
+32QMTZS9472L3ZZ,TK-1620,Ceiling Fan 1200mm,8414,30,nos,1680,50400.00,18,not reviewed,dev-014.jpg
+32QMTZS9472L3ZZ,TK-1620,Flexible Cable 4 sqmm,8544,22,mtr,62.75,1380.50,18,not reviewed,dev-014.jpg
+32QMTZS9472L3ZZ,TK-1620,LED Batten 20W,9405,27,nos,240,6480.00,18,not reviewed,dev-014.jpg
+32QMTZS9472L3ZZ,TK-1620,Modular Switch 6A,8536,36,nos,48,1728.00,18,not reviewed,dev-014.jpg
+09ESJZS5059A3ZU,HT/26-27/1841,Annual Maintenance of Machinery,998719,1,,7200,7200.00,18,not reviewed,dev-016.jpg
+09ESJZS5059A3ZU,HT/26-27/1841,Website Design and Support,998314,1,,12500,12500.00,18,not reviewed,dev-016.jpg
+09ESJZS5059A3ZU,HT/26-27/1841,Advertising Design Services,998361,1,,3800,3800.00,18,not reviewed,dev-016.jpg
+09ESJZS5059A3ZU,HT/26-27/1841,Accounting and Bookkeeping Charges,998222,1,,4567.5,4567.50,18,not reviewed,dev-016.jpg
+09ESJZS5059A3ZU,HT/26-27/1841,Business Consulting Fee,998311,3,,1515,4545.00,18,not reviewed,dev-016.jpg
+09ESJZS5059A3ZU,HT/26-27/1841,Office Premises Rent,997212,1,,18000,18000.00,18,not reviewed,dev-016.jpg
+21MNJZG1018X2ZT,INV-00322,Copper Wire 1.5 sqmm,8544,31,mtr,24,744.00,18,accepted,dev-020.jpg
+21MNJZG1018X2ZT,INV-00322,Flexible Cable 4 sqmm,8544,23,mtr,62,1426.00,18,accepted,dev-020.jpg
+21MNJZG1018X2ZT,INV-00322,LED Batten 20W,9405,2,nos,240,480.00,18,accepted,dev-020.jpg
+21MNJZG1018X2ZT,INV-00322,Ceiling Fan 1200mm,8414,20,nos,1680,33600.00,18,accepted,dev-020.jpg
+21MNJZG1018X2ZT,INV-00322,Modular Switch 6A,8536,14,nos,48,672.00,18,accepted,dev-020.jpg
+21MNJZG1018X2ZT,INV-00322,MCB 32A Single Pole,8536,15,nos,178,2670.00,18,accepted,dev-020.jpg
+21MNJZG1018X2ZT,INV-00322,MCB 32A Single Pole (Lot B),8536,31,nos,178,5518.00,18,accepted,dev-020.jpg
+21MNJZG1018X2ZT,INV-00322,Copper Wire 1.5 sqmm (Lot B),8544,34,mtr,24,816.00,18,accepted,dev-020.jpg
+37BLFZT9079T3Z0,HP/1478,Tooth Brush,96032100,17,pcs,22,374.00,5,accepted,dev-025.png
+37BLFZT9079T3Z0,HP/1478,Instant Noodles (case),1902,39,box,520,20280.00,5,accepted,dev-025.png
+37BLFZT9079T3Z0,HP/1478,Toothpaste 150g,3306,1,pcs,88,88.00,5,accepted,dev-025.png
+37BLFZT9079T3Z0,HP/1478,Hair Oil 200ml,3305,15,pcs,95.75,1436.25,5,accepted,dev-025.png
+21KVYZM8871A3ZD,SU-1416,Steel Storage Dabba,7323,32,nos,177.25,5672.00,5,accepted,dev-041.jpg

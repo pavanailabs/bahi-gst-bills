@@ -6,6 +6,20 @@
  },
  "measured": [
   {
+   "model_id": "patram1.5-7b-bf16",
+   "bits": 16,
+   "pages": 22,
+   "seconds_per_page": 54.00155,
+   "energy_per_page_j": 3065.3654896630837,
+   "electricity_inr": 6.471327144844288,
+   "hardware_inr": 2399.568874537037,
+   "total_inr": 2406.0402016818816,
+   "warnings": [
+    "The laptop was on battery for part of the working window (not a checked path).",
+    "The laptop was on battery for part of the idle window (not a checked path)."
+   ]
+  },
+  {
    "model_id": "patram1.5-7b-mlx-4bit",
    "bits": 4,
    "pages": 22,
@@ -26,6 +40,7 @@
    "name": "AWS g6.xlarge (1x NVIDIA L4, 24 GB), Linux on demand, Mumbai",
    "usd_per_hour": 0.9664,
    "at_laptop_speed_inr": {
+    "patram1.5-7b-bf16": 1345.7182515892534,
     "patram1.5-7b-mlx-4bit": 809.1316725167346
    }
   }

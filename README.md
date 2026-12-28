@@ -2,6 +2,8 @@
 
 Bahi is for small accountants who type a client's purchase bills into a register. Patram 1.5 reads photographed or scanned GST bills on a laptop. It reads each bill two or three different ways, then arithmetic and GST rules check the answers. Every field is marked **accept**, **review** or **abstain**. A person settles only the doubtful ones on a review screen, and Bahi exports a purchase register. With the model server on the same laptop, client bills never leave the machine, and we publish a measured error rate.
 
+**Try it now:** the [review screen in your browser](https://pavanailabs.github.io/bahi-gst-bills/demo/), with recorded readings of eight made-up bills and nothing to install. The [two-page write-up](docs/writeup.md) has the approach, the results and the failures.
+
 Built for the Patram Innovision Hackathon by BharatGen, Track 4 "Built for Bharat".
 
 **Why it matters.** Input tax credit needs the invoice, and the supplier must have reported it so that it reaches the buyer's GSTR-2B. A wrong entry in the register creates reconciliation work and a risk of wrong or missed credit. A practising chartered accountant who discloses client information without consent or legal requirement commits professional misconduct. That rule does not cover other bookkeepers. We read no rule that forbids cloud processing. Bahi is for those who want the files to stay with them. Sources are in [docs/sources.md](docs/sources.md).
@@ -10,7 +12,7 @@ Built for the Patram Innovision Hackathon by BharatGen, Track 4 "Built for Bhara
 
 **Which weights:** every accuracy figure here comes from a 4-bit build of Patram 1.5, made by a third party and run on an Apple laptop. It is not the official full-precision release. [What lower precision changes](#what-lower-precision-changes) compares it with the 8-bit build and with the official weights on the same test bills.
 
-Every result here is filled in by `uv run python -m docs.fill` from files that the scripts wrote. `TBD` means not filled yet.
+Every result here is filled in by `uv run python -m docs.fill` from files that the scripts wrote.
 
 <!--n: summary#target/bills-->120<!--/n--> synthetic test bills, read once after prompts, checks and thresholds were frozen. A **silent error** is a field that was accepted and is wrong, as a share of **all** header fields scored, not only the accepted ones.
 

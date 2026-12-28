@@ -41,7 +41,7 @@ SCENES = {
     "stakes": (
         "This register is matched with GST records before a client claims tax credit. One wrong digit, "
         "and it may not match. India has over one point six crore GST registrations.",
-        "One wrong digit can cost a client the tax credit"),
+        "One wrong digit puts a client's tax credit in doubt"),
     "gap": (
         "AI can read a bill in seconds. But when it is wrong, it gives no warning. "
         "In our test, one plain reading got {gap_say} of the values silently wrong.",

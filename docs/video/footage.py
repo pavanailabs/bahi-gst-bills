@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from .frames import CONTENT_H, FPS, W, Pic, move
@@ -50,12 +51,14 @@ def items(source: Path, seconds: float, work: Path) -> list:
                         "-frames:v", str(count), str(out / "%05d.png")], check=True)
         picked = sorted(out.glob("*.png"))
     else:
-        converted = {}
-        for path in dict.fromkeys(picked):
-            target = out / f"{len(converted):05d}.png"
-            subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(path), "-vf", FIT,
-                            str(target)], check=True)
-            converted[path] = target
+        converted = {path: out / f"{n:05d}.png" for n, path in enumerate(dict.fromkeys(picked))}
+
+        def convert(pair) -> None:
+            subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(pair[0]), "-vf", FIT,
+                            str(pair[1])], check=True)
+
+        with ThreadPoolExecutor(5) as pool:
+            list(pool.map(convert, converted.items()))
         picked = [converted[p] for p in picked]
     faster = real / (count / FPS)
     note = ("Trial footage, made-up readings" if source.is_dir() and made_up(source) else "Live read on this laptop") + (f", sped up {faster:.0f}x" if faster >= 1.5 else "")

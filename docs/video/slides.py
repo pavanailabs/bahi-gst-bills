@@ -105,11 +105,11 @@ def gap(data: dict) -> tuple[str, int]:
   <p style="font-size:44px;margin-top:20px">of values wrong with no warning,<br>when one plain reading is trusted</p>
   <p class="small" style="margin-top:28px">Patram 1.5, one pass, everything accepted. {esc(data['what'])}.</p></div>
 <p class="small" style="position:absolute;left:110px;bottom:34px">The bill on the left is an illustration.</p>"""
-    style = (".row { display: grid; grid-template-columns: 270px 330px 1fr; font-size: 42px; padding: 22px 0; "
+    style = (".row { display: grid; grid-template-columns: 270px 370px 1fr; font-size: 42px; padding: 22px 0; "
              "border-bottom: 2px solid #e4e7ea; position: relative; align-items: center; } .row:last-child { border: 0; } "
              ".row span { color: #5b6169; } .row em { font-style: normal; color: #1d6b3a; font-size: 34px; } "
-             ".row u { position: absolute; left: 600px; right: 0; background: #fbe9e7; color: #b3261e; text-decoration: none; "
-             "font-weight: 700; font-size: 34px; padding: 10px 16px; border-radius: 8px; }")
+             ".row u { position: absolute; left: 520px; right: 0; background: #fbe9e7; color: #b3261e; text-decoration: none; "
+             "font-weight: 700; font-size: 34px; padding: 10px 16px; white-space: nowrap; text-align: center; border-radius: 8px; }")
     return page(body, style), 3
 
 
@@ -144,7 +144,7 @@ def how(bill: Path, name: str) -> tuple[str, int]:
 <div class="box step" data-step="4" style="position:absolute;left:1165px;top:190px;width:330px;height:460px;
   padding:26px 26px;border-color:#1f4e9c">
   <b class="blue" style="font-size:38px">Then tested</b>
-  <ul><li>Readings agree?</li><li>Sums add up?</li><li>GST number valid?</li><li>Right tax for the states?</li><li>Amount in words?</li></ul></div>
+  <ul><li>Readings agree?</li><li>Sums add up?</li><li>GST number valid?</li><li>Right kind of tax?</li><li>Amount in words?</li></ul></div>
 <div class="arrow step" data-step="5" style="left:1512px;top:385px">&#8594;</div>
 <div style="position:absolute;left:1590px;top:225px;width:225px;font-size:40px;font-weight:700;text-align:center">
   <div class="box ok step out" data-step="5">Accept</div>
@@ -160,7 +160,7 @@ def how(bill: Path, name: str) -> tuple[str, int]:
     style = (".read { padding: 24px 30px; margin-bottom: 26px; } .read b { display: block; font-size: 38px; } "
              ".read span { font-size: 29px; color: #5b6169; } .out { padding: 26px 0; margin-bottom: 26px; } "
              ".arrow { position: absolute; font-size: 70px; color: #1f4e9c; } "
-             "ul { list-style: none; margin-top: 18px; } li { font-size: 31px; padding: 14px 0; border-top: 2px solid #e4e7ea; }")
+             "ul { list-style: none; margin-top: 18px; } li { font-size: 31px; padding: 15px 0; white-space: nowrap; border-top: 2px solid #e4e7ea; }")
     return page(body, style), 6
 
 
@@ -176,7 +176,7 @@ def results(data: dict) -> tuple[str, int]:
     measures = [("Bills with every key field right", "critical", "higher is better"),
                 ("Values wrong with no warning", "silent", "lower is better")]
     if bench:
-        measures.append((f"The same, on {bench['documents']} public Indian GST invoices" if bench["name"] == "indian_gst"
+        measures.append((f"The same, on {bench['documents']} public, synthetic GST invoices" if bench["name"] == "indian_gst"
                          else f"The same, on {bench['documents']} {bench['label']}", "public", "lower is better"))
     measures.append(("Values accepted without a person", "accepted", "higher is better"))
     order = [rows[1], rows[0], rows[2], rows[3]]        # one plain pass first, as it is spoken
@@ -191,7 +191,7 @@ def results(data: dict) -> tuple[str, int]:
 <table><tr><th></th>{head}</tr>{lines}</table>
 <p class="step" data-step="{len(measures)}" style="font-size:31px;margin-top:26px;line-height:1.35">Our checks on a single pass let
 {data['checked_silent']} through, but send {data['checked_clean']} of the clean bills to a person. {data['same_coverage']}</p>"""
-    style = ("body { padding-top: 48px; } table { border-collapse: collapse; margin-top: 26px; width: 1700px; table-layout: fixed; } "
+    style = ("body { padding-top: 48px; } table { border-collapse: separate; border-spacing: 0; margin-top: 26px; width: 1700px; table-layout: fixed; } "
              "th { font-size: 33px; padding: 14px 10px; width: 262px; vertical-align: bottom; } th:first-child { width: auto; } "
              "td { font-size: 52px; font-weight: 600; text-align: center; padding: 17px 10px; border-top: 2px solid #d9dce0; } "
              "td:first-child { text-align: left; font-size: 37px; font-weight: 500; padding-left: 0; } "
