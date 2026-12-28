@@ -1,0 +1,546 @@
+{
+ "title": "Reading accuracy by field",
+ "columns": [
+  "Field",
+  "n present",
+  "Bahi",
+  "Patram, one pass",
+  "OCR rules",
+  "n absent",
+  "Correct blank: Bahi",
+  "Correct blank: Patram, one pass",
+  "Correct blank: OCR rules"
+ ],
+ "rows": [
+  [
+   "doc_type",
+   120,
+   {
+    "value": 1.0,
+    "num": 120,
+    "den": 120,
+    "low": 0.9697,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 120,
+    "den": 120,
+    "low": 0.9697,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.975,
+    "num": 117,
+    "den": 120,
+    "low": 0.9287,
+    "high": 0.9948,
+    "exact": true,
+    "few": null
+   },
+   0,
+   "n/a",
+   "n/a",
+   "n/a"
+  ],
+  [
+   "supplier_name",
+   120,
+   {
+    "value": 1.0,
+    "num": 120,
+    "den": 120,
+    "low": 0.9697,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.95,
+    "num": 114,
+    "den": 120,
+    "low": 0.9083,
+    "high": 0.9833,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.8083,
+    "num": 97,
+    "den": 120,
+    "low": 0.7333,
+    "high": 0.875,
+    "exact": false,
+    "few": null
+   },
+   0,
+   "n/a",
+   "n/a",
+   "n/a"
+  ],
+  [
+   "supplier_gstin",
+   116,
+   {
+    "value": 0.9914,
+    "num": 115,
+    "den": 116,
+    "low": 0.9529,
+    "high": 0.9998,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.7845,
+    "num": 91,
+    "den": 116,
+    "low": 0.708,
+    "high": 0.8597,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.7845,
+    "num": 91,
+    "den": 116,
+    "low": 0.7069,
+    "high": 0.8547,
+    "exact": false,
+    "few": null
+   },
+   3,
+   "3 of 3",
+   "3 of 3",
+   "2 of 3"
+  ],
+  [
+   "invoice_number",
+   119,
+   {
+    "value": 0.9916,
+    "num": 118,
+    "den": 119,
+    "low": 0.9541,
+    "high": 0.9998,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.9664,
+    "num": 115,
+    "den": 119,
+    "low": 0.9162,
+    "high": 0.9908,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.8067,
+    "num": 96,
+    "den": 119,
+    "low": 0.7333,
+    "high": 0.874,
+    "exact": false,
+    "few": null
+   },
+   0,
+   "n/a",
+   "n/a",
+   "n/a"
+  ],
+  [
+   "invoice_date",
+   117,
+   {
+    "value": 0.9915,
+    "num": 116,
+    "den": 117,
+    "low": 0.9533,
+    "high": 0.9998,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.9829,
+    "num": 115,
+    "den": 117,
+    "low": 0.9396,
+    "high": 0.9979,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.9316,
+    "num": 109,
+    "den": 117,
+    "low": 0.8814,
+    "high": 0.9741,
+    "exact": false,
+    "few": null
+   },
+   3,
+   "3 of 3",
+   "3 of 3",
+   "3 of 3"
+  ],
+  [
+   "buyer_name",
+   120,
+   {
+    "value": 0.975,
+    "num": 117,
+    "den": 120,
+    "low": 0.9287,
+    "high": 0.9948,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.925,
+    "num": 111,
+    "den": 120,
+    "low": 0.875,
+    "high": 0.9667,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.6833,
+    "num": 82,
+    "den": 120,
+    "low": 0.6,
+    "high": 0.7667,
+    "exact": false,
+    "few": null
+   },
+   0,
+   "n/a",
+   "n/a",
+   "n/a"
+  ],
+  [
+   "buyer_gstin",
+   119,
+   {
+    "value": 0.9748,
+    "num": 116,
+    "den": 119,
+    "low": 0.9281,
+    "high": 0.9948,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.7143,
+    "num": 85,
+    "den": 119,
+    "low": 0.6303,
+    "high": 0.7917,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.7143,
+    "num": 85,
+    "den": 119,
+    "low": 0.6387,
+    "high": 0.7899,
+    "exact": false,
+    "few": null
+   },
+   0,
+   "n/a",
+   "n/a",
+   "n/a"
+  ],
+  [
+   "place_of_supply",
+   93,
+   {
+    "value": 1.0,
+    "num": 93,
+    "den": 93,
+    "low": 0.9611,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 93,
+    "den": 93,
+    "low": 0.9611,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.957,
+    "num": 89,
+    "den": 93,
+    "low": 0.8935,
+    "high": 0.9882,
+    "exact": true,
+    "few": null
+   },
+   27,
+   "27 of 27",
+   "27 of 27",
+   "27 of 27"
+  ],
+  [
+   "taxable_value",
+   105,
+   {
+    "value": 0.9143,
+    "num": 96,
+    "den": 105,
+    "low": 0.8558,
+    "high": 0.9633,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9619,
+    "num": 101,
+    "den": 105,
+    "low": 0.9053,
+    "high": 0.9895,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.8476,
+    "num": 89,
+    "den": 105,
+    "low": 0.7789,
+    "high": 0.9109,
+    "exact": false,
+    "few": null
+   },
+   15,
+   "13 of 15",
+   "10 of 15",
+   "15 of 15"
+  ],
+  [
+   "cgst",
+   65,
+   {
+    "value": 0.9538,
+    "num": 62,
+    "den": 65,
+    "low": 0.871,
+    "high": 0.9904,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.9538,
+    "num": 62,
+    "den": 65,
+    "low": 0.871,
+    "high": 0.9904,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.7538,
+    "num": 49,
+    "den": 65,
+    "low": 0.6415,
+    "high": 0.8594,
+    "exact": false,
+    "few": null
+   },
+   55,
+   "55 of 55",
+   "54 of 55",
+   "55 of 55"
+  ],
+  [
+   "sgst",
+   65,
+   {
+    "value": 0.9538,
+    "num": 62,
+    "den": 65,
+    "low": 0.871,
+    "high": 0.9904,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.9231,
+    "num": 60,
+    "den": 65,
+    "low": 0.8529,
+    "high": 0.9841,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.7692,
+    "num": 50,
+    "den": 65,
+    "low": 0.6599,
+    "high": 0.8676,
+    "exact": false,
+    "few": null
+   },
+   55,
+   "55 of 55",
+   "55 of 55",
+   "55 of 55"
+  ],
+  [
+   "igst",
+   40,
+   {
+    "value": 0.95,
+    "num": 38,
+    "den": 40,
+    "low": 0.8308,
+    "high": 0.9939,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.95,
+    "num": 38,
+    "den": 40,
+    "low": 0.8308,
+    "high": 0.9939,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.75,
+    "num": 30,
+    "den": 40,
+    "low": 0.6047,
+    "high": 0.8788,
+    "exact": false,
+    "few": null
+   },
+   80,
+   "80 of 80",
+   "78 of 80",
+   "80 of 80"
+  ],
+  [
+   "round_off",
+   68,
+   {
+    "value": 0.9853,
+    "num": 67,
+    "den": 68,
+    "low": 0.9208,
+    "high": 0.9996,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.8971,
+    "num": 61,
+    "den": 68,
+    "low": 0.8143,
+    "high": 0.9616,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.7206,
+    "num": 49,
+    "den": 68,
+    "low": 0.6094,
+    "high": 0.8235,
+    "exact": false,
+    "few": null
+   },
+   52,
+   "52 of 52",
+   "45 of 52",
+   "52 of 52"
+  ],
+  [
+   "invoice_total",
+   120,
+   {
+    "value": 0.9833,
+    "num": 118,
+    "den": 120,
+    "low": 0.9411,
+    "high": 0.998,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.9833,
+    "num": 118,
+    "den": 120,
+    "low": 0.9411,
+    "high": 0.998,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.9083,
+    "num": 109,
+    "den": 120,
+    "low": 0.8583,
+    "high": 0.9583,
+    "exact": false,
+    "few": null
+   },
+   0,
+   "n/a",
+   "n/a",
+   "n/a"
+  ],
+  [
+   "amount_in_words",
+   95,
+   {
+    "value": 0.9579,
+    "num": 91,
+    "den": 95,
+    "low": 0.8957,
+    "high": 0.9884,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.9789,
+    "num": 93,
+    "den": 95,
+    "low": 0.926,
+    "high": 0.9974,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.9053,
+    "num": 86,
+    "den": 95,
+    "low": 0.8409,
+    "high": 0.96,
+    "exact": false,
+    "few": null
+   },
+   25,
+   "25 of 25",
+   "25 of 25",
+   "25 of 25"
+  ]
+ ],
+ "notes": [
+  "Accuracy is on fields printed and legible. Correct blanks are counted apart, on fields the page does not carry.",
+  "The two \"+ checks\" baselines read the same text. The checks can only pick another of their own readings, or mend a character that a GSTIN cannot hold; the headline has their numbers.",
+  "Prompts, thresholds, test data and scoring are as frozen at commit 210a55b88c3b. Frozen again 1 times since the first freeze: \"The reader searches every page of a longer bill before it takes an amount as not printed; photos in HEIC format can be opened; a table compares the two versions; the replay check ignores rounding in the last digits and timings. Second test and photographed bills added. Made after the first test, which cannot measure this change.\" (after test data had been read)."
+ ]
+}

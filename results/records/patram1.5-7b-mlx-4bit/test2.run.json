@@ -1,0 +1,51 @@
+{
+ "corpus": "test2",
+ "documents": 120,
+ "seed": null,
+ "hardware": "Apple M5 Pro, 64 GB",
+ "thresholds": {
+  "bahi": {
+   "fitted": true,
+   "target": 0.005,
+   "documents": 60,
+   "thresholds": {
+    "class": 0.7684,
+    "text": 0.7533,
+    "id": 0.8,
+    "date": 0.7852,
+    "amount": 0.7813,
+    "state": 0.7945,
+    "words": 0.8
+   }
+  },
+  "patram_single_pass_checked": {
+   "fitted": true,
+   "target": 0.005,
+   "documents": 60,
+   "thresholds": {
+    "class": 0.5085,
+    "text": 0.5806,
+    "id": 0.8324,
+    "date": 0.5018,
+    "amount": 0.8366,
+    "state": 0.5543,
+    "words": 0.7024
+   }
+  },
+  "ocr_rules_checked": {
+   "fitted": true,
+   "target": 0.005,
+   "documents": 60,
+   "thresholds": {
+    "class": 0.8125,
+    "text": 0.8045,
+    "id": 0.8038,
+    "date": 0.773,
+    "amount": 0.8012,
+    "state": 0.9502,
+    "words": 0.8195
+   }
+  }
+ },
+ "failed_calls": []
+}

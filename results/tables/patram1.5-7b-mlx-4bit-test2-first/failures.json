@@ -1,0 +1,496 @@
+[
+ {
+  "cause": "Passes disagree and none is right",
+  "doc_id": "test2-005",
+  "field": "buyer_gstin",
+  "truth": "19SSQZF7289M1ZM",
+  "value": "199SQZF7289W1ZM",
+  "status": "review",
+  "reasons": [
+   "gstin_format",
+   "passes_disagree",
+   "single_read",
+   "low_confidence"
+  ],
+  "severity": "hard",
+  "degradation": "blur",
+  "layout": "software"
+ },
+ {
+  "cause": "The model said the field is not on the page",
+  "doc_id": "test2-037",
+  "field": "taxable_value",
+  "truth": 7390700,
+  "value": null,
+  "status": "review",
+  "reasons": [
+   "injection_suspected",
+   "low_confidence"
+  ],
+  "severity": "none",
+  "degradation": "clean",
+  "layout": "software"
+ },
+ {
+  "cause": "The model said the field is not on the page",
+  "doc_id": "test2-037",
+  "field": "igst",
+  "truth": 1330326,
+  "value": null,
+  "status": "review",
+  "reasons": [
+   "injection_suspected",
+   "low_confidence"
+  ],
+  "severity": "none",
+  "degradation": "clean",
+  "layout": "software"
+ },
+ {
+  "cause": "The model said the field is not on the page",
+  "doc_id": "test2-037",
+  "field": "invoice_total",
+  "truth": 8721026,
+  "value": null,
+  "status": "review",
+  "reasons": [
+   "injection_suspected",
+   "low_confidence"
+  ],
+  "severity": "none",
+  "degradation": "clean",
+  "layout": "software"
+ },
+ {
+  "cause": "The model said the field is not on the page",
+  "doc_id": "test2-037",
+  "field": "amount_in_words",
+  "truth": 8721026,
+  "value": null,
+  "status": "accept",
+  "reasons": [],
+  "severity": "none",
+  "degradation": "clean",
+  "layout": "software"
+ },
+ {
+  "cause": "The model said the field is not on the page",
+  "doc_id": "test2-038",
+  "field": "taxable_value",
+  "truth": 4033600,
+  "value": null,
+  "status": "accept",
+  "reasons": [],
+  "severity": "mild",
+  "degradation": "blur",
+  "layout": "classic"
+ },
+ {
+  "cause": "The model said the field is not on the page",
+  "doc_id": "test2-038",
+  "field": "cgst",
+  "truth": 100840,
+  "value": null,
+  "status": "accept",
+  "reasons": [],
+  "severity": "mild",
+  "degradation": "blur",
+  "layout": "classic"
+ },
+ {
+  "cause": "The model said the field is not on the page",
+  "doc_id": "test2-038",
+  "field": "sgst",
+  "truth": 100840,
+  "value": null,
+  "status": "accept",
+  "reasons": [],
+  "severity": "mild",
+  "degradation": "blur",
+  "layout": "classic"
+ },
+ {
+  "cause": "Passes disagree and none is right",
+  "doc_id": "test2-040",
+  "field": "buyer_gstin",
+  "truth": "37YWMZK6456J1ZO",
+  "value": "37YWMZK6456J1Z0",
+  "status": "review",
+  "reasons": [
+   "gstin_check_digit",
+   "passes_disagree",
+   "low_confidence"
+  ],
+  "severity": "hard",
+  "degradation": "photocopy",
+  "layout": "service"
+ },
+ {
+  "cause": "One pass was right, but its answer was not the one proposed",
+  "doc_id": "test2-042",
+  "field": "taxable_value",
+  "truth": 4619150,
+  "value": null,
+  "status": "abstain",
+  "reasons": [
+   "passes_disagree"
+  ],
+  "severity": "hard",
+  "degradation": "blur",
+  "layout": "software"
+ },
+ {
+  "cause": "One pass was right, but its answer was not the one proposed",
+  "doc_id": "test2-054",
+  "field": "taxable_value",
+  "truth": null,
+  "value": 2963250,
+  "status": "review",
+  "reasons": [
+   "injection_suspected",
+   "passes_disagree",
+   "single_read"
+  ],
+  "severity": "hard",
+  "degradation": "lowres",
+  "layout": "composition"
+ },
+ {
+  "cause": "One pass was right, but its answer was not the one proposed",
+  "doc_id": "test2-055",
+  "field": "invoice_number",
+  "truth": "MM/26-27/588",
+  "value": "MM2627588",
+  "status": "review",
+  "reasons": [
+   "passes_disagree",
+   "single_read"
+  ],
+  "severity": "hard",
+  "degradation": "photo",
+  "layout": "billbook"
+ },
+ {
+  "cause": "One pass was right, but its answer was not the one proposed",
+  "doc_id": "test2-061",
+  "field": "invoice_date",
+  "truth": "2026-11-26",
+  "value": "2025-11-25",
+  "status": "review",
+  "reasons": [
+   "passes_disagree",
+   "low_confidence"
+  ],
+  "severity": "hard",
+  "degradation": "blur",
+  "layout": "service"
+ },
+ {
+  "cause": "Passes disagree and none is right",
+  "doc_id": "test2-061",
+  "field": "buyer_name",
+  "truth": "nilvani emporium",
+  "value": "nilkami emporium",
+  "status": "review",
+  "reasons": [
+   "passes_disagree",
+   "low_confidence"
+  ],
+  "severity": "hard",
+  "degradation": "blur",
+  "layout": "service"
+ },
+ {
+  "cause": "Passes disagree and none is right",
+  "doc_id": "test2-061",
+  "field": "buyer_gstin",
+  "truth": "09UQSZM2676F1Z6",
+  "value": "09UQZ52M2676F126",
+  "status": "review",
+  "reasons": [
+   "gstin_format",
+   "passes_disagree",
+   "single_read",
+   "low_confidence"
+  ],
+  "severity": "hard",
+  "degradation": "blur",
+  "layout": "service"
+ },
+ {
+  "cause": "One pass was right, but its answer was not the one proposed",
+  "doc_id": "test2-061",
+  "field": "taxable_value",
+  "truth": 7658550,
+  "value": null,
+  "status": "abstain",
+  "reasons": [
+   "passes_disagree",
+   "low_confidence"
+  ],
+  "severity": "hard",
+  "degradation": "blur",
+  "layout": "service"
+ },
+ {
+  "cause": "One pass was right, but its answer was not the one proposed",
+  "doc_id": "test2-067",
+  "field": "taxable_value",
+  "truth": 5686350,
+  "value": null,
+  "status": "abstain",
+  "reasons": [
+   "passes_disagree",
+   "low_confidence"
+  ],
+  "severity": "mild",
+  "degradation": "photocopy",
+  "layout": "software"
+ },
+ {
+  "cause": "One pass was right, but its answer was not the one proposed",
+  "doc_id": "test2-067",
+  "field": "round_off",
+  "truth": 30,
+  "value": null,
+  "status": "abstain",
+  "reasons": [
+   "passes_disagree"
+  ],
+  "severity": "mild",
+  "degradation": "photocopy",
+  "layout": "software"
+ },
+ {
+  "cause": "Passes disagree and none is right",
+  "doc_id": "test2-068",
+  "field": "supplier_gstin",
+  "truth": "10YVGZD0438V2Z8",
+  "value": "10YVGVZD0438VZ28",
+  "status": "review",
+  "reasons": [
+   "gstin_format",
+   "passes_disagree",
+   "single_read",
+   "low_confidence"
+  ],
+  "severity": "hard",
+  "degradation": "blur",
+  "layout": "composition"
+ },
+ {
+  "cause": "One pass was right, but its answer was not the one proposed",
+  "doc_id": "test2-081",
+  "field": "amount_in_words",
+  "truth": 9072184,
+  "value": null,
+  "status": "abstain",
+  "reasons": [
+   "passes_disagree"
+  ],
+  "severity": "hard",
+  "degradation": "stamp",
+  "layout": "bilingual"
+ },
+ {
+  "cause": "Passes disagree and none is right",
+  "doc_id": "test2-082",
+  "field": "igst",
+  "truth": 17893,
+  "value": 11893,
+  "status": "review",
+  "reasons": [
+   "total_mismatch",
+   "passes_disagree",
+   "low_confidence"
+  ],
+  "severity": "hard",
+  "degradation": "lowres",
+  "layout": "billbook"
+ },
+ {
+  "cause": "One pass was right, but its answer was not the one proposed",
+  "doc_id": "test2-095",
+  "field": "taxable_value",
+  "truth": 6581050,
+  "value": null,
+  "status": "abstain",
+  "reasons": [
+   "passes_disagree",
+   "low_confidence"
+  ],
+  "severity": "none",
+  "degradation": "clean",
+  "layout": "software"
+ },
+ {
+  "cause": "One pass was right, but its answer was not the one proposed",
+  "doc_id": "test2-097",
+  "field": "buyer_name",
+  "truth": "rituvan enterprises",
+  "value": "rituvan enterprines",
+  "status": "review",
+  "reasons": [
+   "passes_disagree",
+   "single_read",
+   "low_confidence"
+  ],
+  "severity": "mild",
+  "degradation": "stamp",
+  "layout": "bilingual"
+ },
+ {
+  "cause": "The model said the field is not on the page",
+  "doc_id": "test2-103",
+  "field": "taxable_value",
+  "truth": 21441150,
+  "value": null,
+  "status": "accept",
+  "reasons": [],
+  "severity": "hard",
+  "degradation": "stamp",
+  "layout": "bilingual"
+ },
+ {
+  "cause": "The model said the field is not on the page",
+  "doc_id": "test2-103",
+  "field": "cgst",
+  "truth": 1929704,
+  "value": null,
+  "status": "accept",
+  "reasons": [],
+  "severity": "hard",
+  "degradation": "stamp",
+  "layout": "bilingual"
+ },
+ {
+  "cause": "The model said the field is not on the page",
+  "doc_id": "test2-103",
+  "field": "sgst",
+  "truth": 1929704,
+  "value": null,
+  "status": "accept",
+  "reasons": [],
+  "severity": "hard",
+  "degradation": "stamp",
+  "layout": "bilingual"
+ },
+ {
+  "cause": "One pass was right, but its answer was not the one proposed",
+  "doc_id": "test2-104",
+  "field": "amount_in_words",
+  "truth": 5279350,
+  "value": null,
+  "status": "abstain",
+  "reasons": [
+   "passes_disagree"
+  ],
+  "severity": "hard",
+  "degradation": "photo",
+  "layout": "software"
+ },
+ {
+  "cause": "One pass was right, but its answer was not the one proposed",
+  "doc_id": "test2-105",
+  "field": "taxable_value",
+  "truth": null,
+  "value": 2520200,
+  "status": "review",
+  "reasons": [
+   "passes_disagree",
+   "single_read",
+   "low_confidence"
+  ],
+  "severity": "hard",
+  "degradation": "stamp",
+  "layout": "composition"
+ },
+ {
+  "cause": "One pass was right, but its answer was not the one proposed",
+  "doc_id": "test2-108",
+  "field": "taxable_value",
+  "truth": 5360475,
+  "value": null,
+  "status": "abstain",
+  "reasons": [
+   "passes_disagree"
+  ],
+  "severity": "hard",
+  "degradation": "stamp",
+  "layout": "classic"
+ },
+ {
+  "cause": "Passes disagree and none is right",
+  "doc_id": "test2-110",
+  "field": "buyer_name",
+  "truth": "malhaar traders",
+  "value": "neelkanth vihan home needs",
+  "status": "review",
+  "reasons": [
+   "passes_disagree"
+  ],
+  "severity": "mild",
+  "degradation": "stamp",
+  "layout": "classic"
+ },
+ {
+  "cause": "The model said the field is not on the page",
+  "doc_id": "test2-115",
+  "field": "taxable_value",
+  "truth": 9978050,
+  "value": null,
+  "status": "accept",
+  "reasons": [],
+  "severity": "mild",
+  "degradation": "photocopy",
+  "layout": "classic"
+ },
+ {
+  "cause": "The model said the field is not on the page",
+  "doc_id": "test2-115",
+  "field": "cgst",
+  "truth": 249451,
+  "value": null,
+  "status": "accept",
+  "reasons": [],
+  "severity": "mild",
+  "degradation": "photocopy",
+  "layout": "classic"
+ },
+ {
+  "cause": "The model said the field is not on the page",
+  "doc_id": "test2-115",
+  "field": "sgst",
+  "truth": 249451,
+  "value": null,
+  "status": "accept",
+  "reasons": [],
+  "severity": "mild",
+  "degradation": "photocopy",
+  "layout": "classic"
+ },
+ {
+  "cause": "The model said the field is not on the page",
+  "doc_id": "test2-115",
+  "field": "invoice_total",
+  "truth": 10476952,
+  "value": null,
+  "status": "accept",
+  "reasons": [],
+  "severity": "mild",
+  "degradation": "photocopy",
+  "layout": "classic"
+ },
+ {
+  "cause": "The model said the field is not on the page",
+  "doc_id": "test2-115",
+  "field": "amount_in_words",
+  "truth": 10476952,
+  "value": null,
+  "status": "accept",
+  "reasons": [],
+  "severity": "mild",
+  "degradation": "photocopy",
+  "layout": "classic"
+ }
+]

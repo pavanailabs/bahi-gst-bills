@@ -78,6 +78,11 @@ freeze also takes in three changes that alter no reading of the sets above: phot
 table compares the two versions, and the replay check no longer counts rounding in the last digits or timings as a difference.
 The photographed bills are read only after rule 4 has been applied. The second freeze is tagged `freeze-2`.
 
+**Rule 4 applied**, on the same day, before any photographed bill was read. On the 40 two-page bills of the second test the new
+version has fewer silent errors than the first and reads more fields correctly
+(`results/tables/patram1.5-7b-mlx-4bit-test2/versions.md`). It is kept, and it reads the photographed bills. The result still has
+to be read with care: the first version's silent errors were on 4 of the 40 bills, and none seen does not mean that there are none.
+
 ## The history of this repository
 
 Before the repository was published, its history was rebuilt once to leave out two files of private working notes, private links
