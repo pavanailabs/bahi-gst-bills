@@ -188,7 +188,7 @@ uv sync
 uv run python -m bahi.eval --replay
 ```
 
-This answers every question from the model outputs recorded in `results/raw/` and rebuilds the tables. It reports how many result records differ from the committed ones. `git diff -- 'results/tables/*.md'` shows whether any table changed. We ran this on a clean Linux machine too: every accuracy table came out identical to the Mac's. Only `speed.md` can change slightly, because without the benchmark images a replay skips the questions about turned pages on a few receipts. Speed and power are as recorded.
+This answers every question from the model outputs recorded in `results/raw/` and rebuilds the tables. It reports how many result records differ from the committed ones. `git diff -- 'results/tables/*.md'` shows whether any table changed. We ran this on a clean Linux machine too: every accuracy table came out identical to the Mac's. Only `speed.md` can change slightly, because without the benchmark images a replay skips the questions about turned pages on a few receipts. For the same reason, and because of rounding in the last digits, `git status` also lists a few files under `results/records/` and `results/extractions/`. The replay compares every record itself and reports real differences. Speed and power are as recorded.
 
 ### Read everything again on your own server
 
@@ -250,19 +250,21 @@ uv run python -m bahi.serve --model-dir models/Patram1.5-7B-official \
 
 The server listens on `127.0.0.1:8077`, which the app and the evaluation use by default.
 
-To read the test set again on this server, give the run a new name. Under the default name it would overwrite our published records and tables:
+To read the bills of the first test again on this server, give the run a new name. Under the default name it would overwrite our published records and tables:
 
 ```bash
-uv run python -m bahi.eval --model-id patram1.5-7b-mlx-4bit-rerun --hardware "your Mac"
+uv run python -m bahi.eval --split test --only target --model-id patram1.5-7b-mlx-4bit-rerun --hardware "your Mac"
 ```
+
+Without `--split` and `--only` it reads every test set. The public benchmarks need `uv run python -m benchmarks.download` first.
 
 ### The app
 
 ```bash
 uv run python -m app --stub                              # demo with made-up readings, no model needed
 uv run python -m app                                     # the real thing; needs the model server
-uv run python -m app process <folder> --out <batch>      # read a folder of bill images or PDFs
-uv run python -m app export <batch>                      # write the purchase register (CSV)
+uv run python -m app process <folder> --out <batch folder>  # read a folder of bill images or PDFs
+uv run python -m app export <batch folder>               # write the purchase register (CSV)
 ```
 
 Both open the review screen at http://127.0.0.1:5077. Name a batch and add bills to it, for example some from `data/target/test/`. The demo ignores what is on them and shows made-up bills.
