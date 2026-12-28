@@ -1,0 +1,25 @@
+### Reading accuracy by field
+
+| Field | n present | Bahi | Patram, one pass | OCR rules | n absent | Correct blank: Bahi | Correct blank: Patram, one pass | Correct blank: OCR rules |
+|---|---|---|---|---|---|---|---|---|
+| doc_type | 120 | 100.0% [97.0, 100.0]† | 100.0% [97.0, 100.0]† | 95.8% [91.7, 99.2] | 0 | n/a | n/a | n/a |
+| supplier_name | 120 | 99.2% [95.4, 100.0]† | 95.8% [92.5, 99.2] | 80.8% [73.3, 87.5] | 0 | n/a | n/a | n/a |
+| supplier_gstin | 116 | 98.3% [93.9, 99.8]† | 79.3% [72.2, 86.6] | 77.6% [69.6, 84.7] | 4 | 4 of 4 | 2 of 4 | 1 of 4 |
+| invoice_number | 116 | 100.0% [96.9, 100.0]† | 97.4% [92.6, 99.5]† | 75.9% [67.9, 83.5] | 3 | 3 of 3 | 3 of 3 | 3 of 3 |
+| invoice_date | 117 | 99.1% [95.3, 100.0]† | 99.1% [95.3, 100.0]† | 91.5% [86.2, 96.4] | 0 | n/a | n/a | n/a |
+| buyer_name | 120 | 97.5% [92.9, 99.5]† | 93.3% [88.3, 97.5] | 62.5% [53.3, 70.8] | 0 | n/a | n/a | n/a |
+| buyer_gstin | 120 | 95.0% [90.8, 98.3] | 77.5% [69.2, 85.0] | 66.7% [58.3, 75.0] | 0 | n/a | n/a | n/a |
+| place_of_supply | 104 | 100.0% [96.5, 100.0]† | 100.0% [96.5, 100.0]† | 92.3% [86.8, 97.1] | 16 | 16 of 16 | 16 of 16 | 15 of 16 |
+| taxable_value | 100 | 98.0% [93.0, 99.8]† | 95.0% [90.4, 99.0] | 79.0% [70.9, 86.7] | 20 | 20 of 20 | 15 of 20 | 19 of 20 |
+| cgst | 63 | 96.8% [89.0, 99.6]† | 92.1% [85.0, 98.2] | 79.4% [69.1, 89.1] | 57 | 57 of 57 | 56 of 57 | 57 of 57 |
+| sgst | 63 | 96.8% [89.0, 99.6]† | 93.7% [84.5, 98.2]† | 84.1% [75.0, 92.5] | 57 | 57 of 57 | 57 of 57 | 57 of 57 |
+| igst | 37 | 100.0% [90.5, 100.0]† | 100.0% [90.5, 100.0]† | 73.0% [59.3, 85.7] | 83 | 83 of 83 | 80 of 83 | 83 of 83 |
+| round_off | 67 | 97.0% [89.6, 99.6]† | 94.0% [85.4, 98.3]† | 76.1% [65.2, 85.9] | 53 | 53 of 53 | 51 of 53 | 53 of 53 |
+| invoice_total | 120 | 98.3% [94.1, 99.8]† | 97.5% [92.9, 99.5]† | 85.8% [79.2, 91.7] | 0 | n/a | n/a | n/a |
+| amount_in_words | 96 | 97.9% [92.7, 99.7]† | 97.9% [92.7, 99.7]† | 88.5% [81.8, 94.6] | 24 | 24 of 24 | 24 of 24 | 24 of 24 |
+
+- Accuracy is on fields printed and legible. Correct blanks are counted apart, on fields the page does not carry.
+- The two "+ checks" baselines read the same text. The checks can only pick another of their own readings, or mend a character that a GSTIN cannot hold; the headline has their numbers.
+- Prompts, thresholds, test data and scoring are as frozen at commit fd91844a76eb.
+- Brackets: 95% bootstrap interval over bills (2000 resamples, seed 20261228).
+- † Fewer than 5 bills have the event, or a miss, so the brackets are the exact 95% binomial interval. Where bills are named it is for the share of bills with at least one, not for the rate.

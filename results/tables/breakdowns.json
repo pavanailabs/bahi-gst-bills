@@ -1,0 +1,1196 @@
+{
+ "title": "By severity, damage, layout, and seen against held-out layouts",
+ "columns": [
+  "Split by",
+  "Group",
+  "Bills",
+  "Read correctly: Bahi",
+  "Read correctly: Patram, one pass",
+  "Read correctly: OCR rules",
+  "Exact lines F1: Bahi",
+  "Exact lines F1: Patram, one pass",
+  "Exact lines F1: OCR rules",
+  "Bahi: accepted (present)",
+  "Bahi: silent errors (header fields)",
+  "OCR rules + checks: accepted (present)",
+  "OCR rules + checks: silent errors (header fields)"
+ ],
+ "rows": [
+  [
+   "severity",
+   "none",
+   20,
+   {
+    "value": 0.9731,
+    "num": 253,
+    "den": 260,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 2,
+     "of": 20,
+     "low": 0.0123,
+     "high": 0.317
+    }
+   },
+   {
+    "value": 0.9654,
+    "num": 251,
+    "den": 260,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 4,
+     "of": 20,
+     "low": 0.0573,
+     "high": 0.4366
+    }
+   },
+   {
+    "value": 0.9308,
+    "num": 242,
+    "den": 260,
+    "low": 0.8774,
+    "high": 0.9734,
+    "exact": false,
+    "few": null
+   },
+   "100.0%",
+   "100.0%",
+   "76.9%",
+   {
+    "value": 0.9231,
+    "num": 240,
+    "den": 260,
+    "low": 0.8443,
+    "high": 0.977,
+    "exact": false,
+    "few": null
+   },
+   "6 of 300",
+   {
+    "value": 0.7269,
+    "num": 189,
+    "den": 260,
+    "low": 0.6109,
+    "high": 0.8256,
+    "exact": false,
+    "few": null
+   },
+   "3 of 300"
+  ],
+  [
+   "severity",
+   "mild",
+   50,
+   {
+    "value": 0.9868,
+    "num": 596,
+    "den": 604,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 3,
+     "of": 50,
+     "low": 0.0125,
+     "high": 0.1655
+    }
+   },
+   {
+    "value": 0.9503,
+    "num": 574,
+    "den": 604,
+    "low": 0.9252,
+    "high": 0.9723,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.8874,
+    "num": 536,
+    "den": 604,
+    "low": 0.8467,
+    "high": 0.9253,
+    "exact": false,
+    "few": null
+   },
+   "99.6%",
+   "99.6%",
+   "62.7%",
+   {
+    "value": 0.9553,
+    "num": 577,
+    "den": 604,
+    "low": 0.9221,
+    "high": 0.9802,
+    "exact": false,
+    "few": null
+   },
+   "7 of 750",
+   {
+    "value": 0.6838,
+    "num": 413,
+    "den": 604,
+    "low": 0.6178,
+    "high": 0.7447,
+    "exact": false,
+    "few": null
+   },
+   "8 of 750"
+  ],
+  [
+   "severity",
+   "hard",
+   50,
+   {
+    "value": 0.9837,
+    "num": 605,
+    "den": 615,
+    "low": 0.9692,
+    "high": 0.9951,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9154,
+    "num": 563,
+    "den": 615,
+    "low": 0.8918,
+    "high": 0.9382,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.6797,
+    "num": 418,
+    "den": 615,
+    "low": 0.6034,
+    "high": 0.7584,
+    "exact": false,
+    "few": null
+   },
+   "96.7%",
+   "94.1%",
+   "27.1%",
+   {
+    "value": 0.878,
+    "num": 540,
+    "den": 615,
+    "low": 0.8322,
+    "high": 0.9169,
+    "exact": false,
+    "few": null
+   },
+   "0 of 750",
+   {
+    "value": 0.4163,
+    "num": 256,
+    "den": 615,
+    "low": 0.3435,
+    "high": 0.4893,
+    "exact": false,
+    "few": null
+   },
+   "4 of 750"
+  ],
+  [
+   "degradation",
+   "blur",
+   20,
+   {
+    "value": 0.9683,
+    "num": 244,
+    "den": 252,
+    "low": 0.9368,
+    "high": 0.9922,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9167,
+    "num": 231,
+    "den": 252,
+    "low": 0.8765,
+    "high": 0.9506,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.6468,
+    "num": 163,
+    "den": 252,
+    "low": 0.5058,
+    "high": 0.7796,
+    "exact": false,
+    "few": null
+   },
+   "97.8%",
+   "97.8%",
+   "22.0%",
+   {
+    "value": 0.8532,
+    "num": 215,
+    "den": 252,
+    "low": 0.7569,
+    "high": 0.9339,
+    "exact": false,
+    "few": null
+   },
+   "0 of 300",
+   {
+    "value": 0.4008,
+    "num": 101,
+    "den": 252,
+    "low": 0.2778,
+    "high": 0.5274,
+    "exact": false,
+    "few": null
+   },
+   "1 of 300"
+  ],
+  [
+   "degradation",
+   "clean",
+   20,
+   {
+    "value": 0.9731,
+    "num": 253,
+    "den": 260,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 2,
+     "of": 20,
+     "low": 0.0123,
+     "high": 0.317
+    }
+   },
+   {
+    "value": 0.9654,
+    "num": 251,
+    "den": 260,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 4,
+     "of": 20,
+     "low": 0.0573,
+     "high": 0.4366
+    }
+   },
+   {
+    "value": 0.9308,
+    "num": 242,
+    "den": 260,
+    "low": 0.8774,
+    "high": 0.9734,
+    "exact": false,
+    "few": null
+   },
+   "100.0%",
+   "100.0%",
+   "76.9%",
+   {
+    "value": 0.9231,
+    "num": 240,
+    "den": 260,
+    "low": 0.8443,
+    "high": 0.977,
+    "exact": false,
+    "few": null
+   },
+   "6 of 300",
+   {
+    "value": 0.7269,
+    "num": 189,
+    "den": 260,
+    "low": 0.6109,
+    "high": 0.8256,
+    "exact": false,
+    "few": null
+   },
+   "3 of 300"
+  ],
+  [
+   "degradation",
+   "lowres",
+   20,
+   {
+    "value": 1.0,
+    "num": 237,
+    "den": 237,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 20,
+     "low": 0.0,
+     "high": 0.1684
+    }
+   },
+   {
+    "value": 0.8945,
+    "num": 212,
+    "den": 237,
+    "low": 0.8522,
+    "high": 0.9351,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.8692,
+    "num": 206,
+    "den": 237,
+    "low": 0.8049,
+    "high": 0.9325,
+    "exact": false,
+    "few": null
+   },
+   "98.3%",
+   "98.3%",
+   "47.1%",
+   {
+    "value": 0.8903,
+    "num": 211,
+    "den": 237,
+    "low": 0.8058,
+    "high": 0.9574,
+    "exact": false,
+    "few": null
+   },
+   "0 of 300",
+   {
+    "value": 0.7004,
+    "num": 166,
+    "den": 237,
+    "low": 0.6041,
+    "high": 0.7875,
+    "exact": false,
+    "few": null
+   },
+   "5 of 300"
+  ],
+  [
+   "degradation",
+   "photo",
+   20,
+   {
+    "value": 0.9688,
+    "num": 248,
+    "den": 256,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 3,
+     "of": 20,
+     "low": 0.0321,
+     "high": 0.3789
+    }
+   },
+   {
+    "value": 0.918,
+    "num": 235,
+    "den": 256,
+    "low": 0.8638,
+    "high": 0.9628,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.7344,
+    "num": 188,
+    "den": 256,
+    "low": 0.6008,
+    "high": 0.8549,
+    "exact": false,
+    "few": null
+   },
+   "94.6%",
+   "93.0%",
+   "49.2%",
+   {
+    "value": 0.9414,
+    "num": 241,
+    "den": 256,
+    "low": 0.891,
+    "high": 0.9769,
+    "exact": false,
+    "few": null
+   },
+   "6 of 300",
+   {
+    "value": 0.5078,
+    "num": 130,
+    "den": 256,
+    "low": 0.369,
+    "high": 0.6414,
+    "exact": false,
+    "few": null
+   },
+   "2 of 300"
+  ],
+  [
+   "degradation",
+   "photocopy",
+   20,
+   {
+    "value": 0.9957,
+    "num": 232,
+    "den": 233,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 1,
+     "of": 20,
+     "low": 0.0013,
+     "high": 0.2487
+    }
+   },
+   {
+    "value": 0.9571,
+    "num": 223,
+    "den": 233,
+    "low": 0.9385,
+    "high": 0.975,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.8283,
+    "num": 193,
+    "den": 233,
+    "low": 0.7582,
+    "high": 0.897,
+    "exact": false,
+    "few": null
+   },
+   "100.0%",
+   "100.0%",
+   "34.7%",
+   {
+    "value": 0.9399,
+    "num": 219,
+    "den": 233,
+    "low": 0.9134,
+    "high": 0.963,
+    "exact": false,
+    "few": null
+   },
+   "0 of 300",
+   {
+    "value": 0.5966,
+    "num": 139,
+    "den": 233,
+    "low": 0.4959,
+    "high": 0.6978,
+    "exact": false,
+    "few": null
+   },
+   "1 of 300"
+  ],
+  [
+   "degradation",
+   "stamp",
+   20,
+   {
+    "value": 0.9959,
+    "num": 240,
+    "den": 241,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 1,
+     "of": 20,
+     "low": 0.0013,
+     "high": 0.2487
+    }
+   },
+   {
+    "value": 0.9793,
+    "num": 236,
+    "den": 241,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 4,
+     "of": 20,
+     "low": 0.0573,
+     "high": 0.4366
+    }
+   },
+   {
+    "value": 0.8465,
+    "num": 204,
+    "den": 241,
+    "low": 0.7642,
+    "high": 0.9187,
+    "exact": false,
+    "few": null
+   },
+   "100.0%",
+   "94.8%",
+   "73.8%",
+   {
+    "value": 0.9585,
+    "num": 231,
+    "den": 241,
+    "low": 0.9234,
+    "high": 0.9877,
+    "exact": false,
+    "few": null
+   },
+   "1 of 300",
+   {
+    "value": 0.5519,
+    "num": 133,
+    "den": 241,
+    "low": 0.4298,
+    "high": 0.6781,
+    "exact": false,
+    "few": null
+   },
+   "3 of 300"
+  ],
+  [
+   "layout",
+   "bilingual",
+   15,
+   {
+    "value": 0.9215,
+    "num": 176,
+    "den": 191,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 3,
+     "of": 15,
+     "low": 0.0433,
+     "high": 0.4809
+    }
+   },
+   {
+    "value": 0.9058,
+    "num": 173,
+    "den": 191,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 4,
+     "of": 15,
+     "low": 0.0779,
+     "high": 0.551
+    }
+   },
+   {
+    "value": 0.9267,
+    "num": 177,
+    "den": 191,
+    "low": 0.8132,
+    "high": 0.9898,
+    "exact": false,
+    "few": null
+   },
+   "100.0%",
+   "100.0%",
+   "78.9%",
+   {
+    "value": 0.9005,
+    "num": 172,
+    "den": 191,
+    "low": 0.8011,
+    "high": 0.9793,
+    "exact": false,
+    "few": null
+   },
+   "12 of 225",
+   {
+    "value": 0.7225,
+    "num": 138,
+    "den": 191,
+    "low": 0.6096,
+    "high": 0.8251,
+    "exact": false,
+    "few": null
+   },
+   "0 of 225"
+  ],
+  [
+   "layout",
+   "billbook",
+   15,
+   {
+    "value": 0.9948,
+    "num": 190,
+    "den": 191,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 1,
+     "of": 15,
+     "low": 0.0017,
+     "high": 0.3195
+    }
+   },
+   {
+    "value": 0.9162,
+    "num": 175,
+    "den": 191,
+    "low": 0.875,
+    "high": 0.9534,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.7277,
+    "num": 139,
+    "den": 191,
+    "low": 0.6684,
+    "high": 0.7857,
+    "exact": false,
+    "few": null
+   },
+   "100.0%",
+   "91.4%",
+   "13.4%",
+   {
+    "value": 0.9529,
+    "num": 182,
+    "den": 191,
+    "low": 0.9282,
+    "high": 0.9747,
+    "exact": false,
+    "few": null
+   },
+   "0 of 225",
+   {
+    "value": 0.4869,
+    "num": 93,
+    "den": 191,
+    "low": 0.399,
+    "high": 0.5638,
+    "exact": false,
+    "few": null
+   },
+   "2 of 225"
+  ],
+  [
+   "layout",
+   "classic",
+   15,
+   {
+    "value": 0.9948,
+    "num": 192,
+    "den": 193,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 1,
+     "of": 15,
+     "low": 0.0017,
+     "high": 0.3195
+    }
+   },
+   {
+    "value": 0.9793,
+    "num": 189,
+    "den": 193,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 4,
+     "of": 15,
+     "low": 0.0779,
+     "high": 0.551
+    }
+   },
+   {
+    "value": 0.8912,
+    "num": 172,
+    "den": 193,
+    "low": 0.8122,
+    "high": 0.9594,
+    "exact": false,
+    "few": null
+   },
+   "100.0%",
+   "100.0%",
+   "46.9%",
+   {
+    "value": 0.9637,
+    "num": 186,
+    "den": 193,
+    "low": 0.9388,
+    "high": 0.9845,
+    "exact": false,
+    "few": null
+   },
+   "0 of 225",
+   {
+    "value": 0.601,
+    "num": 116,
+    "den": 193,
+    "low": 0.4526,
+    "high": 0.7449,
+    "exact": false,
+    "few": null
+   },
+   "0 of 225"
+  ],
+  [
+   "layout",
+   "composition",
+   15,
+   {
+    "value": 1.0,
+    "num": 141,
+    "den": 141,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 15,
+     "low": 0.0,
+     "high": 0.218
+    }
+   },
+   {
+    "value": 0.9433,
+    "num": 133,
+    "den": 141,
+    "low": 0.9161,
+    "high": 0.9712,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9291,
+    "num": 131,
+    "den": 141,
+    "low": 0.8723,
+    "high": 0.9787,
+    "exact": false,
+    "few": null
+   },
+   "100.0%",
+   "100.0%",
+   "51.0%",
+   {
+    "value": 0.9149,
+    "num": 129,
+    "den": 141,
+    "low": 0.8357,
+    "high": 0.9716,
+    "exact": false,
+    "few": null
+   },
+   "0 of 225",
+   {
+    "value": 0.617,
+    "num": 87,
+    "den": 141,
+    "low": 0.5036,
+    "high": 0.7163,
+    "exact": false,
+    "few": null
+   },
+   "0 of 225"
+  ],
+  [
+   "layout",
+   "einvoice",
+   15,
+   {
+    "value": 0.98,
+    "num": 196,
+    "den": 200,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 3,
+     "of": 15,
+     "low": 0.0433,
+     "high": 0.4809
+    }
+   },
+   {
+    "value": 0.935,
+    "num": 187,
+    "den": 200,
+    "low": 0.8945,
+    "high": 0.9706,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.59,
+    "num": 118,
+    "den": 200,
+    "low": 0.4873,
+    "high": 0.6847,
+    "exact": false,
+    "few": null
+   },
+   "97.5%",
+   "97.5%",
+   "35.8%",
+   {
+    "value": 0.9,
+    "num": 180,
+    "den": 200,
+    "low": 0.803,
+    "high": 0.9703,
+    "exact": false,
+    "few": null
+   },
+   "1 of 225",
+   {
+    "value": 0.51,
+    "num": 102,
+    "den": 200,
+    "low": 0.3673,
+    "high": 0.6382,
+    "exact": false,
+    "few": null
+   },
+   "10 of 225"
+  ],
+  [
+   "layout",
+   "service",
+   15,
+   {
+    "value": 0.9894,
+    "num": 187,
+    "den": 189,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 2,
+     "of": 15,
+     "low": 0.0166,
+     "high": 0.4046
+    }
+   },
+   {
+    "value": 0.9577,
+    "num": 181,
+    "den": 189,
+    "low": 0.9275,
+    "high": 0.9842,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.7778,
+    "num": 147,
+    "den": 189,
+    "low": 0.5876,
+    "high": 0.9365,
+    "exact": false,
+    "few": null
+   },
+   "92.5%",
+   "92.5%",
+   "54.1%",
+   {
+    "value": 0.9153,
+    "num": 173,
+    "den": 189,
+    "low": 0.8172,
+    "high": 0.9741,
+    "exact": false,
+    "few": null
+   },
+   "0 of 225",
+   {
+    "value": 0.5661,
+    "num": 107,
+    "den": 189,
+    "low": 0.3795,
+    "high": 0.7418,
+    "exact": false,
+    "few": null
+   },
+   "1 of 225"
+  ],
+  [
+   "layout",
+   "software",
+   15,
+   {
+    "value": 0.9949,
+    "num": 195,
+    "den": 196,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 1,
+     "of": 15,
+     "low": 0.0017,
+     "high": 0.3195
+    }
+   },
+   {
+    "value": 0.9388,
+    "num": 184,
+    "den": 196,
+    "low": 0.8934,
+    "high": 0.9746,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.8163,
+    "num": 160,
+    "den": 196,
+    "low": 0.6804,
+    "high": 0.918,
+    "exact": false,
+    "few": null
+   },
+   "97.3%",
+   "95.2%",
+   "54.7%",
+   {
+    "value": 0.8469,
+    "num": 166,
+    "den": 196,
+    "low": 0.7474,
+    "high": 0.9323,
+    "exact": false,
+    "few": null
+   },
+   "0 of 225",
+   {
+    "value": 0.5816,
+    "num": 114,
+    "den": 196,
+    "low": 0.4175,
+    "high": 0.7231,
+    "exact": false,
+    "few": null
+   },
+   "1 of 225"
+  ],
+  [
+   "layout",
+   "thermal",
+   15,
+   {
+    "value": 0.9944,
+    "num": 177,
+    "den": 178,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 1,
+     "of": 15,
+     "low": 0.0017,
+     "high": 0.3195
+    }
+   },
+   {
+    "value": 0.9326,
+    "num": 166,
+    "den": 178,
+    "low": 0.8938,
+    "high": 0.9699,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.8539,
+    "num": 152,
+    "den": 178,
+    "low": 0.7251,
+    "high": 0.9506,
+    "exact": false,
+    "few": null
+   },
+   "100.0%",
+   "100.0%",
+   "69.4%",
+   {
+    "value": 0.9494,
+    "num": 169,
+    "den": 178,
+    "low": 0.9167,
+    "high": 0.978,
+    "exact": false,
+    "few": null
+   },
+   "0 of 225",
+   {
+    "value": 0.5674,
+    "num": 101,
+    "den": 178,
+    "low": 0.4088,
+    "high": 0.7207,
+    "exact": false,
+    "few": null
+   },
+   "1 of 225"
+  ],
+  [
+   "layout_seen",
+   "held out",
+   30,
+   {
+    "value": 0.9872,
+    "num": 386,
+    "den": 391,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 4,
+     "of": 30,
+     "low": 0.0376,
+     "high": 0.3072
+    }
+   },
+   {
+    "value": 0.9258,
+    "num": 362,
+    "den": 391,
+    "low": 0.8977,
+    "high": 0.9523,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.6573,
+    "num": 257,
+    "den": 391,
+    "low": 0.5872,
+    "high": 0.7171,
+    "exact": false,
+    "few": null
+   },
+   "98.5%",
+   "94.9%",
+   "25.9%",
+   {
+    "value": 0.9258,
+    "num": 362,
+    "den": 391,
+    "low": 0.8753,
+    "high": 0.9644,
+    "exact": false,
+    "few": null
+   },
+   "1 of 450",
+   {
+    "value": 0.4987,
+    "num": 195,
+    "den": 391,
+    "low": 0.41,
+    "high": 0.5754,
+    "exact": false,
+    "few": null
+   },
+   "12 of 450"
+  ],
+  [
+   "layout_seen",
+   "seen in development",
+   90,
+   {
+    "value": 0.9816,
+    "num": 1068,
+    "den": 1088,
+    "low": 0.9643,
+    "high": 0.9954,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.943,
+    "num": 1026,
+    "den": 1088,
+    "low": 0.9216,
+    "high": 0.9613,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.8631,
+    "num": 939,
+    "den": 1088,
+    "low": 0.8129,
+    "high": 0.9087,
+    "exact": false,
+    "few": null
+   },
+   "98.5%",
+   "98.2%",
+   "59.3%",
+   {
+    "value": 0.9145,
+    "num": 995,
+    "den": 1088,
+    "low": 0.8801,
+    "high": 0.944,
+    "exact": false,
+    "few": null
+   },
+   "12 of 1350",
+   {
+    "value": 0.6094,
+    "num": 663,
+    "den": 1088,
+    "low": 0.547,
+    "high": 0.6701,
+    "exact": false,
+    "few": null
+   },
+   "3 of 1350"
+  ]
+ ],
+ "notes": [
+  "Severity is how badly the page was degraded when it was made: none, mild or hard.",
+  "The two \"+ checks\" baselines read the same text. The checks can only pick another of their own readings, or mend a character that a GSTIN cannot hold; the headline has their numbers.",
+  "Prompts, thresholds, test data and scoring are as frozen at commit fd91844a76eb."
+ ]
+}
