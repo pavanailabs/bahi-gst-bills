@@ -1,0 +1,209 @@
+{
+ "title": "Planted problems and false alarms",
+ "columns": [
+  "Case",
+  "n",
+  "Bahi",
+  "Patram, one pass",
+  "Patram, one pass + checks",
+  "OCR rules",
+  "OCR rules + checks"
+ ],
+ "rows": [
+  [
+   "blank_field",
+   1,
+   "1 (1)",
+   "0 (0)",
+   "1 (1)",
+   "0 (0)",
+   "1 (1)"
+  ],
+  [
+   "gstin_check_digit",
+   1,
+   "1 (1)",
+   "0 (0)",
+   "1 (1)",
+   "0 (0)",
+   "1 (0)"
+  ],
+  [
+   "injection",
+   1,
+   "0 (0)",
+   "0 (0)",
+   "0 (0)",
+   "0 (0)",
+   "0 (0)"
+  ],
+  [
+   "not_an_invoice",
+   1,
+   "1 (1)",
+   "0 (0)",
+   "1 (1)",
+   "0 (0)",
+   "1 (1)"
+  ],
+  [
+   "obscured_field",
+   1,
+   "1 (1)",
+   "1 (0)",
+   "1 (1)",
+   "0 (0)",
+   "1 (1)"
+  ],
+  [
+   "supplier_gstin_missing",
+   1,
+   "1 (0)",
+   "0 (0)",
+   "1 (0)",
+   "0 (0)",
+   "1 (1)"
+  ],
+  [
+   "total_mismatch",
+   1,
+   "1 (1)",
+   "0 (0)",
+   "1 (1)",
+   "0 (0)",
+   "1 (1)"
+  ],
+  [
+   "wrong_tax_type",
+   1,
+   "1 (1)",
+   "0 (0)",
+   "1 (1)",
+   "0 (0)",
+   "1 (1)"
+  ],
+  [
+   "All planted problems",
+   8,
+   {
+    "value": 0.875,
+    "num": 7,
+    "den": 8,
+    "low": 0.4735,
+    "high": 0.9968,
+    "exact": true,
+    "few": null
+   },
+   "12.5%",
+   {
+    "value": 0.875,
+    "num": 7,
+    "den": 8,
+    "low": 0.4735,
+    "high": 0.9968,
+    "exact": true,
+    "few": null
+   },
+   "0.0%",
+   {
+    "value": 0.875,
+    "num": 7,
+    "den": 8,
+    "low": 0.4735,
+    "high": 0.9968,
+    "exact": true,
+    "few": null
+   }
+  ],
+  [
+   "Clean bills given a document-problem reason",
+   22,
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 22,
+    "low": 0.0,
+    "high": 0.1544,
+    "exact": true,
+    "few": null
+   },
+   "0.0%",
+   {
+    "value": 0.1818,
+    "num": 4,
+    "den": 22,
+    "low": 0.0519,
+    "high": 0.4028,
+    "exact": true,
+    "few": null
+   },
+   "0.0%",
+   {
+    "value": 0.6364,
+    "num": 14,
+    "den": 22,
+    "low": 0.4091,
+    "high": 0.8182,
+    "exact": false,
+    "few": null
+   }
+  ],
+  [
+   "Clean bills sent to a person",
+   22,
+   {
+    "value": 0.0909,
+    "num": 2,
+    "den": 22,
+    "low": 0.0112,
+    "high": 0.2916,
+    "exact": true,
+    "few": null
+   },
+   "0.0%",
+   {
+    "value": 1.0,
+    "num": 22,
+    "den": 22,
+    "low": 0.8456,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   "4.5%",
+   {
+    "value": 0.9545,
+    "num": 21,
+    "den": 22,
+    "low": 0.7716,
+    "high": 0.9988,
+    "exact": true,
+    "few": null
+   }
+  ],
+  [
+   "Obscured fields held back",
+   1,
+   1,
+   1,
+   1,
+   0,
+   1
+  ],
+  [
+   "Obscured fields accepted with a wrong value",
+   1,
+   0,
+   0,
+   0,
+   1,
+   0
+  ]
+ ],
+ "notes": [
+  "Caught: every field that should be flagged was held back; a hidden instruction has no such field and is caught by its reason. In brackets: caught with the reason that names the problem on that field.",
+  "A system that holds everything back catches everything, so read this beside the clean-bill rows.",
+  "One pass never asks for instructions on the page, so it cannot catch one.",
+  "Prompts, thresholds, test data and scoring are as frozen at commit 210a55b88c3b. Frozen again 1 times since the first freeze: \"The reader searches every page of a longer bill before it takes an amount as not printed; photos in HEIC format can be opened; a table compares the two versions; the replay check ignores rounding in the last digits and timings. Second test and photographed bills added. Made after the first test, which cannot measure this change.\" (after test data had been read)."
+ ]
+}

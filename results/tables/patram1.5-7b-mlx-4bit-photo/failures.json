@@ -1,0 +1,63 @@
+[
+ {
+  "cause": "One pass was right, but its answer was not the one proposed",
+  "doc_id": "photo-08",
+  "field": "taxable_value",
+  "truth": null,
+  "value": 2602950,
+  "status": "review",
+  "reasons": [
+   "passes_disagree",
+   "single_read"
+  ],
+  "severity": "none",
+  "degradation": "phone",
+  "layout": "composition"
+ },
+ {
+  "cause": "One pass was right, but its answer was not the one proposed",
+  "doc_id": "photo-11",
+  "field": "supplier_gstin",
+  "truth": null,
+  "value": "10FCCZQ6961V2Z5",
+  "status": "review",
+  "reasons": [
+   "passes_disagree",
+   "low_confidence"
+  ],
+  "severity": "none",
+  "degradation": "phone",
+  "layout": "service"
+ },
+ {
+  "cause": "One pass was right, but its answer was not the one proposed",
+  "doc_id": "photo-20",
+  "field": "supplier_name",
+  "truth": "haritya metal mart",
+  "value": "charvik retail",
+  "status": "review",
+  "reasons": [
+   "passes_disagree",
+   "low_confidence"
+  ],
+  "severity": "none",
+  "degradation": "phone",
+  "layout": "einvoice"
+ },
+ {
+  "cause": "One pass was right, but its answer was not the one proposed",
+  "doc_id": "photo-20",
+  "field": "supplier_gstin",
+  "truth": "09KBCZL6889Q3ZO",
+  "value": null,
+  "status": "review",
+  "reasons": [
+   "supplier_gstin_missing",
+   "passes_disagree",
+   "low_confidence"
+  ],
+  "severity": "none",
+  "degradation": "phone",
+  "layout": "einvoice"
+ }
+]

@@ -1,0 +1,75 @@
+{
+ "title": "Whole bills",
+ "columns": [
+  "System",
+  "Bills",
+  "Need no person",
+  "Untouched bills with a wrong header field",
+  "Untouched bills with any error, lines included"
+ ],
+ "rows": [
+  [
+   "Bahi (Patram + checks)",
+   30,
+   {
+    "value": 0.6667,
+    "num": 20,
+    "den": 30,
+    "low": 0.5,
+    "high": 0.8333,
+    "exact": false,
+    "few": null
+   },
+   "0 of 20",
+   "0 of 20"
+  ],
+  [
+   "Patram, one pass, accept all",
+   30,
+   "96.7%",
+   "9 of 29",
+   "10 of 29"
+  ],
+  [
+   "Patram, one pass + our checks",
+   30,
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 30,
+    "low": 0.0,
+    "high": 0.1157,
+    "exact": true,
+    "few": null
+   },
+   "n/a",
+   "n/a"
+  ],
+  [
+   "Tesseract + rules, accept all",
+   30,
+   "96.7%",
+   "16 of 29",
+   "25 of 29"
+  ],
+  [
+   "Tesseract + rules + our checks",
+   30,
+   {
+    "value": 0.0333,
+    "num": 1,
+    "den": 30,
+    "low": 0.0008,
+    "high": 0.1722,
+    "exact": true,
+    "few": null
+   },
+   "0 of 1",
+   "1 of 1"
+  ]
+ ],
+ "notes": [
+  "A bill needs no person when every field, the line items and the bill as a whole are accepted.",
+  "Prompts, thresholds, test data and scoring are as frozen at commit 210a55b88c3b. Frozen again 1 times since the first freeze: \"The reader searches every page of a longer bill before it takes an amount as not printed; photos in HEIC format can be opened; a table compares the two versions; the replay check ignores rounding in the last digits and timings. Second test and photographed bills added. Made after the first test, which cannot measure this change.\" (after test data had been read)."
+ ]
+}
