@@ -1,0 +1,46 @@
+{
+ "title": "Errors when every system accepts as many printed fields as Bahi",
+ "columns": [
+  "System",
+  "Accepted",
+  "Of which wrong",
+  "Wrong, %"
+ ],
+ "rows": [
+  [
+   "Bahi (Patram + checks)",
+   "1375 of 1479",
+   "8 of 1375",
+   0.5818
+  ],
+  [
+   "Patram, one pass, accept all",
+   "1375 of 1479",
+   "20 of 1375",
+   1.4545
+  ],
+  [
+   "Patram, one pass + our checks",
+   "1375 of 1479",
+   "8 of 1375",
+   0.5818
+  ],
+  [
+   "Tesseract + rules, accept all",
+   "1479 of 1479",
+   "283 of 1479",
+   19.1346
+  ],
+  [
+   "Tesseract + rules + our checks",
+   "1375 of 1479",
+   "196 of 1375",
+   14.2545
+  ]
+ ],
+ "notes": [
+  "Bahi as it is. The others by a plain cut-off on their own trust score, which for the accept-all systems is the token probability or the word confidence. Fields with equal trust enter together, so the count can be a little higher.",
+  "This is the fair test of the checks: accepting everything is not the only thing a single read could do.",
+  "Prompts, thresholds, test data and scoring are as frozen at commit fd91844a76eb."
+ ]
+}

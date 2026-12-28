@@ -105174,5 +105174,217 @@
   }
  },
  "not_scored": {},
- "quantisation": null
+ "quantisation": {
+  "bills": 120,
+  "left_out": [],
+  "builds": {
+   "patram1.5-7b-bf16": {
+    "measures": {
+     "reading": {
+      "value": 0.9892,
+      "num": 1463,
+      "den": 1479,
+      "low": 0.9792,
+      "high": 0.9967,
+      "exact": false,
+      "few": null
+     },
+     "critical": {
+      "value": 0.95,
+      "num": 114,
+      "den": 120,
+      "low": 0.9083,
+      "high": 0.9833,
+      "exact": false,
+      "few": null
+     },
+     "exact_lines": {
+      "value": 0.9739,
+      "num": 1230,
+      "den": 1263,
+      "low": 0.9413,
+      "high": 0.9969,
+      "exact": false,
+      "few": null
+     },
+     "coverage": {
+      "value": 0.9297,
+      "num": 1375,
+      "den": 1479,
+      "low": 0.9049,
+      "high": 0.9526,
+      "exact": false,
+      "few": null
+     },
+     "silent": {
+      "value": 0.0044,
+      "num": 8,
+      "den": 1800,
+      "low": null,
+      "high": null,
+      "exact": false,
+      "few": {
+       "misses": false,
+       "bills": 3,
+       "of": 120,
+       "low": 0.0052,
+       "high": 0.0713
+      }
+     },
+     "wrong_tables": {
+      "value": 0.0167,
+      "num": 2,
+      "den": 120,
+      "low": 0.002,
+      "high": 0.0589,
+      "exact": true,
+      "few": null
+     }
+    },
+    "seconds_mean": 59.0793,
+    "seconds_median": 56.0295,
+    "hardware": "Apple M5 Pro, 64 GB"
+   },
+   "patram1.5-7b-mlx-4bit": {
+    "measures": {
+     "reading": {
+      "value": 0.9831,
+      "num": 1454,
+      "den": 1479,
+      "low": 0.9705,
+      "high": 0.9939,
+      "exact": false,
+      "few": null
+     },
+     "critical": {
+      "value": 0.9167,
+      "num": 110,
+      "den": 120,
+      "low": 0.8667,
+      "high": 0.9583,
+      "exact": false,
+      "few": null
+     },
+     "exact_lines": {
+      "value": 0.985,
+      "num": 1244,
+      "den": 1263,
+      "low": null,
+      "high": null,
+      "exact": false,
+      "few": {
+       "misses": true,
+       "bills": 4,
+       "of": 120,
+       "low": 0.0092,
+       "high": 0.0831
+      }
+     },
+     "coverage": {
+      "value": 0.9175,
+      "num": 1357,
+      "den": 1479,
+      "low": 0.8898,
+      "high": 0.9406,
+      "exact": false,
+      "few": null
+     },
+     "silent": {
+      "value": 0.0072,
+      "num": 13,
+      "den": 1800,
+      "low": null,
+      "high": null,
+      "exact": false,
+      "few": {
+       "misses": false,
+       "bills": 3,
+       "of": 120,
+       "low": 0.0052,
+       "high": 0.0713
+      }
+     },
+     "wrong_tables": {
+      "value": 0.025,
+      "num": 3,
+      "den": 120,
+      "low": 0.0052,
+      "high": 0.0713,
+      "exact": true,
+      "few": null
+     }
+    },
+    "seconds_mean": 34.6247,
+    "seconds_median": 32.5326,
+    "hardware": "Apple M5 Pro, 64 GB"
+   }
+  },
+  "pairs": [
+   {
+    "first": "patram1.5-7b-mlx-4bit",
+    "second": "patram1.5-7b-bf16",
+    "measures": {
+     "reading": {
+      "value": -0.0061,
+      "low": -0.0147,
+      "high": 0.0007,
+      "differing": 13,
+      "bills": 120,
+      "events": true
+     },
+     "critical": {
+      "value": -0.0333,
+      "low": -0.075,
+      "high": 0.0083,
+      "differing": 6,
+      "bills": 120,
+      "events": true
+     },
+     "exact_lines": {
+      "value": 0.0111,
+      "low": null,
+      "high": null,
+      "differing": 3,
+      "bills": 120,
+      "events": true
+     },
+     "coverage": {
+      "value": -0.0122,
+      "low": -0.0235,
+      "high": 0.0,
+      "differing": 37,
+      "bills": 120,
+      "events": true
+     },
+     "silent": {
+      "value": 0.0028,
+      "low": null,
+      "high": null,
+      "differing": 3,
+      "bills": 120,
+      "events": true
+     },
+     "wrong_tables": {
+      "value": 0.0083,
+      "low": null,
+      "high": null,
+      "differing": 1,
+      "bills": 120,
+      "events": true
+     }
+    },
+    "seconds": {
+     "value": -24.4547,
+     "low": -26.2293,
+     "high": -22.7689,
+     "differing": 120,
+     "bills": 120,
+     "events": true
+    },
+    "values": 1800,
+    "values_differ": 19,
+    "tables_differ": 4
+   }
+  ]
+ }
 }

@@ -1,0 +1,227 @@
+{
+ "title": "Bahi against each baseline, on the same bills",
+ "columns": [
+  "Measure",
+  "against Patram, one pass",
+  "against Patram, one pass + checks",
+  "against OCR rules",
+  "against OCR rules + checks"
+ ],
+ "rows": [
+  [
+   "Fields read correctly (present)",
+   {
+    "value": 0.0325,
+    "low": 0.0201,
+    "high": 0.0474,
+    "differing": 35,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": 0.0284,
+    "low": 0.017,
+    "high": 0.0428,
+    "differing": 32,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": 0.1805,
+    "low": 0.1411,
+    "high": 0.2251,
+    "differing": 78,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": 0.1731,
+    "low": 0.1358,
+    "high": 0.2148,
+    "differing": 77,
+    "bills": 120,
+    "events": true
+   }
+  ],
+  [
+   "Bills with every critical field correct",
+   {
+    "value": 0.2833,
+    "low": 0.2083,
+    "high": 0.3667,
+    "differing": 34,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": 0.2667,
+    "low": 0.1917,
+    "high": 0.35,
+    "differing": 32,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": 0.5,
+    "low": 0.4083,
+    "high": 0.5917,
+    "differing": 64,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": 0.4667,
+    "low": 0.375,
+    "high": 0.5583,
+    "differing": 60,
+    "bills": 120,
+    "events": true
+   }
+  ],
+  [
+   "Exact line items (F1)",
+   {
+    "value": 0.0475,
+    "low": 0.0149,
+    "high": 0.089,
+    "differing": 7,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": 0.0475,
+    "low": 0.0149,
+    "high": 0.089,
+    "differing": 7,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": 0.4537,
+    "low": 0.3727,
+    "high": 0.5359,
+    "differing": 97,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": 0.4549,
+    "low": 0.3728,
+    "high": 0.5377,
+    "differing": 97,
+    "bills": 120,
+    "events": true
+   }
+  ],
+  [
+   "Fields accepted (present)",
+   {
+    "value": -0.0649,
+    "low": -0.0903,
+    "high": -0.0427,
+    "differing": 48,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": 0.2718,
+    "low": 0.2413,
+    "high": 0.3004,
+    "differing": 119,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": -0.0649,
+    "low": -0.0908,
+    "high": -0.0415,
+    "differing": 52,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": 0.3496,
+    "low": 0.2993,
+    "high": 0.4011,
+    "differing": 112,
+    "bills": 120,
+    "events": true
+   }
+  ],
+  [
+   "Silent errors (header fields)",
+   {
+    "value": -0.0317,
+    "low": -0.0411,
+    "high": -0.0222,
+    "differing": 40,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": 0.0028,
+    "low": -0.0022,
+    "high": 0.0106,
+    "differing": 6,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": -0.1533,
+    "low": -0.1911,
+    "high": -0.1194,
+    "differing": 80,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": -0.0039,
+    "low": -0.0111,
+    "high": 0.005,
+    "differing": 14,
+    "bills": 120,
+    "events": true
+   }
+  ],
+  [
+   "Bills with an accepted item table that has an error",
+   {
+    "value": -0.075,
+    "low": -0.125,
+    "high": -0.0333,
+    "differing": 9,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": 0.0083,
+    "low": null,
+    "high": null,
+    "differing": 1,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": -0.8,
+    "low": -0.8667,
+    "high": -0.725,
+    "differing": 96,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": -0.2333,
+    "low": -0.3167,
+    "high": -0.1583,
+    "differing": 30,
+    "bills": 120,
+    "events": true
+   }
+  ]
+ ],
+ "notes": [
+  "Bahi minus the other system on the same bills, paired bootstrap over bills. Above zero favours Bahi, except in the rows about errors, where below zero does.",
+  "\"Includes zero\" means that a difference is not shown. When fewer than 6 bills differ no interval is given, because so few cannot show a difference at 95%.",
+  "Prompts, thresholds, test data and scoring are as frozen at commit fd91844a76eb."
+ ]
+}
