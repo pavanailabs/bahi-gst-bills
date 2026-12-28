@@ -359,7 +359,7 @@ def test_lines():
     assert result.fields["taxable_value"].status == Status.ACCEPT
 
 
-# --- Every planted problem of PLAN.md section 5, all fields read perfectly ---
+# --- Every planted problem, all fields read perfectly ---
 
 
 @pytest.mark.parametrize("changes, reason, field", [

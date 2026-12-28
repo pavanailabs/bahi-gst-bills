@@ -43,3 +43,9 @@ from the frozen system, faults included.
 - **What we did not change.** The reading itself: it should search both halves of every page for a total. That needs new test
   bills to be measured fairly.
 - The breakdown table got a split by number of pages. It only groups results that were there already.
+
+## The history of this repository
+
+Before the repository was published, its history was rebuilt once to leave out two files of private working notes and an email
+address. The dates, the messages and every other file are as they were, but the ids of the commits changed. The commit that the
+tables and `results/FREEZE.json` call `fd91844a76eb` is the one tagged `freeze` here.
