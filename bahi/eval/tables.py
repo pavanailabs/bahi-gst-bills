@@ -559,7 +559,7 @@ def failures_markdown(rows: list[dict]) -> str:
 def render(summary: dict) -> list[Table]:
     out, on_development = [], SETS[summary["split"]].development
     if target := summary["target"]:
-        fitted = threshold_note(target, on_development)
+        fitted = threshold_note(target, summary["split"] == "dev")      # the thresholds were fitted on these bills only
         out += [headline(target, fitted), fields_table(target),
                 trust_table("trust", "What was accepted, and how often that was wrong", target, [fitted]),
                 paired_table("paired", "Bahi against each baseline, on the same bills", target["paired"]),
