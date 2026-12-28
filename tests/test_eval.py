@@ -464,7 +464,7 @@ def test_run_then_replay_gives_the_same_tables(bench_and_stubs, capsys):
     assert cli.main(["--replay", *live], **args) == 0
     assert "0 differ from the committed ones" in capsys.readouterr().out
     again = {p.name: p.read_bytes() for p in folder.iterdir()}
-    assert {k: v for k, v in again.items() if k != "risk_coverage.png"} == {k: v for k, v in first.items() if k != "risk_coverage.png"}
+    assert {k: v for k, v in again.items() if not k.endswith(".png")} == {k: v for k, v in first.items() if not k.endswith(".png")}
 
 
 def test_a_changed_prompt_stops_the_replay_and_writes_nothing(bench_and_stubs, monkeypatch, capsys):

@@ -599,6 +599,7 @@ def write_all(folder: Path, summary: dict, scored: dict[str, Scored], paths: Pat
         write_text(folder / "failures.json", json.dumps(rows, ensure_ascii=False, indent=1) + "\n")
         from .plot import risk_coverage_plot
         risk_coverage_plot(summary["target"], folder / "risk_coverage.png")
+        risk_coverage_plot(summary["target"], folder / "risk_coverage_small.png", small=True)
         write_text(folder / "risk_coverage.json", json.dumps(plain(
             {s: x["risk_coverage"] for s, x in summary["target"]["systems"].items()}), indent=1) + "\n")
     write_text(folder / "summary.json", json.dumps(plain(summary), ensure_ascii=False, indent=1) + "\n")

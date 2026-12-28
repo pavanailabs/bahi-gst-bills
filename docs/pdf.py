@@ -7,6 +7,7 @@ Needs Google Chrome. Refuses a write-up with an unfilled number or a third page.
 
 from __future__ import annotations
 
+import base64
 import re
 import sys
 from pathlib import Path
@@ -24,9 +25,15 @@ h2 { font-size: 11pt; margin: 8pt 0 2pt; color: #1f4e9e; break-after: avoid }
 p, ul, ol { margin: 0 0 4.5pt } ul, ol { padding-left: 14pt } li { margin-bottom: 1.5pt }
 table { border-collapse: collapse; width: 100%; font-size: 8pt; line-height: 1.25; margin: 3pt 0 6pt; break-inside: avoid }
 th, td { border-bottom: .5pt solid #bbb; padding: 2pt 4pt; text-align: left; vertical-align: top }
-th { border-bottom: 1pt solid #1f4e9e } tbody tr:first-child td { font-weight: 600 }
+th { border-bottom: 1pt solid #1f4e9e } tr.ours td { font-weight: 600 }
+img { float: right; width: 84mm; margin: 0 0 4pt 10pt }
 code { font: 8.4pt Menlo, monospace }
 """
+
+
+def _inline(m: re.Match) -> str:
+    """The page is printed from a string, so it cannot reach files next to the write-up."""
+    return f'src="data:image/png;base64,{base64.b64encode((HERE / m[1]).read_bytes()).decode()}"'
 
 
 def main() -> int:
@@ -38,6 +45,9 @@ def main() -> int:
         return 1
     html = f"<!doctype html><meta charset=utf-8><title>Bahi</title><style>{STYLE}</style>" + markdown.markdown(
         text, extensions=["tables", "sane_lists"])
+    html = html.replace("<tr>\n<td>Bahi", '<tr class="ours">\n<td>Bahi')
+    html = re.sub(r'<a href="(?!https?:)[^"]*">(.*?)</a>', r"\1", html)      # a relative link leads nowhere from a PDF
+    html = re.sub(r'src="([^":]+\.png)"', _inline, html)
     out = HERE / ("writeup-draft.pdf" if draft else "writeup.pdf")
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="chrome")

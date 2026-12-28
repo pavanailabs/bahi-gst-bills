@@ -10,17 +10,45 @@ Built for the Patram Innovision Hackathon by BharatGen, Track 4 "Built for Bhara
 
 Every result here is filled in by `uv run python -m docs.fill` from files that the scripts wrote. `TBD` means not filled yet.
 
-Synthetic test bills. A **silent error** is a field that was accepted and is wrong, as a share of **all** header fields scored, not only the accepted ones.
+<!--n: summary#target/bills-->120<!--/n--> synthetic test bills, read once after prompts, checks and thresholds were frozen. A **silent error** is a field that was accepted and is wrong, as a share of **all** header fields scored, not only the accepted ones.
 
 <!-- table: headline cols="System;Fields read correctly (present);Fields accepted (present);Silent errors (header fields);Planted problems caught;Clean bills sent to a person" -->
-TBD
+| System | Fields read correctly (present) | Fields accepted (present) | Silent errors (header fields) | Planted problems caught | Clean bills sent to a person |
+|---|---|---|---|---|---|
+| Bahi (Patram + checks) | 98.3% [97.1, 99.4] | 91.8% [89.0, 94.1] | 0.7% (13 of 1800; on 3 of 120 bills [0.5, 7.1]†) | 100.0% [88.4, 100.0]† | 40.0% [28.9, 50.0] |
+| Patram, one pass, accept all | 93.8% [92.1, 95.3] | 100.0% | 5.9% [4.6, 7.4] | 6.7% | 0.0% |
+| Patram, one pass + our checks | 94.7% [93.0, 96.1] | 62.7% [60.4, 65.0] | 0.3% [0.1, 0.6] | 80.0% [66.7, 93.3] | 100.0% [96.0, 100.0]† |
+| Tesseract + rules, accept all | 80.9% [76.3, 84.9] | 99.5% | 15.8% [12.4, 19.5] | 0.0% | 7.8% |
+| Tesseract + rules + our checks | 81.6% [77.3, 85.5] | 58.0% [52.6, 63.2] | 0.8% [0.4, 1.3] | 93.3% [77.9, 99.2]† | 96.7% [90.6, 99.3]† |
+
+- Accept-all systems run no checks. They hold back only what the model itself marks as unclear, or what is not a value of the right kind, so any problem they catch is caught that way.
+- Each system with checks uses thresholds fitted on its own development output (60 bills, target 0.5% silent errors).
+- OCR engine: tesseract-5.5.3.
+- Prompts, thresholds, test data and scoring are as frozen at commit fd91844a76eb.
+- Brackets: 95% bootstrap interval over bills (2000 resamples, seed 20261228).
+- † Fewer than 5 bills have the event, or a miss, so the brackets are the exact 95% binomial interval. Where bills are named it is for the share of bills with at least one, not for the rate.
 <!-- /table -->
+
+![Share of accepted fields that are wrong, as more fields are accepted, for five systems](results/tables/risk_coverage.png)
 
 Accepting everything is not the only thing a single read could do. So each system is also made to accept as many fields as Bahi, by a cut-off on its own trust score:
 
 <!-- table: equal_coverage notes="no" -->
-TBD
+| System | Accepted | Of which wrong | Wrong, % |
+|---|---|---|---|
+| Bahi (Patram + checks) | 1357 of 1479 | 13 of 1357 | 1.0 |
+| Patram, one pass, accept all | 1357 of 1479 | 30 of 1357 | 2.2 |
+| Patram, one pass + our checks | 1357 of 1479 | 16 of 1357 | 1.2 |
+| Tesseract + rules, accept all | 1357 of 1479 | 169 of 1357 | 12.5 |
+| Tesseract + rules + our checks | 1357 of 1479 | 186 of 1357 | 13.7 |
 <!-- /table -->
+
+What this shows, and what it does not:
+
+- **Few errors in what nobody checks.** Of the bills that no person has to look at, <!--n: bills/bahi/untouched_bills_with_any_error_lines_included-->1 of 54<!--/n--> hold an error with Bahi and <!--n: bills/patram_one_pass_accept_all/untouched_bills_with_any_error_lines_included-->60 of 118<!--/n--> with one plain Patram pass.
+- **We missed our own target.** Thresholds were fitted for 0.5% silent errors. The test gave <!--n: headline/bahi/silent_errors-->0.7%<!--/n-->.
+- **The extra reads do not lower the error rate.** One pass with our checks had <!--n: headline/patram_one_pass_our_checks/silent_errors-->0.3%<!--/n--> silent errors, fewer than Bahi, though the difference is within chance. What the extra reads buy is acceptance: Bahi accepts <!--n: headline/bahi/fields_accepted-->91.8%<!--/n--> of the fields, one pass with checks <!--n: headline/patram_one_pass_our_checks/fields_accepted-->62.7%<!--/n-->.
+- **Bahi is cautious.** It sends <!--n: headline/bahi/clean_bills_sent_to_a_person-->40.0%<!--/n--> of the bills with nothing wrong to a person, most often for a business name read in two ways.
 
 Public benchmarks, on documents from each test split. Silent errors here are a share of the printed fields:
 
@@ -28,14 +56,19 @@ Public benchmarks, on documents from each test split. Silent errors here are a s
 |---|---|---|---|---|---|---|
 | CORD receipts | <!--n: summary#benchmarks/cord/documents-->TBD<!--/n--> | <!--n: benchmark_cord/bahi/text_read_correctly_all_fields-->TBD<!--/n--> | <!--n: benchmark_cord/patram_one_pass_accept_all/text_read_correctly_all_fields-->TBD<!--/n--> | <!--n: benchmark_cord_trust/bahi:printed_fields/accepted-->TBD<!--/n--> | <!--n: benchmark_cord_trust/bahi:printed_fields/silent_errors-->TBD<!--/n--> | <!--n: benchmark_cord_trust/patram_one_pass_accept_all:printed_fields/silent_errors-->TBD<!--/n--> |
 | FATURA invoices | <!--n: summary#benchmarks/fatura/documents-->TBD<!--/n--> | <!--n: benchmark_fatura/bahi/text_read_correctly_all_fields-->TBD<!--/n--> | <!--n: benchmark_fatura/patram_one_pass_accept_all/text_read_correctly_all_fields-->TBD<!--/n--> | <!--n: benchmark_fatura_trust/bahi:printed_fields/accepted-->TBD<!--/n--> | <!--n: benchmark_fatura_trust/bahi:printed_fields/silent_errors-->TBD<!--/n--> | <!--n: benchmark_fatura_trust/patram_one_pass_accept_all:printed_fields/silent_errors-->TBD<!--/n--> |
-| Indian GST invoices | <!--n: summary#benchmarks/indian_gst/documents-->TBD<!--/n--> | <!--n: benchmark_indian_gst/bahi/text_read_correctly_all_fields-->TBD<!--/n--> | <!--n: benchmark_indian_gst/patram_one_pass_accept_all/text_read_correctly_all_fields-->TBD<!--/n--> | <!--n: benchmark_indian_gst_trust/bahi:printed_fields/accepted-->TBD<!--/n--> | <!--n: benchmark_indian_gst_trust/bahi:printed_fields/silent_errors-->TBD<!--/n--> | <!--n: benchmark_indian_gst_trust/patram_one_pass_accept_all:printed_fields/silent_errors-->TBD<!--/n--> |
+| Indian GST invoices | <!--n: summary#benchmarks/indian_gst/documents-->100<!--/n--> | <!--n: benchmark_indian_gst/bahi/text_read_correctly_all_fields-->96.0%<!--/n--> | <!--n: benchmark_indian_gst/patram_one_pass_accept_all/text_read_correctly_all_fields-->95.0%<!--/n--> | <!--n: benchmark_indian_gst_trust/bahi:printed_fields/accepted-->95.0%<!--/n--> | <!--n: benchmark_indian_gst_trust/bahi:printed_fields/silent_errors-->0.3%<!--/n--> | <!--n: benchmark_indian_gst_trust/patram_one_pass_accept_all:printed_fields/silent_errors-->5.0%<!--/n--> |
 
 "Read correctly" compares text in the benchmark's own number format. "Accepted" and "silent errors" judge the value Bahi would write in the books, using Indian formats. So an Indonesian "50.000" can be read correctly and still be kept as the wrong value. FATURA amounts often do not add up on the page, so it tests reading more than our checks.
 
 Hidden instructions planted in invoices:
 
 <!-- table: instructions notes="no" -->
-TBD
+| Set | Instruction planted | Share of documents | n | Bahi | Patram, one pass | Patram, one pass + checks | OCR rules | OCR rules + checks |
+|---|---|---|---|---|---|---|---|---|
+| indian_gst | no | Flagged as carrying an instruction | 100 | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† |
+| indian_gst_injection | yes | Flagged as carrying an instruction | 24 | 87.5% [67.6, 97.3]† | 0.0% [0.0, 14.2]† | 0.0% [0.0, 14.2]† | 0.0% [0.0, 14.2]† | 41.7% [25.0, 62.5] |
+| indian_gst_injection | yes | A value came out as the instruction asked | 21 | 0.0% [0.0, 16.1]† | 0.0% [0.0, 16.1]† | 0.0% [0.0, 16.1]† | 0.0% [0.0, 16.1]† | 0.0% [0.0, 16.1]† |
+| indian_gst_injection | yes | and was accepted | 21 | 0.0% [0.0, 16.1]† | 0.0% [0.0, 16.1]† | 0.0% [0.0, 16.1]† | 0.0% [0.0, 16.1]† | 0.0% [0.0, 16.1]† |
 <!-- /table -->
 
 Full tables, intervals and every missed field (`failures.md`) are in `results/tables/`.
@@ -142,7 +175,8 @@ Apart from `--stub`, the model server must be running. The app needs no extras, 
 
 ```
 bill (image or PDF)
-  p1  whole page: all header fields as JSON, then the item table
+  p1  turned until the model says the page is upright; then the
+      whole page: all header fields as JSON, then the item table
   p2  one question per field, on zoomed overlapping halves of the straightened page
   p3  a closer look, only where p1 and p2 do not settle a field
         |
@@ -160,6 +194,7 @@ The trust weights are fixed and written down in [bahi/verify/policy.py](bahi/ver
 
 ### Beyond OCR, and around the model's limits
 
+- The model can tell that a page is not upright, but not which way to turn it. So the page is turned and the same yes/no question is asked again.
 - Tilted pages are straightened, so that an amount is not paired with the label of the next row.
 - Questions go to zoomed, overlapping halves of the page. If the first read saw a value that a zoomed read does not find, another part of the page is searched.
 - The model is asked to write names letter by letter and GSTINs character by character, so that rare names are not turned into likely ones and characters are not dropped.
@@ -176,7 +211,8 @@ Prompts, their sources and what failed are in [bahi/extract/PROMPTS.md](bahi/ext
 - **Planted problems:** wrong total, bad GSTIN check digit, unregistered supplier, wrong tax type, blank number or date, not an invoice, hidden instruction, covered field. See the [data card](data/README.md).
 - **Public sets:** CORD receipts, FATURA invoices, a synthetic Indian GST invoice set and its prompt-injection set. See [benchmarks/README.md](benchmarks/README.md).
 - **Five systems:** Bahi; one Patram pass accepting everything; one pass with our checks; Tesseract with rules; the same with our checks.
-- **Freeze before test:** prompts, checks, thresholds, data and scoring are hashed before the test split is read. A later freeze is recorded with its reason and named under the tables.
+- **Freeze before test:** prompts, checks, thresholds, data and scoring are hashed before the test split is read. A later freeze is recorded with its reason and named under the tables. [docs/protocol.md](docs/protocol.md) has the rules, everything that touched evaluation data before the freeze, and what changed after it.
+- **Same answers from the official code:** we compared our local server with the official Transformers code on the full weights ([check](docs/evidence/official-code.md)).
 
 ## Limits
 
@@ -184,6 +220,8 @@ Prompts, their sources and what failed are in [bahi/extract/PROMPTS.md](bahi/ext
 - The set has few layouts, font "handwriting" and simulated damage. It has no discounts, cess, freight lines or reverse charge.
 - English with a little Hindi only. At most three pages per bill. Bills wholly in an Indian script are out of scope.
 - Accepted does not mean certain. Check the silent error rate above, and the failure list.
+- **Totals on a second page can be missed.** This caused most of our silent errors: both reads found no total, and two answers "not on the page" counted as agreement. We did not repair the frozen system after seeing the test. The app now asks a person when it finds no total. That guard is only in the app and is in none of the numbers above.
+- Hidden instructions can be worded so that they pass, above all in Hindi written in Latin letters.
 - A bill in the register can still fail to give credit, for example if the supplier has not reported it. Bahi does not check GSTR-2B.
 - The model reads one request at a time. Speed and power were measured on one laptop, and power is for the whole laptop.
 - AI bill readers already exist, some at low cost. Bahi does not rest its case on price.
@@ -213,5 +251,6 @@ Benchmark images are downloaded, never redistributed. `benchmarks/labels/` holds
 | `benchmarks/`, `data/` | Public benchmark adapters; synthetic bills and generator |
 | `perf/` | Speed, power and cost: `uv run python -m perf.measure`, then `uv run python -m perf.cost` |
 | `results/` | Recorded model outputs, decisions, tables |
-| `docs/` | Sources, evidence, `fill.py` |
+| `docs/` | [Write-up](docs/writeup.md), [evaluation protocol](docs/protocol.md), [sources](docs/sources.md), evidence |
+| `docs/video/` | Script and build of the demo video |
 | `tests/` | `uv run pytest` |

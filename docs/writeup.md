@@ -20,17 +20,31 @@ Small accountants type their clients' purchase bills into a register: photos, ph
 
 ## Results
 
-**<!--n: summary#target/bills-->TBD<!--/n--> synthetic test bills**, two layouts never seen in development, read once after prompts, checks, thresholds and scoring were frozen. A silent error is a field that was accepted and is wrong, as a share of all header fields.
+**The test set.** <!--n: summary#target/bills-->120<!--/n--> synthetic bills with exact ground truth, in eight layouts, two of them never seen in development. Pages are clean, photographed, photocopied, blurred, low-resolution or stamped. One bill in four carries a planted problem: a total that does not add up, a wrong GSTIN, the wrong tax type, a covered value, hidden text. The set was read once, after prompts, checks, thresholds and scoring were hashed ([docs/protocol.md](protocol.md)). Baselines with checks got thresholds fitted on their own development output, by the same rule.
+
+A **silent error** is a field that was accepted and is wrong, as a share of all header fields.
 
 <!-- table: headline cols="System;Fields read correctly (present);Bills with every critical field correct;Fields accepted (present);Silent errors (header fields);Planted problems caught" notes="no" -->
-TBD
+| System | Fields read correctly (present) | Bills with every critical field correct | Fields accepted (present) | Silent errors (header fields) | Planted problems caught |
+|---|---|---|---|---|---|
+| Bahi (Patram + checks) | 98.3% [97.1, 99.4] | 91.7% [86.7, 95.8] | 91.8% [89.0, 94.1] | 0.7% (13 of 1800; on 3 of 120 bills [0.5, 7.1]†) | 100.0% [88.4, 100.0]† |
+| Patram, one pass, accept all | 93.8% [92.1, 95.3] | 55.0% [45.8, 63.3] | 100.0% | 5.9% [4.6, 7.4] | 6.7% |
+| Patram, one pass + our checks | 94.7% [93.0, 96.1] | 60.8% [52.5, 69.2] | 62.7% [60.4, 65.0] | 0.3% [0.1, 0.6] | 80.0% [66.7, 93.3] |
+| Tesseract + rules, accept all | 80.9% [76.3, 84.9] | 45.0% [36.7, 54.2] | 99.5% | 15.8% [12.4, 19.5] | 0.0% |
+| Tesseract + rules + our checks | 81.6% [77.3, 85.5] | 48.3% [39.2, 57.5] | 58.0% [52.6, 63.2] | 0.8% [0.4, 1.3] | 93.3% [77.9, 99.2]† |
 <!-- /table -->
 
 What this shows, and what it does not:
 
-- **Against one plain Patram pass** Bahi has every critical field right on <!--n: paired/bills_with_every_critical_field_correct/against_patram_one_pass-->TBD<!--/n--> points of bills more. Made to accept as many fields as Bahi, one pass gets <!--n: equal_coverage/patram_one_pass_accept_all/of_which_wrong-->TBD<!--/n--> of them wrong, Bahi <!--n: equal_coverage/bahi/of_which_wrong-->TBD<!--/n-->. Of the bills that nobody has to look at, <!--n: bills/bahi/untouched_bills_with_any_error_lines_included-->TBD<!--/n--> hold an error with Bahi, <!--n: bills/patram_one_pass_accept_all/untouched_bills_with_any_error_lines_included-->TBD<!--/n--> with one pass.
-- **Against one pass with our checks** Bahi does *not* have fewer silent errors; the difference is within chance. The extra reads buy acceptance: <!--n: paired/fields_accepted/against_patram_one_pass_checks-->TBD<!--/n--> points more fields accepted. One pass with checks sends every clean bill to a person.
-- **Layouts never seen before:** <!--n: breakdowns/layout_seen:held_out/read_correctly_bahi-->TBD<!--/n--> read correctly, against <!--n: breakdowns/layout_seen:held_out/read_correctly_ocr_rules-->TBD<!--/n--> for Tesseract with rules. The item table is Patram's own strength, not that of our checks: exact lines <!--n: headline/bahi/exact_line_items-->TBD<!--/n-->, one pass <!--n: headline/patram_one_pass_accept_all/exact_line_items-->TBD<!--/n-->, Tesseract <!--n: headline/tesseract_rules_accept_all/exact_line_items-->TBD<!--/n-->.
+- **Against one plain Patram pass** Bahi has every critical field right on far more bills (<!--n: paired/bills_with_every_critical_field_correct/against_patram_one_pass-->+36.7<!--/n--> points). Of the bills that nobody has to look at, <!--n: bills/bahi/untouched_bills_with_any_error_lines_included-->1 of 54<!--/n--> hold an error with Bahi, <!--n: bills/patram_one_pass_accept_all/untouched_bills_with_any_error_lines_included-->60 of 118<!--/n--> with one pass.
+- **Against one pass with our checks** Bahi does *not* have fewer silent errors: it has slightly more, a difference within chance. What the extra reads buy is acceptance (<!--n: paired/fields_accepted/against_patram_one_pass_checks-->+29.0<!--/n--> points). One pass with checks sends every clean bill to a person.
+- **Layouts never seen before:** <!--n: breakdowns/layout_seen:held_out/read_correctly_bahi-->98.7%<!--/n--> read correctly, against <!--n: breakdowns/layout_seen:held_out/read_correctly_ocr_rules-->65.7%<!--/n--> for Tesseract with rules. The item table is Patram's own strength, not that of our checks: exact lines <!--n: headline/bahi/exact_line_items-->98.5%<!--/n-->, one pass <!--n: headline/patram_one_pass_accept_all/exact_line_items-->97.5%<!--/n-->, Tesseract <!--n: headline/tesseract_rules_accept_all/exact_line_items-->52.0%<!--/n-->.
+
+<img src="../results/tables/risk_coverage_small.png" align="right" width="330" alt="Share of accepted fields that are wrong, as more fields are accepted, for five systems">
+
+**The trade-off** (plot). Accepting less is an easy way to make fewer errors, so we also made every system accept as many fields as Bahi, by its own trust score. Wrong among them: Bahi <!--n: equal_coverage/bahi/of_which_wrong-->13 of 1357<!--/n-->, one pass <!--n: equal_coverage/patram_one_pass_accept_all/of_which_wrong-->30 of 1357<!--/n-->, one pass with our checks <!--n: equal_coverage/patram_one_pass_our_checks/of_which_wrong-->16 of 1357<!--/n-->, Tesseract with rules <!--n: equal_coverage/tesseract_rules_accept_all/of_which_wrong-->169 of 1357<!--/n-->.
+
+**Hidden instructions.** On <!--n: instructions/indian_gst_injection:yes:Flagged as carrying an instruction/n-->24<!--/n--> public invoices with a planted instruction, Bahi flagged <!--n: instructions/indian_gst_injection:yes:Flagged as carrying an instruction/bahi-->87.5%<!--/n--> and one plain pass flagged none. No system wrote a value that the instruction asked for. Bahi flagged <!--n: instructions/indian_gst:no:Flagged as carrying an instruction/bahi-->0.0%<!--/n--> of the ordinary invoices.
 
 **Public benchmarks**, 100 test documents each. No public set of real Indian purchase bills with a usable licence was found, so these test reading in general, and our own set tests the task.
 
@@ -38,7 +52,7 @@ What this shows, and what it does not:
 |---|---|---|---|---|---|---|
 | CORD receipts | <!--n: benchmark_cord/bahi/text_read_correctly_all_fields-->TBD<!--/n--> | <!--n: benchmark_cord/patram_one_pass_accept_all/text_read_correctly_all_fields-->TBD<!--/n--> | <!--n: benchmark_cord/tesseract_rules_accept_all/text_read_correctly_all_fields-->TBD<!--/n--> | <!--n: benchmark_cord_trust/bahi:printed_fields/accepted-->TBD<!--/n--> | <!--n: benchmark_cord_trust/bahi:printed_fields/silent_errors-->TBD<!--/n--> | <!--n: benchmark_cord_trust/patram_one_pass_accept_all:printed_fields/silent_errors-->TBD<!--/n--> |
 | FATURA invoices | <!--n: benchmark_fatura/bahi/text_read_correctly_all_fields-->TBD<!--/n--> | <!--n: benchmark_fatura/patram_one_pass_accept_all/text_read_correctly_all_fields-->TBD<!--/n--> | <!--n: benchmark_fatura/tesseract_rules_accept_all/text_read_correctly_all_fields-->TBD<!--/n--> | <!--n: benchmark_fatura_trust/bahi:printed_fields/accepted-->TBD<!--/n--> | <!--n: benchmark_fatura_trust/bahi:printed_fields/silent_errors-->TBD<!--/n--> | <!--n: benchmark_fatura_trust/patram_one_pass_accept_all:printed_fields/silent_errors-->TBD<!--/n--> |
-| Indian GST invoices | <!--n: benchmark_indian_gst/bahi/text_read_correctly_all_fields-->TBD<!--/n--> | <!--n: benchmark_indian_gst/patram_one_pass_accept_all/text_read_correctly_all_fields-->TBD<!--/n--> | <!--n: benchmark_indian_gst/tesseract_rules_accept_all/text_read_correctly_all_fields-->TBD<!--/n--> | <!--n: benchmark_indian_gst_trust/bahi:printed_fields/accepted-->TBD<!--/n--> | <!--n: benchmark_indian_gst_trust/bahi:printed_fields/silent_errors-->TBD<!--/n--> | <!--n: benchmark_indian_gst_trust/patram_one_pass_accept_all:printed_fields/silent_errors-->TBD<!--/n--> |
+| Indian GST invoices | <!--n: benchmark_indian_gst/bahi/text_read_correctly_all_fields-->96.0%<!--/n--> | <!--n: benchmark_indian_gst/patram_one_pass_accept_all/text_read_correctly_all_fields-->95.0%<!--/n--> | <!--n: benchmark_indian_gst/tesseract_rules_accept_all/text_read_correctly_all_fields-->84.9%<!--/n--> | <!--n: benchmark_indian_gst_trust/bahi:printed_fields/accepted-->95.0%<!--/n--> | <!--n: benchmark_indian_gst_trust/bahi:printed_fields/silent_errors-->0.3%<!--/n--> | <!--n: benchmark_indian_gst_trust/patram_one_pass_accept_all:printed_fields/silent_errors-->5.0%<!--/n--> |
 
 **Speed, cost, precision**, measured on one laptop (<!--n: perf/patram1.5-7b-mlx-4bit.json#machine/chip-->TBD<!--/n-->, <!--n: perf/patram1.5-7b-mlx-4bit.json#machine/gpu_cores-->TBD<!--/n--> GPU cores, <!--n: perf/patram1.5-7b-mlx-4bit.json#machine/memory_gb-->TBD<!--/n--> GB), 4-bit weights: <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/pages_per_minute-->TBD<!--/n--> pages a minute, median <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/seconds_per_page/median-->TBD<!--/n--> s a page, <!--n: perf/patram1.5-7b-mlx-4bit.json#peak_memory_bytes fmt=gb-->TBD<!--/n--> peak model memory. 1,000 pages cost ₹<!--n: perf/cost.json#measured/model_id=patram1.5-7b-mlx-4bit/electricity_inr fmt=,.2f-->TBD<!--/n--> in electricity, or ₹<!--n: perf/cost.json#measured/model_id=patram1.5-7b-mlx-4bit/total_inr fmt=,.2f-->TBD<!--/n--> with a share of the laptop's price.
 
@@ -48,12 +62,14 @@ TBD
 
 ## Failures
 
-- **We missed our own target.** Thresholds were fitted for 0.5% silent errors; the test gave <!--n: headline/bahi/silent_errors-->TBD<!--/n--> (<!--n: headline/bahi/silent_errors fmt=num-->TBD<!--/n--> fields on 3 bills).
+- **We missed our own target.** Thresholds were fitted for 0.5% silent errors; the test gave <!--n: headline/bahi/silent_errors-->0.7%<!--/n--> (<!--n: headline/bahi/silent_errors fmt=num-->13<!--/n--> fields on 3 bills).
 - **Totals on page two.** <!--n: breakdowns/pages:more_than_one_page/bahi_silent_errors-->TBD<!--/n--> fields on two-page bills were accepted and wrong. On two bills the first read missed the second page's totals, the second looked only at that page's empty lower half, and two answers "not on the page" counted as agreement. The app now asks a person when it finds no total; the numbers here are without that.
 - **Our own rule broke a name.** Of two readings that differ only in spaces we keep the one with more, and so chose "A m o g h y a Power Solutions".
-- **Too careful.** <!--n: headline/bahi/clean_bills_sent_to_a_person-->TBD<!--/n--> of the bills with nothing wrong still go to a person, most often for a business name read in two ways.
+- **Too careful.** <!--n: headline/bahi/clean_bills_sent_to_a_person-->40.0%<!--/n--> of the bills with nothing wrong still go to a person, most often for a business name read in two ways.
 - **Hidden instructions** can be worded so that they pass, above all in Hindi written in Latin letters.
+
+**To check all this:** `uv run python -m bahi.eval --replay` rebuilds every accuracy table from the recorded model outputs in minutes, without a GPU. The same script reads everything again through any OpenAI-compatible server.
 
 ## Next steps
 
-Permission to test on real bills, and an accountant's time with the review screen, come first: all our target bills are synthetic. Then matching the register against a downloaded GSTR-2B, bills in Indian scripts, and a smaller machine: 4-bit weights fit in 16 GB, but we have only measured a larger one.
+Permission to test on real bills, and an accountant's time with the review screen, come first: all our target bills are synthetic. Then matching the register against a downloaded GSTR-2B, bills in Indian scripts, and a cheaper machine: we have only measured the one above.
