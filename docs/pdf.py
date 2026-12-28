@@ -18,7 +18,7 @@ from playwright.sync_api import sync_playwright
 HERE = Path(__file__).resolve().parent
 LIMIT = 2
 STYLE = """
-@page { size: A4; margin: 13mm 15mm 12mm }
+@page { size: A4; margin: 11mm 14mm 10mm }
 body { font: 9.4pt/1.36 "Helvetica Neue", Arial, sans-serif; color: #1a1a1a; margin: 0 }
 h1 { font-size: 15pt; margin: 0 0 2pt; color: #1f4e9e }
 h2 { font-size: 11pt; margin: 8pt 0 2pt; color: #1f4e9e; break-after: avoid }
@@ -26,7 +26,7 @@ p, ul, ol { margin: 0 0 4.5pt } ul, ol { padding-left: 14pt } li { margin-bottom
 table { border-collapse: collapse; width: 100%; font-size: 8pt; line-height: 1.25; margin: 3pt 0 6pt; break-inside: avoid }
 th, td { border-bottom: .5pt solid #bbb; padding: 2pt 4pt; text-align: left; vertical-align: top }
 th { border-bottom: 1pt solid #1f4e9e } tr.ours td { font-weight: 600 }
-img { float: right; width: 84mm; margin: 0 0 4pt 10pt }
+img { float: right; width: 70mm; margin: 0 0 4pt 10pt }
 code { font: 8.4pt Menlo, monospace }
 """
 
