@@ -44,6 +44,7 @@ class BillSet:
     split: str                    # as the manifest names it
     every_page: bool              # False: the first version, see bahi.extract.extract_bill
     development: bool = False
+    photographed: bool = False    # by hand, so a page may be missing; such a bill is left out and named
 
 
 _SECOND, _PHOTO = (REPO / "data" / d / "manifest.jsonl" for d in ("second", "photo"))
@@ -54,7 +55,7 @@ SETS = {
     "practice": BillSet(_SECOND, "practice", True, development=True),
     "test2-first": BillSet(_SECOND, "test2", False),
     "test2": BillSet(_SECOND, "test2", True),
-    "photo": BillSet(_PHOTO, "photo", True),
+    "photo": BillSet(_PHOTO, "photo", True, photographed=True),
 }
 
 
@@ -100,6 +101,9 @@ def target_corpus(manifest: Path, split: str) -> Corpus:
     docs = []
     for e in read_manifest(manifest, SETS[split].split):
         paths = [manifest.parent / p for p in e.image_paths]
+        if SETS[split].photographed and (missing := [p.name for p in paths if not p.exists()]):
+            print(f"  {e.doc_id} is left out: there is no photo {', '.join(missing)}")
+            continue
         docs.append(Doc(e.doc_id, lambda paths=paths: [page for p in paths for page in load_pages(p)]))
     return Corpus(split, docs, every_page=SETS[split].every_page)
 

@@ -623,3 +623,14 @@ def test_freeze_notices_any_change(tmp_path, monkeypatch):
     freeze.freeze(tmp_path, "parser crash")
     assert freeze.status(tmp_path)["refrozen"] == [{"reason": "threshold bug", "after_test_data": False},
                                                    {"reason": "parser crash", "after_test_data": True}]
+
+
+def test_a_photographed_bill_with_a_missing_page_is_left_out(tmp_path, capsys):
+    from bahi.eval.runner import SETS, target_corpus
+
+    source = SETS["photo"].manifest
+    (tmp_path / "manifest.jsonl").write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+    (tmp_path / "photo-01-p1.jpg").write_bytes(b"x")       # page 2 is missing
+    (tmp_path / "photo-02.jpg").write_bytes(b"x")
+    assert [d.doc_id for d in target_corpus(tmp_path / "manifest.jsonl", "photo").docs] == ["photo-02"]
+    assert "photo-01 is left out: there is no photo photo-01-p2.jpg" in capsys.readouterr().out

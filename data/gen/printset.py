@@ -1,9 +1,10 @@
-"""Thirty bills to print on paper and photograph with a phone.
+"""Thirty bills to photograph with a phone, as a PDF to print or to show on a screen.
 
     uv run --extra gen python -m data.gen.printset --pdf bills-to-print.pdf
 
-The bills are as synthetic as the others, but the creases, the light and the camera are real. The
-answers go to data/photo/manifest.jsonl before any photo is taken. Nothing is tuned on this set.
+The bills are as synthetic as the others, but the camera and the light are real. The answers go to
+data/photo/manifest.jsonl before any photo is taken. Nothing is tuned on this set. The photos in data/photo
+were taken of a screen, not of paper: see docs/protocol.md.
 """
 
 import argparse

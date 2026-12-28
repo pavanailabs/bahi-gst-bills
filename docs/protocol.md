@@ -64,9 +64,12 @@ from test bills, so the first test cannot measure the repair. It keeps its numbe
 4. **Which version we keep.** The new one, if on the 40 two-page bills it has fewer silent errors than the first and the share of
    fields read correctly is not more than one point lower. Otherwise the product goes back to the first version. Both results are
    published either way.
-5. **Photographed bills.** 30 new bills (seed 20270101) are printed, photographed with a phone and read once under the same freeze by
-   the version that is kept. Their answers were committed before a photo was taken. Nothing is tuned on them, and a photo is left out
-   only if a sheet is missing from it.
+5. **Photographed bills.** 30 new bills (seed 20270101) are photographed with a phone and read once under the same freeze by
+   the version that is kept. Their answers were committed before a photo was taken. Nothing is tuned on them, and a bill is left out
+   only if the photo of one of its pages is missing. The plan was to print them. The photos were taken of the bills on a screen
+   instead, which was noticed and written here before any system read them. So the camera, the angle, the light and the blur are
+   real, and there are ripples and pixels that paper does not have, but no creases, ink or paper. The photos were made smaller
+   (3,000 pixels on the long side) and saved again without the data that a phone hides in them, such as the place.
 
 ## The history of this repository
 
