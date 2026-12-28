@@ -223,7 +223,7 @@ If it stops on a larger card with `max_tokens_per_mm_item ... is larger than max
 - **What we ran this way:** the 120 bills of the first test, on a rented NVIDIA L4 (24 GB), with these settings. No call failed. We have not run the benchmarks, the second test or the photographed bills on vLLM.
 - For a quick check first, add `--only target --limit 5`. It writes to `.cache/` and publishes nothing.
 - A live run on test data refuses to start if any frozen file differs from `results/FREEZE.json`. Do not edit prompts, checks or data before it.
-- To read only those 120 bills, add `--split test --only target`. That took us about an hour and a half on the L4.
+- To read only those 120 bills, add `--split test --only target`. That took us about an hour and a half on the L4. Without it, the command reads all 270 test bills and the 324 public documents, so allow several hours.
 - Your tables go to `results/tables/patram1.5-7b-bf16-rerun-test/`.
 - The benchmark download is about 975 MB and took us over 20 minutes. On our laptop a target bill took about half a minute with the 4-bit weights.
 - Tesseract is optional. Without it the OCR baseline uses its recorded text.

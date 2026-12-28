@@ -36,14 +36,14 @@ COLLAGE = ["dev-016.jpg", "dev-012.jpg", "dev-032.jpg", "dev-017.jpg", "dev-018.
 SCENES = {
     "problem": (
         "Every month, small accountants across India face a pile of their clients' purchase bills. "
-        "Phone photos, photocopies, faded slips. Every one has to go into the purchase register.",
+        "Phone photos, photocopies, faded slips. Each one goes into a register.",
         "Every month: a pile of purchase bills for the register"),
     "stakes": (
         "This register is matched with GST records before a client claims tax credit. One wrong digit, "
         "and it may not match. India has over one point six crore GST registrations.",
         "One wrong digit puts a client's tax credit in doubt"),
     "gap": (
-        "AI can read a bill. But which values are wrong? In our test, one plain reading got {gap_say} of the values wrong, "
+        "AI can read a bill. But which values are wrong? In our test, one plain reading got {gap_say} wrong, "
         "and gave no warning.",
         "Reading is not enough: which values are wrong?"),
     "what": (
@@ -88,14 +88,14 @@ SCENES = {
         "The purchase register and item lines, as CSV files"),
     "how": (
         "Why trust it? Bahi compares the readings, then tests them. Do the sums add up? Does the GST number pass its check digit? "
-        "Does the tax fit the two states? If there is doubt, it asks.",
+        "Does the tax fit the two states? If in doubt, it asks.",
         "Accepted only after the readings are compared and checked"),
     # Filled by numbers.py, because what can be claimed depends on the tables.
     "results": ("{results_say}", "{results_caption}"),
     "failures": ("{failures_say}", "{failures_caption}"),
     "close": (
-        "So Bahi gives small accountants a filled register, a clear list of what to check, and client papers that stay "
-        "in the office. A thousand pages use about {rupees_say} of electricity, plus the laptop. It is open source, and one command "
+        "So Bahi gives small accountants a filled register, a clear list of what to check, and papers that stay "
+        "in the office. A thousand pages use about {rupees_say} of electricity, plus the laptop. It is open source. One command "
         "rebuilds every accuracy result. Bahi reads the bills, and shows you where to look.",
         "A filled register. A clear list to check. Papers that stay in the office."),
 }

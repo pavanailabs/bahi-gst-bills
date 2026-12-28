@@ -15,6 +15,7 @@ BENCHMARKS = (("indian_gst", "public Indian GST invoice set", "public synthetic 
 
 
 BUILD = "patram1.5-7b-mlx-4bit"        # the weights of the published tables
+OFFICIAL = "patram1.5-7b-bf16-vllm"
 
 
 def percent(text: str) -> float:
@@ -91,13 +92,19 @@ def look_up(tables: Path, results: Path) -> dict:
         row["critical"] = get(f"headline/{key}/bills_with_every_critical_field_correct")
         row["public"] = get(f"benchmark_{benchmark['name']}_trust/{key}:printed_fields/silent_errors") if benchmark else "-"
     say = "On" if test else "These are draft figures. On"
-    say += (f" {what}, one plain reading got every key field right on {spoken(percent(single['critical']))}. "
+    say += (f" {bills} synthetic {'test' if test else 'development'} bills, one plain reading got every key field right on {spoken(percent(single['critical']))}. "
             f"Bahi: {spoken(percent(bahi['critical']))}. ")
     say += (f"Silent errors {'fell' if percent(bahi['silent']) < percent(single['silent']) else 'went'} from "
             f"{spoken(percent(single['silent']))} to {spoken(percent(bahi['silent'])).removesuffix(' percent')}.")
     if benchmark:
-        say += (f" On {benchmark['spoken']}, from {spoken(percent(benchmark['silent_single']))} to "
+        say += (f" On {benchmark['spoken']}, from {spoken(percent(benchmark['silent_single'])).removesuffix(' percent')} to "
                 f"{spoken(percent(benchmark['silent'])).removesuffix(' percent')}.")
+
+    official = None         # the same bills with the official weights on BharatGen's own server
+    if (sources.tables / f"{OFFICIAL}-test" / "headline.json").is_file():
+        official = {k: get(f"{OFFICIAL}-test/headline/{s}/silent_errors") for k, s in (("bahi", "bahi"), ("single", "patram_one_pass_accept_all"))}
+        say += (f" With the full official weights, from {spoken(percent(official['single'])).removesuffix(' percent')} to "
+                f"{spoken(percent(official['bahi'])).removesuffix(' percent')}.")
 
     failures = json.loads(sources.read(sources.tables / "failures.json"))
     names = any(f["field"] in ("supplier_name", "buyer_name") for f in failures)
@@ -123,9 +130,9 @@ def look_up(tables: Path, results: Path) -> dict:
         row = f"{BUILD}-test2/versions/more_than_one_page:{two_pages}:silent_errors/"
         repair = {"bills": two_pages, "before": count(row + "first_version"), "after": count(row + "current_version")}
     if repair and late and repair["after"] < repair["before"]:
-        fail += (f"We repaired that. On {repair['bills']} new ones, they fell from {repair['before']} to "
+        fail += (f"We repaired that: on {repair['bills']} new ones, they fell from {repair['before']} to "
                  f"{repair['after'] or 'zero'}. ")
-    fail += "Our own bills are synthetic. Real ones come next."
+    fail += "Our bills are synthetic. Real ones come next."
 
     same_coverage = ""
     if (sources.tables / "equal_coverage.json").is_file():
@@ -141,7 +148,7 @@ def look_up(tables: Path, results: Path) -> dict:
         "draft": refused or ([] if test else [f"the tables are for the {split} split"]),
         "split": split, "bills": bills, "what": what, "rows": rows, "wrong": wrong, "fields": fields,
         "clean_sent": clean_sent, "clean": clean, "names": names, "accepted_wrong": accepted_wrong,
-        "late": late, "repair": repair, "benchmark": benchmark, "same_coverage": same_coverage,
+        "late": late, "repair": repair, "benchmark": benchmark, "official": official, "same_coverage": same_coverage,
         "tables": tables, "tables_wrong": tables_wrong, "planted": planted, "missed": missed,
         "gap_say": spoken(percent(single["silent"])), "gap_show": single["silent"],
         "checked_silent": checked["silent"],

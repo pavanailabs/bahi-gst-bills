@@ -185,12 +185,14 @@ def results(data: dict) -> tuple[str, int]:
         f"<tr class='step' data-step='{n}'><td>{esc(name)}<small>{esc(note)}</small></td>"
         + "".join(f"<td class='{'us' if r is rows[0] else ''}'>{esc(r[key])}</td>" for r in order) + "</tr>"
         for n, (name, key, note) in enumerate(measures, 1))
+    official = (f" The same bills with the official weights on BharatGen's own vLLM server: silent errors {data['official']['bahi']}, "
+                f"one plain pass {data['official']['single']}." if data.get("official") else "")
     body = f"""{draft_note(data)}
 <h2>Tested once, after everything was frozen</h2>
 <p class="small" style="margin-top:10px;font-size:32px">{esc(data['what'])}. Patram 1.5, 4-bit, on a laptop.</p>
 <table><tr><th></th>{head}</tr>{lines}</table>
 <p class="step" data-step="{len(measures)}" style="font-size:31px;margin-top:26px;line-height:1.35">Our checks on a single pass let
-{data['checked_silent']} through, but send {data['checked_clean']} of the clean bills to a person. {data['same_coverage']}</p>"""
+{data['checked_silent']} through, but send {data['checked_clean']} of the clean bills to a person. {data['same_coverage']}{official}</p>"""
     style = ("body { padding-top: 48px; } table { border-collapse: separate; border-spacing: 0; margin-top: 26px; width: 1700px; table-layout: fixed; } "
              "th { font-size: 33px; padding: 14px 10px; width: 262px; vertical-align: bottom; } th:first-child { width: auto; } "
              "td { font-size: 52px; font-weight: 600; text-align: center; padding: 17px 10px; border-top: 2px solid #d9dce0; } "
