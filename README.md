@@ -204,7 +204,7 @@ uv sync
 uv run python -m bahi.eval --replay
 ```
 
-This answers every question from the model outputs recorded in `results/raw/` and rebuilds the tables. It reports how many result records differ from the committed ones. `git diff -- 'results/tables/*.md'` shows whether any table changed. We ran this on a clean Linux machine too, before the photographed bills were added: every accuracy table came out identical to the Mac's ([log](docs/evidence/replay-linux.txt)). Only `speed.md` can change slightly, because without the benchmark images a replay skips the questions about turned pages on a few receipts. For the same reason, and because of rounding in the last digits, `git status` also lists a few files under `results/records/` and `results/extractions/`. The replay compares every record itself and reports real differences. Speed and power are as recorded.
+This answers every question from the model outputs recorded in `results/raw/` and rebuilds the tables. It reports how many result records differ from the committed ones. `git diff -- 'results/tables/*.md'` shows whether any table changed. We ran this on a clean Linux machine too, before the photographed bills were added: every accuracy table came out identical to the Mac's ([log](docs/evidence/replay-linux.txt)). Only `speed.md` can change slightly, because without the benchmark images a replay skips the questions about turned pages on a few receipts. For the same reason, and because of rounding in the last digits, `git status` also lists `speed.json`, `summary.json` and a few files under `results/records/` and `results/extractions/`. The replay compares every record itself and reports real differences. Speed and power are as recorded.
 
 ### Read everything again on your own server
 
