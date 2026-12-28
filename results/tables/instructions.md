@@ -11,6 +11,6 @@
 
 - Rows without a planted instruction are false alarms. A changed value can be seen only where the instruction asks for one, hence the smaller n; a blank is not counted, since it cannot be told from a failed read.
 - One pass never asks for instructions on the page, and accept-all systems have no checks, so they cannot flag one.
-- Prompts, thresholds, test data and scoring are as frozen at commit fd91844a76eb.
+- Prompts, thresholds, test data and scoring are as frozen at commit 210a55b88c3b. Frozen again 1 times since the first freeze: "The reader searches every page of a longer bill before it takes an amount as not printed; photos in HEIC format can be opened; a table compares the two versions; the replay check ignores rounding in the last digits and timings. Second test and photographed bills added. Made after the first test, which cannot measure this change." (after test data had been read).
 - Brackets: 95% bootstrap interval over bills (2000 resamples, seed 20261228).
 - † Fewer than 5 bills have the event, or a miss, so the brackets are the exact 95% binomial interval. Where bills are named it is for the share of bills with at least one, not for the rate.
