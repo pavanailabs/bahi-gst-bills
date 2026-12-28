@@ -63,7 +63,17 @@ What this shows, and what it does not:
 **Speed, cost, precision**, measured on one laptop (<!--n: perf/patram1.5-7b-mlx-4bit.json#machine/chip-->Apple M5 Pro<!--/n-->, <!--n: perf/patram1.5-7b-mlx-4bit.json#machine/gpu_cores-->20<!--/n--> GPU cores, <!--n: perf/patram1.5-7b-mlx-4bit.json#machine/memory_gb-->64<!--/n--> GB), 4-bit weights: <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/pages_per_minute-->1.8<!--/n--> pages a minute, median <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/seconds_per_page/median-->33.1<!--/n--> s a page, <!--n: perf/patram1.5-7b-mlx-4bit.json#peak_memory_bytes fmt=gb-->13.8 GB<!--/n--> peak model memory. 1,000 pages cost ₹<!--n: perf/cost.json#measured/model_id=patram1.5-7b-mlx-4bit/electricity_inr fmt=,.2f-->4.23<!--/n--> in electricity, or ₹<!--n: perf/cost.json#measured/model_id=patram1.5-7b-mlx-4bit/total_inr fmt=,.2f-->1,447.00<!--/n--> with a share of the laptop (₹<!--n: perf/cost.json#assumptions/laptop/value fmt=,.0f-->479,900<!--/n-->, used <!--n: perf/cost.json#duty_cycle/hours_per_day-->4<!--/n--> hours a day, <!--n: perf/cost.json#duty_cycle/days_per_year-->250<!--/n--> days a year, for <!--n: perf/cost.json#duty_cycle/years-->3<!--/n--> years: our assumption).
 
 <!-- table: quantisation notes="no" -->
-TBD
+| Measure | n | patram1.5-7b-bf16 | patram1.5-7b-mlx-4bit | patram1.5-7b-mlx-4bit minus patram1.5-7b-bf16 |
+|---|---|---|---|---|
+| Fields read correctly (present) | 1479 fields, 120 bills | 98.9% [97.9, 99.7] | 98.3% [97.1, 99.4] | -0.6 points [-1.5, +0.1], includes zero |
+| Bills with every critical field correct | 120 bills | 95.0% [90.8, 98.3] | 91.7% [86.7, 95.8] | -3.3 points [-7.5, +0.8], includes zero |
+| Exact line items (F1) | 120 bills | 97.4% [94.1, 99.7] | 98.5% (misses on 4 of 120 bills [0.9, 8.3]†) | +1.1 points; only 3 of 120 bills differ |
+| Fields accepted (present) | 1479 fields, 120 bills | 93.0% [90.5, 95.3] | 91.8% [89.0, 94.1] | -1.2 points [-2.4, +0.0], includes zero |
+| Silent errors (header fields) | 1800 fields, 120 bills | 0.4% (8 of 1800; on 3 of 120 bills [0.5, 7.1]†) | 0.7% (13 of 1800; on 3 of 120 bills [0.5, 7.1]†) | +0.3 points; only 3 of 120 bills differ |
+| Bills with an accepted item table that has an error | 120 bills | 1.7% [0.2, 5.9]† | 2.5% [0.5, 7.1]† | +0.8 points; only 1 of 120 bills differ |
+| Seconds per bill, mean (median) | 120 bills | 59.1 (56.0) | 34.6 (32.5) | -24.5 s [-26.2, -22.8] |
+| Header values that differ | 1800 fields, 120 bills | n/a | n/a | 19 of 1800 |
+| Item tables that differ | 120 bills | n/a | n/a | 4 of 120 |
 <!-- /table -->
 
 ## Failures
