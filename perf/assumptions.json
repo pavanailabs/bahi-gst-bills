@@ -77,5 +77,18 @@
    "date_read": "2026-12-28",
    "quote": "Invoice parser* $0.10 / 1 count ... * 1 count equals up to 10 pages in a document"
   }
+ ],
+ "rented_gpus": [
+  {
+   "name": "E2E Networks GDC3 L4 (1x NVIDIA L4, 24 GB), on demand, Delhi",
+   "hardware": "NVIDIA L4, 24 GB",
+   "value": 49,
+   "unit": "INR per hour, before 18% GST",
+   "source_url": "https://myaccount.e2enetworks.com/products/create-node?tab=gpu",
+   "source_type": "primary",
+   "date_read": "2026-12-28",
+   "quote": "On-Demand Rs. 49 /hr",
+   "what": "The price shown when we rented the machine that our vLLM measurements ran on (the page needs an account)."
+  }
  ]
 }

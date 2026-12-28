@@ -155,3 +155,13 @@ def test_cost_total_with_measured_energy():
     r = cost.build([m], a)["measured"][0]
     # 1800 J = 0.0005 kWh -> 0.5 kWh per 1000 pages -> INR 3.80; hardware 30 s x 1 INR/s x 1000 = 30,000
     assert r["electricity_inr"] == pytest.approx(3.8) and r["total_inr"] == pytest.approx(30_003.8)
+
+
+def test_a_rented_gpu_is_priced_by_its_own_speed():
+    a = json.loads(cost.ASSUMPTIONS.read_text())
+    m = {"model_id": "full", "bits": None, "server": "other", "hardware": "NVIDIA L4, 24 GB", "warnings": [],
+         "summary": {"mean_seconds_per_page": 36.0, "energy_per_page_j": None, "pages": 20}}
+    c = cost.build([m, {**m, "hardware": "Another GPU"}], a)
+    assert [r["total_inr"] for r in c["rented"]] == [pytest.approx(490.0)]      # 36 s x 1000 = 10 hours at 49
+    assert not c["measured"] and len(c["not_included"]) == 1
+    assert "490.00" in cost.markdown(c)

@@ -35,12 +35,19 @@ def hardware_per_1000(price_inr: float, seconds_per_page: float) -> float:
 
 def build(measured: list[dict], a: dict) -> dict:
     tariff, price, rate = a["tariff"]["value"], a["laptop"]["value"], a["usd_inr"]["value"]
-    local, skipped = [], []
+    local, rented, skipped = [], [], []
+    hire = {g["hardware"]: g for g in a.get("rented_gpus", [])}
     for m in measured:
         s = m["summary"]
         seconds = s["mean_seconds_per_page"]
         if seconds is None:
             skipped.append(f"{m['model_id']}: no bill was read")
+            continue
+        if m["server"] != "local MLX" and m["hardware"] in hire:
+            gpu = hire[m["hardware"]]
+            rented.append({"model_id": m["model_id"], "name": gpu["name"], "pages": s["pages"], "seconds_per_page": seconds,
+                           "inr_per_hour": gpu["value"], "total_inr": gpu["value"] * seconds * 1000 / 3600,
+                           "warnings": m["warnings"]})
             continue
         if m["server"] != "local MLX":
             skipped.append(f"{m['model_id']}: measured on other hardware ({m['hardware']}), so laptop costs do not apply")
@@ -57,7 +64,7 @@ def build(measured: list[dict], a: dict) -> dict:
                                       for r in local}} for g in a["cloud_gpus"]]
     apis = [{"name": x["name"], "usd": x["value"], "inr": x["value"] * rate} for x in a["apis"]]
     return {"duty_cycle": {"years": YEARS, "days_per_year": DAYS, "hours_per_day": HOURS},
-            "measured": local, "not_included": skipped, "cloud_gpus_calculation": cloud,
+            "measured": local, "rented": rented, "not_included": skipped, "cloud_gpus_calculation": cloud,
             "apis_list_price": apis, "assumptions": a}
 
 
@@ -80,6 +87,12 @@ def markdown(c: dict) -> str:
                    f"{_n(r['energy_per_page_j'], 0)} | {_n(r['electricity_inr'])} | {_n(r['total_inr'])} |")
     out += [""] + [f"- {r['model_id']}: {w}" for r in c["measured"] for w in r["warnings"]]
     out += [f"- Left out: {s}" for s in c["not_included"]]
+    if c["rented"]:
+        out += ["", "## A rented GPU (measured speed, the price we were charged per hour, before tax)", "",
+                "One bill at a time, on a machine that is busy the whole hour. Several at once would cost less; not measured.", "",
+                "| Model | GPU | Pages | s/page | INR/hour | INR per 1,000 pages |", "|---|---|---|---|---|---|"]
+        out += [f"| {r['model_id']} | {r['name']} | {r['pages']} | {_n(r['seconds_per_page'])} | {r['inr_per_hour']} | "
+                f"{_n(r['total_inr'])} |" for r in c["rented"]] + [""]
     out += ["", "Power is the whole laptop, without charger losses.",
             "Tax basis differs between rows: the laptop price includes all taxes; the tariff excludes duty, fuel "
             "surcharge and fixed charges; cloud and API list prices are before local taxes.",
@@ -96,7 +109,7 @@ def markdown(c: dict) -> str:
     out += ["", f"16 GB Mac, list price INR {a['mac_16gb']['value']:,}. {a['mac_16gb']['what']}",
             "", "## Sources", ""]
     single = [a[k] for k in ("tariff", "laptop", "mac_16gb", "usd_inr")]
-    for x in single + a["cloud_gpus"] + a["apis"]:
+    for x in single + a.get("rented_gpus", []) + a["cloud_gpus"] + a["apis"]:
         out.append(f"- {x.get('name') or x.get('what')} ({x['source_type']}, read {x['date_read']}): {x['source_url']}")
     return "\n".join(out) + "\n"
 
