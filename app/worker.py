@@ -43,7 +43,7 @@ def upright(data: bytes) -> bytes:
 def load(batch: Batch, bill: dict) -> list[bytes]:
     """Page images of an uploaded bill. ValueError says what is wrong with the file."""
     try:
-        return [upright(p) for p in pipeline.load_pages(batch.source(bill))]
+        return [upright(p) for source in batch.sources(bill) for p in pipeline.load_pages(source)]
     except ValueError:
         raise
     except Exception as exc:

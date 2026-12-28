@@ -22,7 +22,7 @@ Small accountants type their clients' purchase bills into a register: photos, ph
 
 **The test set.** <!--n: summary#target/bills-->120<!--/n--> synthetic bills with exact ground truth, in eight layouts, two of them never seen in development. Pages are clean, photographed, photocopied, blurred, low-resolution or stamped. One bill in four carries a planted problem: a total that does not add up, a wrong GSTIN, the wrong tax type, a covered value, hidden text. The set was read once, after prompts, checks, thresholds and scoring were hashed ([docs/protocol.md](protocol.md)). Baselines with checks got thresholds fitted on their own development output, by the same rule.
 
-A **silent error** is a field that was accepted and is wrong, as a share of all header fields.
+The numbers are for a 4-bit build of Patram 1.5 (a third-party MLX conversion) on a laptop; the 8-bit build and the official weights are compared below. A **silent error** is a field that was accepted and is wrong, as a share of all header fields.
 
 <!-- table: headline cols="System;Fields read correctly (present);Bills with every critical field correct;Fields accepted (present);Silent errors (header fields);Planted problems caught" notes="no" -->
 | System | Fields read correctly (present) | Bills with every critical field correct | Fields accepted (present) | Silent errors (header fields) | Planted problems caught |

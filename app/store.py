@@ -1,7 +1,7 @@
 """A batch is a folder of plain files, so that nothing is lost on a crash.
 
 batch.json       name and bill list, written once at upload
-files/           the uploaded bills, renamed 0001.pdf, 0002.jpg, ...
+files/           the uploaded bills, renamed 0001.pdf, 0002.jpg, ... (0003.jpg, 0003-2.jpg: two photos of one bill)
 pages/           page images, as the model saw them
 results.jsonl    one BillResult per bill read; the last line for a bill wins
 readings.jsonl   what each pass read, to show two readings that differ
@@ -21,17 +21,39 @@ import threading
 from datetime import datetime
 from pathlib import Path
 
-from bahi.pipeline import IMAGE_SUFFIXES
+from bahi.pipeline import IMAGE_SUFFIXES, MAX_PAGES
 from bahi.schemas import BillResult
 
 ACCEPTED_SUFFIXES = IMAGE_SUFFIXES | {".pdf"}
 _ID = re.compile(r"[a-z0-9][a-z0-9-]{0,60}")
+_PAGE = re.compile(r"(.*[^ _-])[ _-]p([1-9])", re.IGNORECASE)    # "sharma-p2". Not "page 2": scanners name whole stacks so
 _LOCK = threading.RLock()
 
 
 def _display_name(filename: str) -> str:
     base = filename.replace("\\", "/").rsplit("/", 1)[-1]
     return "".join(c for c in base if c.isprintable())[:120] or "unnamed"
+
+
+def _one_bill_each(files: list[tuple[str, str, bytes]]) -> list[list[tuple[str, str, bytes]]]:
+    """Photos named as pages 1, 2, ... of the same bill belong together. Nothing is guessed from
+    anything but the name, and a set with a missing or repeated page, or too many, stays as separate bills."""
+    pages: dict[str, dict[int, tuple[str, str, bytes]]] = {}
+    named = [_PAGE.fullmatch(Path(shown).stem) if suffix != ".pdf" else None for shown, suffix, _ in files]
+    keys = [m[1].casefold() if m else "" for m in named]
+    for m, key, file in zip(named, keys, files):
+        if m:
+            pages.setdefault(key, {})[int(m[2])] = file
+    whole = {k for k, found in pages.items()
+             if 1 < len(found) <= MAX_PAGES and sorted(found) == list(range(1, keys.count(k) + 1))}
+    out, done = [], set()
+    for key, file in zip(keys, files):
+        if key not in whole:
+            out.append([file])
+        elif key not in done:
+            done.add(key)
+            out.append([pages[key][n] for n in sorted(pages[key])])
+    return out
 
 
 def _read_lines(path: Path) -> list[dict]:
@@ -90,10 +112,14 @@ class Batch:
         (folder / "files").mkdir(parents=True)
         (folder / "pages").mkdir()
         bills = []
-        for number, (shown, suffix, data) in enumerate(good, 1):
+        for number, parts in enumerate(_one_bill_each(good), 1):
             bill_id = f"{number:04d}"
-            (folder / "files" / f"{bill_id}{suffix}").write_bytes(data)
-            bills.append({"id": bill_id, "filename": shown, "source": f"files/{bill_id}{suffix}"})
+            sources = []
+            for page, (_, suffix, data) in enumerate(parts, 1):
+                sources.append(f"files/{bill_id}{f'-{page}' if page > 1 else ''}{suffix}")
+                (folder / sources[-1]).write_bytes(data)
+            shown = parts[0][0] + (f" and {len(parts) - 1} more" if len(parts) > 1 else "")
+            bills.append({"id": bill_id, "filename": shown, "source": sources[0], "more_pages": sources[1:]})
         meta = {"name": name, "created": datetime.now().isoformat(timespec="seconds"), "bills": bills}
         # Written last and in one step: a folder with batch.json is a complete batch.
         (folder / "batch.tmp").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
@@ -114,6 +140,10 @@ class Batch:
 
     def source(self, bill: dict) -> Path:
         return self.folder / bill["source"]
+
+    def sources(self, bill: dict) -> list[Path]:
+        """More than one when a bill came as several photos."""
+        return [self.source(bill)] + [self.folder / s for s in bill.get("more_pages", [])]
 
     # --- results and decisions -----------------------------------------------
 

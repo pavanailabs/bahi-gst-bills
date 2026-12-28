@@ -10,7 +10,7 @@ from app.review import effective, indian, sentence
 from app.store import Batch, Library
 from app.stub import StubReader
 from app.web import create_app
-from app.worker import PatramReader, Worker, upright
+from app.worker import PatramReader, Worker, load, upright
 from bahi.client import Response
 from bahi.extract.image import turned
 from bahi.schemas import BillResult, Reason
@@ -217,17 +217,34 @@ def test_a_bill_without_a_total_is_not_accepted():
     assert effective(result, decisions).status == "reviewed"
 
 
+def test_photos_named_as_pages_become_one_bill(setup):
+    library, _, client = setup
+    names = ["sharma-p2.png", "a.png", "Sharma-p1.png", "x-p1.png", "x-p3.png", "Scan page 1.png", "Scan page 2.png",
+             "long-p1.png", "long-p2.png", "long-p3.png", "long-p4.png", "y-p1.png", "y-p1.png", "z-p1.pdf", "z-p2.pdf"]
+    batch = library.get(upload(client, names).json["id"])
+    assert [b["filename"] for b in batch.bills] == ["Sharma-p1.png and 1 more"] + [n for n in names if "harma" not in n]
+    first = batch.bills[0]
+    assert [p.name for p in batch.sources(first)] == ["0001.png", "0001-2.png"] and len(load(batch, first)) == 2
+
+
 def test_command_line(tmp_path, capsys):
     folder = tmp_path / "bills"
     folder.mkdir()
     (folder / "a.png").write_bytes(png())
     (folder / "b.png").write_bytes(png())
     out = tmp_path / "batch"
-    assert main(["process", str(folder), "--out", str(out), "--stub"]) == 0
+    assert main(["process", str(folder), "--out", str(out), "--stub", "--data", str(tmp_path / "data")]) == 0
     assert main(["export", str(out)]) == 0
     printed = capsys.readouterr().out
     assert "a.png: nothing to check" in printed and "NOT REVIEWED: b.png" in printed
     assert (out / "export" / "purchase-register-DRAFT.csv").exists()
+
+
+@pytest.mark.parametrize("command", [[], ["process"], ["export"]])
+def test_help_can_be_printed(command, capsys):
+    with pytest.raises(SystemExit) as stop:
+        main([*command, "--help"])
+    assert stop.value.code == 0 and "usage" in capsys.readouterr().out
 
 
 def test_indian_grouping_and_photo_rotation():

@@ -23,8 +23,8 @@ def _parser() -> argparse.ArgumentParser:
     common.add_argument("--endpoint", default="http://127.0.0.1:8077/v1", help="model server (default: %(default)s)")
     common.add_argument("--model-id", help="name of the weights, recorded in results")
     common.add_argument("--stub", action="store_true", help="demo mode: made-up readings, no model")
+    common.add_argument("--data", default=DEFAULT_DATA, help="where batches and the call cache are kept (default: %(default)s)")
     parser = argparse.ArgumentParser(prog="python -m app", parents=[common])
-    parser.add_argument("--data", default=DEFAULT_DATA, help="where batches are kept (default: %(default)s)")
     parser.add_argument("--port", type=int, default=PORT)
     commands = parser.add_subparsers(dest="command")
     process = commands.add_parser("process", help="read every bill in a folder", parents=[_suppressed(common)])
@@ -39,7 +39,7 @@ def _suppressed(common: argparse.ArgumentParser) -> argparse.ArgumentParser:
     """The same options after the subcommand, without overwriting ones given before it."""
     again = argparse.ArgumentParser(add_help=False)
     for action in common._actions:
-        kwargs = {"help": action.help, "default": argparse.SUPPRESS}
+        kwargs = {"help": action.help.replace(" (default: %(default)s)", ""), "default": argparse.SUPPRESS}
         if action.nargs == 0:
             kwargs["action"] = "store_true"
         again.add_argument(*action.option_strings, **kwargs)

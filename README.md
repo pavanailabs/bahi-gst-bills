@@ -8,6 +8,8 @@ Built for the Patram Innovision Hackathon by BharatGen, Track 4 "Built for Bhara
 
 ## Results
 
+**Which weights:** every accuracy figure here comes from a 4-bit build of Patram 1.5, made by a third party and run on an Apple laptop. It is not the official full-precision release. [What lower precision changes](#what-lower-precision-changes) compares it with the 8-bit build and with the official weights on the same test bills.
+
 Every result here is filled in by `uv run python -m docs.fill` from files that the scripts wrote. `TBD` means not filled yet.
 
 <!--n: summary#target/bills-->120<!--/n--> synthetic test bills, read once after prompts, checks and thresholds were frozen. A **silent error** is a field that was accepted and is wrong, as a share of **all** header fields scored, not only the accepted ones.
@@ -89,7 +91,9 @@ Measured on development bills, one request at a time, on <!--n: perf/patram1.5-7
 
 The laptop figure spreads the list price over an assumed number of reading hours. Assumptions, sources and cloud list prices are in [perf/assumptions.json](perf/assumptions.json) and `results/perf/cost.md`.
 
-What lower precision changes:
+### What lower precision changes
+
+The same test bills, prompts and thresholds, on three sets of weights:
 
 <!-- table: quantisation -->
 TBD
@@ -130,6 +134,7 @@ The launch arguments are GPU number, port and model folder.
 - For a quick check first, add `--only target --limit 5`. It writes to `.cache/` and publishes nothing.
 - A live run on test data refuses to start if any frozen file differs from `results/FREEZE.json`. Do not edit prompts, checks or data before it.
 - Your tables go to `results/tables/patram1.5-7b-bf16-vllm-test/`. Ours are not overwritten.
+- The benchmark download is about 975 MB and took us over 20 minutes. On our laptop a target bill took about half a minute with the 4-bit weights.
 - Tesseract is optional. Without it the OCR baseline uses its recorded text.
 - Answers are cached, so a stopped run continues when you run the same command again.
 - If the run is refused because the download changed `benchmarks/labels/`, `git checkout benchmarks/labels` restores the frozen copy.
@@ -164,12 +169,16 @@ uv run python -m bahi.eval --model-id patram1.5-7b-mlx-4bit-rerun --hardware "yo
 
 ```bash
 uv run python -m app --stub                              # demo with made-up readings, no model needed
-uv run python -m app                                     # review screen at http://127.0.0.1:5077
+uv run python -m app                                     # the real thing; needs the model server
 uv run python -m app process <folder> --out <batch>      # read a folder of bill images or PDFs
 uv run python -m app export <batch>                      # write the purchase register (CSV)
 ```
 
-Apart from `--stub`, the model server must be running. The app needs no extras, but if you installed the server above, do not run plain `uv sync` again: it would remove it. The app keeps batches and its call cache in `~/Bahi` unless you pass `--data`.
+Both open the review screen at http://127.0.0.1:5077. Name a batch and add bills to it, for example some from `data/target/test/`. The demo ignores what is on them and shows made-up bills.
+
+One file is one bill. If a bill was photographed in two pictures, end the file names in `-p1` and `-p2`.
+
+Reading needs the model server, except with `--stub`. The app needs no extras, but if you installed the server above, do not run plain `uv sync` again: it would remove it. The app keeps batches and its call cache in `~/Bahi` unless you pass `--data`.
 
 ## How it works
 
@@ -190,7 +199,7 @@ bill (image or PDF)
   accept / review / abstain  ->  review screen  ->  purchase register
 ```
 
-The trust weights are fixed and written down in [bahi/verify/policy.py](bahi/verify/policy.py). Only one threshold per kind of field is fitted, on development bills. A field is accepted when its trust reaches the threshold and no check on it fails (an unusual tax rate only warns). It goes to review when there is a value or a problem to look at. It is left blank (abstain) when there is nothing to propose. Arithmetic can choose which reading to propose, but cannot get it accepted against as many other reads.
+The trust weights are fixed and written down in [bahi/verify/policy.py](bahi/verify/policy.py). Only one threshold per kind of field is fitted, on development bills. A field is accepted when its trust reaches the threshold and no check on it fails (an unusual tax rate only warns). It goes to review when there is a value or a problem to look at. It is left blank (abstain) when there is nothing to propose. If the reads disagree, arithmetic can choose which value to propose. But when as many reads say something else, the field goes to a person, whatever the arithmetic says.
 
 ### Beyond OCR, and around the model's limits
 
@@ -212,7 +221,7 @@ Prompts, their sources and what failed are in [bahi/extract/PROMPTS.md](bahi/ext
 - **Public sets:** CORD receipts, FATURA invoices, a synthetic Indian GST invoice set and its prompt-injection set. See [benchmarks/README.md](benchmarks/README.md).
 - **Five systems:** Bahi; one Patram pass accepting everything; one pass with our checks; Tesseract with rules; the same with our checks.
 - **Freeze before test:** prompts, checks, thresholds, data and scoring are hashed before the test split is read. A later freeze is recorded with its reason and named under the tables. [docs/protocol.md](docs/protocol.md) has the rules, everything that touched evaluation data before the freeze, and what changed after it.
-- **Same answers from the official code:** we compared our local server with the official Transformers code on the full weights ([check](docs/evidence/official-code.md)).
+- **Our server against the official code:** on the full weights, 19 of 21 answers were identical to those of BharatGen's own Transformers code. The other two had the same values in another layout. That is a small check, on three development bills ([details](docs/evidence/official-code.md)).
 
 ## Limits
 
