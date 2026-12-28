@@ -36,15 +36,15 @@ COLLAGE = ["dev-016.jpg", "dev-012.jpg", "dev-032.jpg", "dev-017.jpg", "dev-018.
 SCENES = {
     "problem": (
         "Every month, small accountants across India face a pile of their clients' purchase bills. "
-        "Phone photos, photocopies, faded slips. They type them in, by hand.",
-        "Every month: a pile of purchase bills, typed in by hand"),
+        "Phone photos, photocopies, faded slips. Every one has to go into the purchase register.",
+        "Every month: a pile of purchase bills for the register"),
     "stakes": (
         "This register is matched with GST records before a client claims tax credit. One wrong digit, "
         "and it may not match. India has over one point six crore GST registrations.",
         "One wrong digit puts a client's tax credit in doubt"),
     "gap": (
-        "AI can read a bill in seconds. But when it is wrong, it gives no warning. "
-        "In our test, one plain reading got {gap_say} of the values silently wrong.",
+        "AI can read a bill. But which values are wrong? In our test, one plain reading got {gap_say} of the values wrong, "
+        "and gave no warning.",
         "Reading is not enough: which values are wrong?"),
     "what": (
         "This is Bahi. It reads bills with Patram one point five, BharatGen's open model, on the accountant's "
@@ -79,7 +79,7 @@ SCENES = {
         "so that it is not claimed by mistake.",
         "Not a tax invoice: held for a person"),
     "gstin": (
-        "Here, two readings of a GST number differ. So Bahi asks. Check the page, press Enter, "
+        "Here, the readings of a GST number differ. So Bahi asks. Check the page, press Enter, "
         "and it moves to the next doubt.",
         "Doubtful values: check the page, press Enter"),
     "export": (
@@ -87,15 +87,15 @@ SCENES = {
         "Possible duplicates are flagged, and reviewed bills are marked.",
         "The purchase register and item lines, as CSV files"),
     "how": (
-        "Why trust it? Bahi compares the readings, then tests them. Do the sums add up? Is the GST number valid? "
+        "Why trust it? Bahi compares the readings, then tests them. Do the sums add up? Does the GST number pass its check digit? "
         "Does the tax fit the two states? If there is doubt, it asks.",
         "Accepted only after the readings are compared and checked"),
     # Filled by numbers.py, because what can be claimed depends on the tables.
     "results": ("{results_say}", "{results_caption}"),
     "failures": ("{failures_say}", "{failures_caption}"),
     "close": (
-        "So Bahi gives small accountants less typing, a clear list of what to check, and client papers that stay "
-        "in the office. A thousand pages use about {rupees_say} of electricity. It is open source, and one command "
+        "So Bahi gives small accountants a filled register, a clear list of what to check, and client papers that stay "
+        "in the office. A thousand pages use about {rupees_say} of electricity, plus the laptop. It is open source, and one command "
         "rebuilds every accuracy result. Bahi reads the bills, and shows you where to look.",
-        "Less typing. A clear list to check. Papers that stay in the office."),
+        "A filled register. A clear list to check. Papers that stay in the office."),
 }

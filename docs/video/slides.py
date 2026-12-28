@@ -61,9 +61,9 @@ def problem(bills: list[Path]) -> tuple[str, int]:
     body = (f"<div style='position:absolute;left:110px;top:200px;width:560px'>"
             f"<h1>Month end.<br><span class='blue'>A pile of bills.</span></h1>"
             f"<p style='font-size:40px;margin-top:40px' class='soft'>Photos, photocopies, faded slips, "
-            f"to be typed in by hand.</p></div>{cards}"
+            f"all for the purchase register.</p></div>{cards}"
             f"<p class='small' style='position:absolute;left:110px;bottom:40px;width:520px'>Every bill shown in this video is "
-            f"synthetic. No real business or person.</p>")
+            f"synthetic, from our development set. No real business or person.</p>")
     style = (".card { position: absolute; } .card img { width: 420px; height: 490px; object-fit: cover; "
              "object-position: top; border: 1px solid #c8ccd2; box-shadow: 0 10px 30px rgba(0,0,0,.18); "
              "background: #fff; }")
@@ -224,8 +224,8 @@ def failures(data: dict) -> tuple[str, int]:
 
 
 def close(url: str, demo: str, data: dict) -> tuple[str, int]:
-    gains = [("Less typing", f"{data['rows'][0]['accepted']} of values accepted without a person"),
-             ("A clear list to check", "every doubtful value, with the reason"),
+    gains = [("A filled register", f"{data['rows'][0]['accepted']} of values accepted without a person"),
+             ("A clear list to check", "doubtful values flagged, with the reason"),
              ("Papers stay in the office", "read on the laptop, no internet needed")]
     cards = "".join(f"<div class='box step card' data-step='{n}'><b>{esc(a)}</b><span>{esc(b)}</span></div>"
                     for n, (a, b) in enumerate(gains, 1))
