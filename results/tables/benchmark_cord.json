@@ -1,0 +1,117 @@
+{
+ "title": "cord: reading accuracy on 100 documents",
+ "columns": [
+  "System",
+  "Text read correctly, all fields",
+  "of these, the product keeps no value",
+  "of these, it keeps another value",
+  "Text: taxable_value",
+  "Text: invoice_total"
+ ],
+ "rows": [
+  [
+   "Bahi (Patram + checks)",
+   {
+    "value": 0.9224,
+    "num": 107,
+    "den": 116,
+    "low": 0.8718,
+    "high": 0.9661,
+    "exact": false,
+    "few": null
+   },
+   2,
+   32,
+   {
+    "value": 0.9524,
+    "num": 20,
+    "den": 21,
+    "low": 0.7618,
+    "high": 0.9988,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.9158,
+    "num": 87,
+    "den": 95,
+    "low": 0.8542,
+    "high": 0.9681,
+    "exact": false,
+    "few": null
+   }
+  ],
+  [
+   "Patram, one pass, accept all",
+   {
+    "value": 0.9138,
+    "num": 106,
+    "den": 116,
+    "low": 0.8607,
+    "high": 0.9626,
+    "exact": false,
+    "few": null
+   },
+   7,
+   29,
+   {
+    "value": 0.9048,
+    "num": 19,
+    "den": 21,
+    "low": 0.6962,
+    "high": 0.9883,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.9158,
+    "num": 87,
+    "den": 95,
+    "low": 0.8557,
+    "high": 0.9681,
+    "exact": false,
+    "few": null
+   }
+  ],
+  [
+   "Tesseract + rules, accept all",
+   {
+    "value": 0.2845,
+    "num": 33,
+    "den": 116,
+    "low": 0.2034,
+    "high": 0.374,
+    "exact": false,
+    "few": null
+   },
+   0,
+   11,
+   {
+    "value": 0.1905,
+    "num": 4,
+    "den": 21,
+    "low": 0.0545,
+    "high": 0.4191,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.3053,
+    "num": 29,
+    "den": 95,
+    "low": 0.2105,
+    "high": 0.4021,
+    "exact": false,
+    "few": null
+   }
+  ]
+ ],
+ "notes": [
+  "Text and label are compared in the benchmark's own number format. The product reads amounts as Indian bills print them, so a foreign amount can be read correctly and still give no value, or a wrong one: \"50.000\" is fifty rupees to it. The table of what was accepted judges the value it keeps.",
+  "Labelled values: taxable_value 21, invoice_total 95. Fields without a label are not scored.",
+  "The two \"+ checks\" baselines read the same text. The checks can only pick another of their own readings, or mend a character that a GSTIN cannot hold; the headline has their numbers.",
+  "Source: https://github.com/clovaai/cord (CC BY 4.0). Apply normalise to the prediction's raw text, not its value: the Indian normaliser reads '50.000' as 50. A line's taxable_amount is the printed line price, which may include tax.",
+  "OCR engine: tesseract-5.5.3.",
+  "Prompts, thresholds, test data and scoring are as frozen at commit fd91844a76eb."
+ ]
+}

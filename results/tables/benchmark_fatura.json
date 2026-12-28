@@ -1,0 +1,313 @@
+{
+ "title": "fatura: reading accuracy on 100 documents",
+ "columns": [
+  "System",
+  "Text read correctly, all fields",
+  "of these, the product keeps no value",
+  "of these, it keeps another value",
+  "Text: supplier_name",
+  "Text: supplier_gstin",
+  "Text: invoice_number",
+  "Text: invoice_date",
+  "Text: buyer_name",
+  "Text: buyer_gstin",
+  "Text: taxable_value",
+  "Text: invoice_total",
+  "Text: amount_in_words"
+ ],
+ "rows": [
+  [
+   "Bahi (Patram + checks)",
+   {
+    "value": 0.9411,
+    "num": 479,
+    "den": 509,
+    "low": 0.916,
+    "high": 0.9624,
+    "exact": false,
+    "few": null
+   },
+   77,
+   6,
+   {
+    "value": 0.9062,
+    "num": 58,
+    "den": 64,
+    "low": 0.8254,
+    "high": 0.9701,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.4,
+    "num": 4,
+    "den": 10,
+    "low": 0.1216,
+    "high": 0.7376,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 87,
+    "den": 87,
+    "low": 0.9585,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 96,
+    "den": 96,
+    "low": 0.9623,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.962,
+    "num": 76,
+    "den": 79,
+    "low": 0.893,
+    "high": 0.9921,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.5714,
+    "num": 4,
+    "den": 7,
+    "low": 0.1841,
+    "high": 0.901,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.98,
+    "num": 49,
+    "den": 50,
+    "low": 0.8935,
+    "high": 0.9995,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.974,
+    "num": 75,
+    "den": 77,
+    "low": 0.9093,
+    "high": 0.9968,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.7692,
+    "num": 30,
+    "den": 39,
+    "low": 0.6286,
+    "high": 0.8889,
+    "exact": false,
+    "few": null
+   }
+  ],
+  [
+   "Patram, one pass, accept all",
+   {
+    "value": 0.9607,
+    "num": 489,
+    "den": 509,
+    "low": 0.9389,
+    "high": 0.9784,
+    "exact": false,
+    "few": null
+   },
+   123,
+   0,
+   {
+    "value": 0.9844,
+    "num": 63,
+    "den": 64,
+    "low": 0.916,
+    "high": 0.9996,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.7,
+    "num": 7,
+    "den": 10,
+    "low": 0.3475,
+    "high": 0.9333,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.9885,
+    "num": 86,
+    "den": 87,
+    "low": 0.9376,
+    "high": 0.9997,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.9896,
+    "num": 95,
+    "den": 96,
+    "low": 0.9433,
+    "high": 0.9997,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.9747,
+    "num": 77,
+    "den": 79,
+    "low": 0.9115,
+    "high": 0.9969,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.7143,
+    "num": 5,
+    "den": 7,
+    "low": 0.2904,
+    "high": 0.9633,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.98,
+    "num": 49,
+    "den": 50,
+    "low": 0.8935,
+    "high": 0.9995,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 77,
+    "den": 77,
+    "low": 0.9532,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.7692,
+    "num": 30,
+    "den": 39,
+    "low": 0.6286,
+    "high": 0.8889,
+    "exact": false,
+    "few": null
+   }
+  ],
+  [
+   "Tesseract + rules, accept all",
+   {
+    "value": 0.666,
+    "num": 339,
+    "den": 509,
+    "low": 0.6285,
+    "high": 0.7052,
+    "exact": false,
+    "few": null
+   },
+   17,
+   0,
+   {
+    "value": 0.7344,
+    "num": 47,
+    "den": 64,
+    "low": 0.62,
+    "high": 0.8406,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.2,
+    "num": 2,
+    "den": 10,
+    "low": 0.0252,
+    "high": 0.5561,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.7011,
+    "num": 61,
+    "den": 87,
+    "low": 0.6,
+    "high": 0.7976,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9896,
+    "num": 95,
+    "den": 96,
+    "low": 0.9433,
+    "high": 0.9997,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.5823,
+    "num": 46,
+    "den": 79,
+    "low": 0.475,
+    "high": 0.6842,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 7,
+    "low": 0.0,
+    "high": 0.4096,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 50,
+    "low": 0.0,
+    "high": 0.0711,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.9221,
+    "num": 71,
+    "den": 77,
+    "low": 0.855,
+    "high": 0.9753,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.4359,
+    "num": 17,
+    "den": 39,
+    "low": 0.282,
+    "high": 0.5938,
+    "exact": false,
+    "few": null
+   }
+  ]
+ ],
+ "notes": [
+  "Text and label are compared in the benchmark's own number format. The product reads amounts as Indian bills print them, so a foreign amount can be read correctly and still give no value, or a wrong one: \"50.000\" is fifty rupees to it. The table of what was accepted judges the value it keeps.",
+  "Labelled values: supplier_name 64, supplier_gstin 10, invoice_number 87, invoice_date 96, buyer_name 79, buyer_gstin 7, taxable_value 50, invoice_total 77, amount_in_words 39. Fields without a label are not scored.",
+  "The two \"+ checks\" baselines read the same text. The checks can only pick another of their own readings, or mend a character that a GSTIN cannot hold; the headline has their numbers.",
+  "Source: https://zenodo.org/records/10371464 (CC BY 4.0). Apply normalise to the prediction's raw text, not its value. Synthetic, templated, not Indian GST; replaces SROIE, whose licence we could not confirm from the organisers. Use it for reading accuracy only: its printed amounts mostly do not add up, so checks should flag many pages.",
+  "OCR engine: tesseract-5.5.3.",
+  "Prompts, thresholds, test data and scoring are as frozen at commit fd91844a76eb."
+ ]
+}

@@ -1,0 +1,260 @@
+{
+ "title": "fatura: what was accepted",
+ "columns": [
+  "System",
+  "What",
+  "n",
+  "Accepted",
+  "Accuracy among accepted",
+  "Silent errors",
+  "of which wrong value",
+  "of which accepted blank",
+  "Sent to review",
+  "Abstained"
+ ],
+ "rows": [
+  [
+   "Bahi (Patram + checks)",
+   "printed fields",
+   509,
+   {
+    "value": 0.4676,
+    "num": 238,
+    "den": 509,
+    "low": 0.4332,
+    "high": 0.503,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 238,
+    "den": 238,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 98,
+     "low": 0.0,
+     "high": 0.0369
+    }
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 509,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": false,
+     "bills": 0,
+     "of": 100,
+     "low": 0.0,
+     "high": 0.0362
+    }
+   },
+   "0 of 509",
+   "0 of 509",
+   {
+    "value": 0.3497,
+    "num": 178,
+    "den": 509,
+    "low": 0.3185,
+    "high": 0.3809,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.1827,
+    "num": 93,
+    "den": 509,
+    "low": 0.151,
+    "high": 0.2137,
+    "exact": false,
+    "few": null
+   }
+  ],
+  [
+   "Patram, one pass, accept all",
+   "printed fields",
+   509,
+   "74.1%",
+   {
+    "value": 0.9708,
+    "num": 366,
+    "den": 377,
+    "low": 0.9506,
+    "high": 0.9888,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.0216,
+    "num": 11,
+    "den": 509,
+    "low": 0.0082,
+    "high": 0.0369,
+    "exact": false,
+    "few": null
+   },
+   "7 of 509",
+   "4 of 509",
+   "0.0%",
+   "25.9%"
+  ],
+  [
+   "Patram, one pass + our checks",
+   "printed fields",
+   509,
+   {
+    "value": 0.2043,
+    "num": 104,
+    "den": 509,
+    "low": 0.1807,
+    "high": 0.2284,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 104,
+    "den": 104,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 76,
+     "low": 0.0,
+     "high": 0.0474
+    }
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 509,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": false,
+     "bills": 0,
+     "of": 100,
+     "low": 0.0,
+     "high": 0.0362
+    }
+   },
+   "0 of 509",
+   "0 of 509",
+   {
+    "value": 0.5285,
+    "num": 269,
+    "den": 509,
+    "low": 0.4905,
+    "high": 0.5676,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.2672,
+    "num": 136,
+    "den": 509,
+    "low": 0.2309,
+    "high": 0.2996,
+    "exact": false,
+    "few": null
+   }
+  ],
+  [
+   "Tesseract + rules, accept all",
+   "printed fields",
+   509,
+   "92.3%",
+   {
+    "value": 0.6851,
+    "num": 322,
+    "den": 470,
+    "low": 0.646,
+    "high": 0.7238,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.2908,
+    "num": 148,
+    "den": 509,
+    "low": 0.2545,
+    "high": 0.3276,
+    "exact": false,
+    "few": null
+   },
+   "43 of 509",
+   "105 of 509",
+   "0.0%",
+   "7.7%"
+  ],
+  [
+   "Tesseract + rules + our checks",
+   "printed fields",
+   509,
+   {
+    "value": 0.4401,
+    "num": 224,
+    "den": 509,
+    "low": 0.4071,
+    "high": 0.4721,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9018,
+    "num": 202,
+    "den": 224,
+    "low": 0.8609,
+    "high": 0.9391,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.0432,
+    "num": 22,
+    "den": 509,
+    "low": 0.0267,
+    "high": 0.0614,
+    "exact": false,
+    "few": null
+   },
+   "22 of 509",
+   "0 of 509",
+   {
+    "value": 0.279,
+    "num": 142,
+    "den": 509,
+    "low": 0.2551,
+    "high": 0.305,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.2809,
+    "num": 143,
+    "den": 509,
+    "low": 0.2515,
+    "high": 0.3109,
+    "exact": false,
+    "few": null
+   }
+  ]
+ ],
+ "notes": [
+  "Silent error: accepted and wrong, over everything in the row's scope. \"All header fields\" adds fields the page does not carry and fields that are covered. An item table is accepted as a whole; one missing, extra or wrong line makes it wrong.",
+  "Right or wrong here is about the value the product keeps, not the text it read.",
+  "Each system with checks uses thresholds fitted on its own development output (60 bills, target 0.5% silent errors).",
+  "Apply normalise to the prediction's raw text, not its value. Synthetic, templated, not Indian GST; replaces SROIE, whose licence we could not confirm from the organisers. Use it for reading accuracy only: its printed amounts mostly do not add up, so checks should flag many pages.",
+  "Prompts, thresholds, test data and scoring are as frozen at commit fd91844a76eb."
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "title": "fatura: Bahi against each baseline",
+ "columns": [
+  "Measure",
+  "against Patram, one pass",
+  "against Patram, one pass + checks",
+  "against OCR rules",
+  "against OCR rules + checks"
+ ],
+ "rows": [
+  [
+   "Fields read correctly (present)",
+   {
+    "value": -0.0196,
+    "low": -0.0383,
+    "high": -0.0019,
+    "differing": 21,
+    "bills": 100,
+    "events": true
+   },
+   {
+    "value": -0.0196,
+    "low": -0.0383,
+    "high": -0.0019,
+    "differing": 21,
+    "bills": 100,
+    "events": true
+   },
+   {
+    "value": 0.275,
+    "low": 0.2335,
+    "high": 0.3136,
+    "differing": 87,
+    "bills": 100,
+    "events": true
+   },
+   {
+    "value": 0.275,
+    "low": 0.2337,
+    "high": 0.3143,
+    "differing": 86,
+    "bills": 100,
+    "events": true
+   }
+  ],
+  [
+   "Bills with every critical field correct",
+   {
+    "value": -0.03,
+    "low": -0.09,
+    "high": 0.03,
+    "differing": 9,
+    "bills": 100,
+    "events": true
+   },
+   {
+    "value": -0.03,
+    "low": -0.09,
+    "high": 0.03,
+    "differing": 9,
+    "bills": 100,
+    "events": true
+   },
+   {
+    "value": 0.6,
+    "low": 0.5,
+    "high": 0.6902,
+    "differing": 62,
+    "bills": 100,
+    "events": true
+   },
+   {
+    "value": 0.6,
+    "low": 0.5,
+    "high": 0.6902,
+    "differing": 62,
+    "bills": 100,
+    "events": true
+   }
+  ],
+  [
+   "Fields accepted (present)",
+   {
+    "value": -0.2731,
+    "low": -0.3128,
+    "high": -0.2344,
+    "differing": 80,
+    "bills": 100,
+    "events": true
+   },
+   {
+    "value": 0.2633,
+    "low": 0.2294,
+    "high": 0.2967,
+    "differing": 86,
+    "bills": 100,
+    "events": true
+   },
+   {
+    "value": -0.4558,
+    "low": -0.4828,
+    "high": -0.4286,
+    "differing": 100,
+    "bills": 100,
+    "events": true
+   },
+   {
+    "value": 0.0275,
+    "low": -0.0121,
+    "high": 0.0694,
+    "differing": 63,
+    "bills": 100,
+    "events": true
+   }
+  ],
+  [
+   "Silent errors (header fields)",
+   {
+    "value": -0.0216,
+    "low": -0.0369,
+    "high": -0.0082,
+    "differing": 9,
+    "bills": 100,
+    "events": true
+   },
+   {
+    "value": 0.0,
+    "low": null,
+    "high": null,
+    "differing": 0,
+    "bills": 100,
+    "events": false
+   },
+   {
+    "value": -0.2908,
+    "low": -0.3276,
+    "high": -0.2545,
+    "differing": 82,
+    "bills": 100,
+    "events": true
+   },
+   {
+    "value": -0.0432,
+    "low": -0.0614,
+    "high": -0.0267,
+    "differing": 20,
+    "bills": 100,
+    "events": true
+   }
+  ]
+ ],
+ "notes": [
+  "Bahi minus the other system on the same bills, paired bootstrap over bills. Above zero favours Bahi, except in the rows about errors, where below zero does.",
+  "\"Includes zero\" means that a difference is not shown. When fewer than 6 bills differ no interval is given, because so few cannot show a difference at 95%.",
+  "Prompts, thresholds, test data and scoring are as frozen at commit fd91844a76eb."
+ ]
+}

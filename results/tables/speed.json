@@ -65,6 +65,114 @@
    "none, it ran beside the evaluation"
   ],
   [
+   "cord",
+   "patram",
+   "bill",
+   100,
+   14.0872,
+   31.8536,
+   "Apple M5 Pro, 64 GB"
+  ],
+  [
+   "cord",
+   "patram",
+   "p1",
+   100,
+   7.2088,
+   14.1826,
+   "Apple M5 Pro, 64 GB"
+  ],
+  [
+   "cord",
+   "patram",
+   "p2",
+   100,
+   3.2405,
+   6.0905,
+   "Apple M5 Pro, 64 GB"
+  ],
+  [
+   "cord",
+   "patram",
+   "p3",
+   76,
+   5.0336,
+   14.658,
+   "Apple M5 Pro, 64 GB"
+  ],
+  [
+   "cord",
+   "ocr",
+   "bill",
+   100,
+   1.4065,
+   3.1798,
+   "none, it ran beside the evaluation"
+  ],
+  [
+   "cord",
+   "ocr",
+   "p1",
+   100,
+   1.4065,
+   3.1798,
+   "none, it ran beside the evaluation"
+  ],
+  [
+   "fatura",
+   "patram",
+   "bill",
+   100,
+   21.3061,
+   28.8449,
+   "Apple M5 Pro, 64 GB"
+  ],
+  [
+   "fatura",
+   "patram",
+   "p1",
+   100,
+   4.4276,
+   4.6846,
+   "Apple M5 Pro, 64 GB"
+  ],
+  [
+   "fatura",
+   "patram",
+   "p2",
+   100,
+   9.185,
+   10.4004,
+   "Apple M5 Pro, 64 GB"
+  ],
+  [
+   "fatura",
+   "patram",
+   "p3",
+   95,
+   7.4708,
+   14.1382,
+   "Apple M5 Pro, 64 GB"
+  ],
+  [
+   "fatura",
+   "ocr",
+   "bill",
+   100,
+   1.224,
+   1.5821,
+   "none, it ran beside the evaluation"
+  ],
+  [
+   "fatura",
+   "ocr",
+   "p1",
+   100,
+   1.224,
+   1.5821,
+   "none, it ran beside the evaluation"
+  ],
+  [
    "indian_gst",
    "patram",
    "bill",

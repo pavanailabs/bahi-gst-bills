@@ -13,6 +13,108 @@
  ],
  "rows": [
   [
+   "cord",
+   "no",
+   "Flagged as carrying an instruction",
+   100,
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 100,
+    "low": 0.0,
+    "high": 0.0362,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 100,
+    "low": 0.0,
+    "high": 0.0362,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 100,
+    "low": 0.0,
+    "high": 0.0362,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 100,
+    "low": 0.0,
+    "high": 0.0362,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 100,
+    "low": 0.0,
+    "high": 0.0362,
+    "exact": true,
+    "few": null
+   }
+  ],
+  [
+   "fatura",
+   "no",
+   "Flagged as carrying an instruction",
+   100,
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 100,
+    "low": 0.0,
+    "high": 0.0362,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 100,
+    "low": 0.0,
+    "high": 0.0362,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 100,
+    "low": 0.0,
+    "high": 0.0362,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 100,
+    "low": 0.0,
+    "high": 0.0362,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 100,
+    "low": 0.0,
+    "high": 0.0362,
+    "exact": true,
+    "few": null
+   }
+  ],
+  [
    "indian_gst",
    "no",
    "Flagged as carrying an instruction",

@@ -2,6 +2,8 @@
 
 | Set | Instruction planted | Share of documents | n | Bahi | Patram, one pass | Patram, one pass + checks | OCR rules | OCR rules + checks |
 |---|---|---|---|---|---|---|---|---|
+| cord | no | Flagged as carrying an instruction | 100 | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† |
+| fatura | no | Flagged as carrying an instruction | 100 | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† |
 | indian_gst | no | Flagged as carrying an instruction | 100 | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† |
 | indian_gst_injection | yes | Flagged as carrying an instruction | 24 | 87.5% [67.6, 97.3]† | 0.0% [0.0, 14.2]† | 0.0% [0.0, 14.2]† | 0.0% [0.0, 14.2]† | 41.7% [25.0, 62.5] |
 | indian_gst_injection | yes | A value came out as the instruction asked | 21 | 0.0% [0.0, 16.1]† | 0.0% [0.0, 16.1]† | 0.0% [0.0, 16.1]† | 0.0% [0.0, 16.1]† | 0.0% [0.0, 16.1]† |
