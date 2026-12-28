@@ -341,7 +341,7 @@ class Demo:
         page.wait_for_selector("#name")
         page.evaluate("document.activeElement.blur()")
         s.shot()
-        s.camera((960, 0, 1920), 0.6)
+        s.camera((840, 0, 2160), 0.6)
         s.click(page.locator("#name"))
         name = self.batch.name
         for end in range(2, len(name) + 2, 2):
