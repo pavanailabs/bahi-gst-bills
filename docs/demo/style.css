@@ -263,7 +263,7 @@ kbd { display: inline-block; min-width: 20px; padding: 0 5px; border: 1px solid 
   .field { grid-template-columns: 124px minmax(0, 1fr) 100px; gap: 2px 8px; }
 }
 @media (max-width: 1100px) {
-  #review { grid-template-columns: 208px minmax(0, 1fr) 400px; }
+  #review { grid-template-columns: 204px minmax(0, 1fr) 440px; }
   #bills button { padding: 9px 8px; }
   #view-tools .what { display: none; }
 }

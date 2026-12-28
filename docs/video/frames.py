@@ -16,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 FPS = 30
 W, H, CONTENT_H = 1920, 1080, 960
-BLUE = (31, 78, 156)
+BLUE = (35, 70, 160)
 
 
 @dataclass(frozen=True)

@@ -553,7 +553,8 @@ class Demo:
                 s.flash(0.07)
             s.camera((1440, 0, 2400), 0.6)
             s.hold(1.5)
-            s.camera((0, 0, 2400), 0.6)
+        else:
+            s.camera((1440, 0, 2400), 0.6)
         button = page.locator("#get-register")
 
         def download():
