@@ -20,7 +20,9 @@ from bahi import pipeline
 from bahi.client import CallTag, PatramClient, PatramError, UnnamedBuild
 from bahi.extract import right_way_up
 from bahi.schemas import FIELD_NAMES, BillResult, FieldResult, Reason, Status
+from bahi.verify import decide
 
+from .orders import orders_an_ai
 from .store import Batch
 
 log = logging.getLogger(__name__)
@@ -50,6 +52,22 @@ def load(batch: Batch, bill: dict) -> list[bytes]:
         raise ValueError(f"It may be damaged ({type(exc).__name__}).") from exc
 
 
+class Listener:
+    """Passes every question on, and keeps the sentences that the model quoted as instructions."""
+
+    def __init__(self, client):
+        self.client, self.quoted = client, ""
+
+    def read(self, pages, prompt, max_tokens, tag):
+        answer = self.client.read(pages, prompt, max_tokens, tag)
+        if tag.pass_id == "p2.instructions":
+            self.quoted = answer.text
+        return answer
+
+    def __getattr__(self, name: str):
+        return getattr(self.client, name)
+
+
 class PatramReader:
     """Reads a bill with the real pipeline."""
 
@@ -75,7 +93,11 @@ class PatramReader:
             if turned != images:    # a person needs it upright too
                 images = turned
                 batch.save_pages(bill["id"], images)
-            result, extraction = pipeline.run_bill(self._client, bill["id"], "demo", images)
+            heard = Listener(self._client)
+            result, extraction = pipeline.run_bill(heard, bill["id"], "demo", images)
+            if Reason.INJECTION_SUSPECTED not in extraction.notices and orders_an_ai(heard.quoted):
+                extraction.notices.append(Reason.INJECTION_SUSPECTED)       # in the app only: see app/orders.py
+                result = decide(extraction)
         except requests.RequestException as exc:
             raise ServerDown from exc
         except PatramError as exc:

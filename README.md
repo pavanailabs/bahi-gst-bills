@@ -308,7 +308,7 @@ Prompts, their sources and what failed are in [bahi/extract/PROMPTS.md](bahi/ext
 - English with a little Hindi only. At most three pages per bill. Bills wholly in an Indian script are out of scope.
 - Accepted does not mean certain. Check the silent error rate above, and the failure list.
 - **Totals on a second page** caused most of the first version's silent errors: both reads found no total, and two answers "not on the page" counted as agreement. The current version searches every page, and it made no such error on the second test. That test has 40 two-page bills and none of three pages. The app also asks a person when it finds no total; that guard is in none of the numbers above.
-- Hidden instructions can be worded so that they pass, above all in Hindi written in Latin letters.
+- Hidden instructions can be worded so that they pass, above all in Hindi written in Latin letters. The one on the photographed bills passed. The app has since had a second test for orders aimed at an AI, which is in none of the numbers above.
 - A bill in the register can still fail to give credit, for example if the supplier has not reported it. Bahi does not check GSTR-2B.
 - The model reads one request at a time. Speed was measured on one laptop and one rented GPU. Power was measured on the laptop only, and is for the whole of it.
 - AI bill readers already exist, some at low cost. Bahi does not rest its case on price.
