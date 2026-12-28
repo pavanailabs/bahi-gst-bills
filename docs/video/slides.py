@@ -70,6 +70,49 @@ def problem(bills: list[Path]) -> tuple[str, int]:
     return page(body, style), len(bills)
 
 
+def stakes(typed: str, filed: str, registrations: str) -> tuple[str, int]:
+    """One wrong character between the register and GSTR-2B. Both numbers are made up."""
+    def number(text: str) -> str:
+        return "".join(f"<i class='{'' if a == b else 'bad'}'>{esc(a)}</i>" for a, b in zip(text, typed if text is filed else filed))
+
+    body = f"""
+<h1>One wrong digit is enough</h1>
+<div class="grid step" data-step="1"><span>Typed into the register</span><b>{number(typed)}</b></div>
+<div class="grid step" data-step="2"><span>In the GST records (GSTR-2B)</span><b>{number(filed)}</b></div>
+<div class="step box check" data-step="3" style="display:inline-block;padding:26px 48px;margin-top:44px;font-size:52px;font-weight:700">
+  &#10007; No match: the client's tax credit is in doubt</div>
+<p class="step" data-step="4" style="margin-top:70px;font-size:46px"><b class="blue" style="font-size:76px">{esc(registrations)}</b>
+  &nbsp;active GST registrations in India</p>
+<p class="small" style="position:absolute;left:110px;bottom:34px">Made-up GST numbers. Registrations: GSTN, 30 June 2026.</p>"""
+    style = (".grid { display: grid; grid-template-columns: 640px 1fr; align-items: center; margin-top: 48px; font-size: 42px; } "
+             ".grid b { font: 600 74px ui-monospace, Menlo, monospace; letter-spacing: 4px; } i { font-style: normal; } "
+             ".bad { color: #fff; background: #b3261e; border-radius: 8px; }")
+    return page(body, style), 4
+
+
+def gap(data: dict) -> tuple[str, int]:
+    rows = [("Supplier", "Ganga Hardware"), ("Invoice no.", "KT/038"), ("Taxable value", "18,400.00"), ("Total", "21,172.00")]
+    wrong = 3                     # 18,400 with 18% tax is 21,712: two digits are swapped
+    lines = "".join(
+        f"<div class='row'><span>{esc(a)}</span><b>{esc(b)}</b><em>looks fine</em>"
+        + ("<u class='step' data-step='2'>should be 21,712.00</u>" if n == wrong else "") + "</div>"
+        for n, (a, b) in enumerate(rows))
+    body = f"""
+<h1>AI reads fast.<br>It does not say when it is wrong.</h1>
+<div class="box step" data-step="1" style="position:absolute;left:110px;top:330px;width:980px;padding:30px 44px">{lines}</div>
+<div class="step" data-step="3" style="position:absolute;left:1180px;top:330px;width:640px">
+  <div style="font-size:190px;font-weight:800;color:#b3261e;line-height:1">{esc(data['gap_show'])}</div>
+  <p style="font-size:44px;margin-top:20px">of values wrong with no warning,<br>when one plain reading is trusted</p>
+  <p class="small" style="margin-top:28px">Patram 1.5, one pass, everything accepted. {esc(data['what'])}.</p></div>
+<p class="small" style="position:absolute;left:110px;bottom:34px">The bill on the left is an illustration.</p>"""
+    style = (".row { display: grid; grid-template-columns: 270px 330px 1fr; font-size: 42px; padding: 22px 0; "
+             "border-bottom: 2px solid #e4e7ea; position: relative; align-items: center; } .row:last-child { border: 0; } "
+             ".row span { color: #5b6169; } .row em { font-style: normal; color: #1d6b3a; font-size: 34px; } "
+             ".row u { position: absolute; left: 600px; right: 0; background: #fbe9e7; color: #b3261e; text-decoration: none; "
+             "font-weight: 700; font-size: 34px; padding: 10px 16px; border-radius: 8px; }")
+    return page(body, style), 3
+
+
 def what() -> tuple[str, int]:
     body = """
 <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:60px">
@@ -98,11 +141,12 @@ def how(bill: Path, name: str) -> tuple[str, int]:
   <div class="box read step" data-step="3"><b>3. Again, if they differ</b><span>a closer slice</span></div>
 </div>
 <div class="arrow step" data-step="4" style="left:1090px;top:385px">&#8594;</div>
-<div class="box step" data-step="4" style="position:absolute;left:1165px;top:310px;width:300px;height:220px;
-  padding:34px 24px;text-align:center;border-color:#1f4e9c;font-size:42px;font-weight:700;color:#1f4e9c">
-  GST rules<br>and<br>arithmetic</div>
-<div class="arrow step" data-step="5" style="left:1488px;top:385px">&#8594;</div>
-<div style="position:absolute;left:1560px;top:225px;width:250px;font-size:42px;font-weight:700;text-align:center">
+<div class="box step" data-step="4" style="position:absolute;left:1165px;top:190px;width:330px;height:460px;
+  padding:26px 26px;border-color:#1f4e9c">
+  <b class="blue" style="font-size:38px">Then tested</b>
+  <ul><li>Readings agree?</li><li>Sums add up?</li><li>GST number valid?</li><li>Right tax for the states?</li><li>Amount in words?</li></ul></div>
+<div class="arrow step" data-step="5" style="left:1512px;top:385px">&#8594;</div>
+<div style="position:absolute;left:1590px;top:225px;width:225px;font-size:40px;font-weight:700;text-align:center">
   <div class="box ok step out" data-step="5">Accept</div>
   <div class="box check step out" data-step="5">Review</div>
   <div class="box none step out" data-step="5">Abstain</div>
@@ -115,7 +159,8 @@ def how(bill: Path, name: str) -> tuple[str, int]:
 </div>"""
     style = (".read { padding: 24px 30px; margin-bottom: 26px; } .read b { display: block; font-size: 38px; } "
              ".read span { font-size: 29px; color: #5b6169; } .out { padding: 26px 0; margin-bottom: 26px; } "
-             ".arrow { position: absolute; font-size: 70px; color: #1f4e9c; }")
+             ".arrow { position: absolute; font-size: 70px; color: #1f4e9c; } "
+             "ul { list-style: none; margin-top: 18px; } li { font-size: 31px; padding: 14px 0; border-top: 2px solid #e4e7ea; }")
     return page(body, style), 6
 
 
@@ -127,40 +172,32 @@ def draft_note(data: dict) -> str:
 
 
 def results(data: dict) -> tuple[str, int]:
-    rows = data["rows"]
-    top = max(float(r["silent"].rstrip("%")) for r in rows) or 1.0
-    bars = ""
-    for i, r in enumerate(rows):
-        value = float(r["silent"].rstrip("%"))
-        colour = "#1f4e9c" if i == 0 else "#9aa0a8"
-        bars += (f"<div class='step' data-step='{i + 1}' style='display:grid;grid-template-columns:480px 1fr;"
-                 f"align-items:center;margin-bottom:12px;font-size:42px'>"
-                 f"<div style='font-weight:{700 if i == 0 else 400}'>{esc(r['label'])}</div>"
-                 f"<div style='display:flex;align-items:center;gap:20px'><div style='height:54px;border-radius:6px;"
-                 f"background:{colour};width:{max(6, 1050 * value / top):.0f}px'></div><b>{esc(r['silent'])}</b></div>"
-                 f"</div>")
-    table = "".join(
-        f"<tr style='font-weight:{700 if i == 0 else 400}'><td>{esc(r['label'])}</td><td>{esc(r['accepted'])}</td>"
-        f"<td>{esc(r['alone'])}</td><td>{esc(r['alone_wrong'])}</td><td>{esc(r['items'])}</td></tr>" for i, r in enumerate(rows))
-    bench = data["benchmark"]
+    rows, bench = data["rows"], data["benchmark"]
+    measures = [("Bills with every key field right", "critical", "higher is better"),
+                ("Values wrong with no warning", "silent", "lower is better")]
     if bench:
-        line = (f"{esc(bench['label'][0].upper() + bench['label'][1:])}, {esc(bench['documents'])} documents. Fields read "
-                f"correctly: Bahi {esc(bench['bahi'])}, one pass {esc(bench['single'])}. Wrong without a flag: "
-                f"{esc(bench['silent'])} against {esc(bench['silent_single'])}.")
-    else:
-        line = "Public benchmark results: not run yet."
+        measures.append((f"The same, on {bench['documents']} public Indian GST invoices" if bench["name"] == "indian_gst"
+                         else f"The same, on {bench['documents']} {bench['label']}", "public", "lower is better"))
+    measures.append(("Values accepted without a person", "accepted", "higher is better"))
+    order = [rows[1], rows[0], rows[2], rows[3]]        # one plain pass first, as it is spoken
+    head = "".join(f"<th class='{'us' if r is rows[0] else ''}'>{esc(r['label'])}</th>" for r in order)
+    lines = "".join(
+        f"<tr class='step' data-step='{n}'><td>{esc(name)}<small>{esc(note)}</small></td>"
+        + "".join(f"<td class='{'us' if r is rows[0] else ''}'>{esc(r[key])}</td>" for r in order) + "</tr>"
+        for n, (name, key, note) in enumerate(measures, 1))
     body = f"""{draft_note(data)}
-<style>body {{ padding-top: 40px; }}</style>
-<h2>Wrong values that got through without a flag</h2>
-<p class="small" style="margin:8px 0 20px;font-size:34px">Share of all header fields. Lower is better. {esc(data['what'])}.</p>
-{bars}
-<table class="step" data-step="5"><tr class="head"><td></td><td>Fields accepted</td><td>Bills cleared alone</td><td>of these, with an error</td><td>Item lines right (F1)</td></tr>
-{table}</table>
-<p class="step" data-step="6" style="font-size:30px;margin-top:16px;line-height:1.3">{data['same_coverage']}</p>
-<p class="step" data-step="6" style="font-size:30px;margin-top:8px;line-height:1.3">{line}</p>"""
-    style = ("table { border-collapse: collapse; font-size: 38px; margin-top: 8px; width: 1700px; } "
-             "td { padding: 5px 18px; border-bottom: 2px solid #d9dce0; } .head td { color: #5b6169; font-size: 32px; }")
-    return page(body, style), 6
+<h2>Tested once, after everything was frozen</h2>
+<p class="small" style="margin-top:10px;font-size:32px">{esc(data['what'])}, all synthetic. Patram 1.5, 4-bit, on a laptop.</p>
+<table><tr><th></th>{head}</tr>{lines}</table>
+<p class="step" data-step="{len(measures)}" style="font-size:31px;margin-top:26px;line-height:1.35">Our checks on a single pass let
+{data['checked_silent']} through, but send {data['checked_clean']} of the clean bills to a person. {data['same_coverage']}</p>"""
+    style = ("body { padding-top: 48px; } table { border-collapse: collapse; margin-top: 26px; width: 1700px; table-layout: fixed; } "
+             "th { font-size: 33px; padding: 14px 10px; width: 262px; vertical-align: bottom; } th:first-child { width: auto; } "
+             "td { font-size: 52px; font-weight: 600; text-align: center; padding: 17px 10px; border-top: 2px solid #d9dce0; } "
+             "td:first-child { text-align: left; font-size: 37px; font-weight: 500; padding-left: 0; } "
+             "td small { display: block; font-size: 26px; color: #5b6169; font-weight: 400; } "
+             ".us { background: #e8f0fb; color: #1f4e9c; font-weight: 800; }")
+    return page(body, style), len(measures)
 
 
 def failures(data: dict) -> tuple[str, int]:
@@ -186,16 +223,25 @@ def failures(data: dict) -> tuple[str, int]:
                 f"<div style='margin-top:{gap}px'>{cards}</div>"), len(items)
 
 
-def close(url: str) -> tuple[str, int]:
+def close(url: str, demo: str, data: dict) -> tuple[str, int]:
+    gains = [("Less typing", f"{data['rows'][0]['accepted']} of values accepted without a person"),
+             ("A clear list to check", "every doubtful value, with the reason"),
+             ("Papers stay in the office", "read on the laptop, no internet needed")]
+    cards = "".join(f"<div class='box step card' data-step='{n}'><b>{esc(a)}</b><span>{esc(b)}</span></div>"
+                    for n, (a, b) in enumerate(gains, 1))
     body = f"""
-<div style="padding-top:110px;text-align:center">
-  <h1>Rebuild every accuracy figure</h1>
-  <div class="step" data-step="1" style="display:inline-block;margin-top:80px;padding:44px 70px;border-radius:18px;
-    background:#1c1f23;color:#fff;font:600 58px ui-monospace,Menlo,monospace">uv run python -m bahi.eval --replay</div>
-  <p class="step soft" data-step="2" style="font-size:42px;margin-top:50px">From the recorded model outputs. No GPU needed.</p>
-  <p class="blue" style="font-size:52px;font-weight:700;margin-top:90px">{esc(url)}</p>
-</div>"""
-    return page(body), 2
+<h1><span class="blue">Bahi</span> reads the bills,<br>and shows you where to look</h1>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:50px">{cards}</div>
+<div class="step" data-step="4" style="margin-top:42px;font-size:38px">1,000 pages: about <b>&#8377;{data['rupees']:.0f}</b> of electricity on this laptop.
+  <span class="soft">The laptop is the real cost.</span></div>
+<div class="step" data-step="5" style="margin-top:34px;display:flex;align-items:center;gap:34px;font-size:36px"><b>Open source</b>
+  <span style="padding:18px 32px;border-radius:12px;background:#1c1f23;color:#fff;font:600 36px ui-monospace,Menlo,monospace">uv run python -m bahi.eval --replay</span>
+  <span class="soft">rebuilds every accuracy result</span></div>
+<p class="blue step" data-step="6" style="font-size:46px;font-weight:700;margin-top:48px">{esc(url)}</p>
+<p class="step" data-step="6" style="font-size:36px;margin-top:10px">Try the review screen: {esc(demo)}</p>"""
+    style = ("body { padding-top: 56px; } .card { padding: 32px 34px; border-color: #1f4e9c; } .card b { display: block; font-size: 46px; color: #1f4e9c; } "
+             ".card span { display: block; font-size: 31px; color: #5b6169; margin-top: 10px; }")
+    return page(body, style), 6
 
 
 def band(caption: str, left: str, right: str) -> str:

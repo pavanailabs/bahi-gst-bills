@@ -16,7 +16,9 @@ import statistics
 import subprocess
 from pathlib import Path
 
-from . import appdemo, audio, footage, numbers, slides, storyboard
+from bahi.gstin import check_char
+
+from . import appdemo, audio, eleven, footage, numbers, slides, storyboard
 from .frames import CONTENT_H, FPS, W, Pic, encode, hold, move, stretch
 
 HERE = Path(__file__).resolve().parent
@@ -25,6 +27,7 @@ BUILD = HERE / "build"
 LEAD, TAIL = 0.3, 0.4            # silence around each scene's narration, seconds
 LIMIT = 178.0
 APP_SCENES = ("start", "reading", "accepted", "total", "injection", "gstin", "export")
+ORDER = ("problem", "stakes", "gap", "what", *APP_SCENES, "how", "results", "failures", "close")
 
 
 def arguments() -> argparse.Namespace:
@@ -33,6 +36,7 @@ def arguments() -> argparse.Namespace:
     p.add_argument("--app-data", type=Path, required=True, help="Bahi data folder holding a batch that was read")
     p.add_argument("--batch", help="batch folder name, if there are several (default: the newest)")
     p.add_argument("--live", type=Path, help="footage of a live read: an mp4, or a folder from record_live")
+    p.add_argument("--eleven", action="store_true", help="the narrator's voice from ElevenLabs, see eleven.py")
     p.add_argument("--tables", type=Path, help="default: results/tables, or the development tables inside it")
     p.add_argument("--results", type=Path, default=REPO / "results")
     p.add_argument("--out", type=Path, default=BUILD / "bahi-demo.mp4")
@@ -71,6 +75,13 @@ def slide_items(page, html: str, steps: int, name: str, work: Path, shown: int =
     return items
 
 
+def wrong_digit() -> tuple[str, str]:
+    """A made-up GSTIN with one digit mistyped, and as it should be."""
+    first14 = "29AAAZK1234K1Z"
+    right = first14 + check_char(first14)
+    return right.replace("1234", "1284"), right
+
+
 def main() -> None:
     args = arguments()
     os.nice(10)
@@ -97,7 +108,7 @@ def main() -> None:
     median = statistics.median(r.seconds for r in batch.results().values())
     values = dict(data) | {"seconds_say": f"{median:.0f} seconds", "seconds_show": f"{median:.0f} s"}
     scenes = []
-    for scene in ("problem", "what", *APP_SCENES, "how", "results", "failures", "close"):
+    for scene in ORDER:
         key = scene
         if scene in ("accepted", "total", "injection", "gstin"):
             if scene not in chosen:
@@ -109,9 +120,15 @@ def main() -> None:
         scenes.append({"id": scene, "say": say, "caption": caption})
 
     voices = HERE / "voice"
+    narrator = None
+    if args.eleven:
+        if draft:
+            raise SystemExit(f"no paid takes for a draft: {'; '.join(draft)}")
+        narrator = eleven.Narrator(voices, {s["id"]: s["say"] for s in scenes})
+        print(f"new takes: {narrator.missing() or 'none'}, {sum(narrator.missing().values())} characters")
     for scene in scenes:
         scene["wav"], scene["spoken"], scene["mine"] = audio.narrate(
-            scene["id"], scene["say"], work, voices, storyboard.VOICE, storyboard.RATE)
+            scene["id"], scene["say"], work, voices, storyboard.VOICE, storyboard.RATE, narrator)
 
     # --- what is seen -----------------------------------------------------------------
     target = REPO / "data" / "target"
@@ -131,11 +148,13 @@ def main() -> None:
         slide = browser.new_page(viewport={"width": W, "height": CONTENT_H})
         pages = {
             "problem": lambda: slides.problem(collage),
+            "stakes": lambda: slides.stakes(*wrong_digit(), storyboard.REGISTRATIONS),
+            "gap": lambda: slides.gap(data),
             "what": slides.what,
             "how": lambda: slides.how(batch.pages(example["id"])[0], supplier),
             "results": lambda: slides.results(data),
             "failures": lambda: slides.failures(data),
-            "close": lambda: slides.close(storyboard.REPO_URL),
+            "close": lambda: slides.close(storyboard.REPO_URL, storyboard.DEMO_URL, data),
         }
         by_id = {s["id"]: s for s in scenes}
         for name, build in pages.items():
@@ -179,7 +198,7 @@ def main() -> None:
     for scene in scenes:
         length = scene["frames"] / FPS
         print(f"{scene['start']:6.1f}  {scene['id']:10s} {length:5.1f} s (speech {scene['spoken']:4.1f})"
-              + ("  own voice" if scene["mine"] else ""))
+              + ("" if scene["mine"] else "  stand-in voice"))
     print(f"total {total:.1f} s")
     if total > LIMIT:
         raise SystemExit(f"{total:.1f} s is over the {LIMIT:.0f} s limit; shorten the narration in storyboard.py")
@@ -191,8 +210,6 @@ def main() -> None:
     script(scenes, total, draft)
     for why in draft:
         print(f"DRAFT: {why}")
-    if "<" in storyboard.REPO_URL:
-        print("TODO: set REPO_URL in docs/video/storyboard.py")
     probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
                             "format=duration:stream=codec_name,width,height,pix_fmt,r_frame_rate",
                             "-of", "json", str(args.out)], capture_output=True, text=True, check=True)
@@ -213,13 +230,14 @@ def stills(video: Path, scenes: list[dict]) -> None:
 
 
 SEEN = {
-    "problem": "Synthetic bills piling up", "what": "Name, and accept / check / left blank",
+    "problem": "Synthetic bills piling up", "stakes": "One mistyped digit, and no match in GSTR-2B",
+    "gap": "Values that all look fine, one of them wrong", "what": "Name, and accept / check / left blank",
     "start": "App: name the batch, choose the files, start", "reading": "App: bills being read, sped up",
     "accepted": "App: a bill where every field is accepted", "total": "App: the problem box; leave the bill out",
     "injection": "App: the planted text on the page; the bill is held",
     "gstin": "App: zoom on the GSTIN, press Enter", "export": "App: purchase register and CSV download",
     "how": "Diagram: page, reads, checks, accept / review / abstain", "results": "Chart of the results",
-    "failures": "What still goes wrong", "close": "The one command and the repository address",
+    "failures": "What still goes wrong", "close": "What the accountant gains, the cost, the one command, the addresses",
 }
 
 
@@ -227,24 +245,20 @@ def script(scenes: list[dict], total: float, draft: list[str]) -> None:
     def clock(seconds: float) -> str:
         return f"{int(seconds // 60)}:{int(seconds % 60):02d}"
 
-    lines = ["# Narration script", "",
+    lines = ["# Screenplay", "",
              "Written by `uv run python -m docs.video.build`; change the words in `storyboard.py`, not here.", ""]
     if draft:
-        lines += [f"**DRAFT numbers ({'; '.join(draft)}). Do not record yet.**", ""]
+        lines += [f"**DRAFT: {'; '.join(draft)}.**", ""]
     lines += [
-        "## Using your own voice", "",
-        "1. Record one file per scene, named after it, in `docs/video/voice/`: for example `problem.m4a` "
-        "(`.wav`, `.mp3` and `.aiff` also work).",
-        "2. Build again. Each file replaces the computer voice for its scene, and the scene stretches to fit it. "
-        "Scenes without a file keep the computer voice.",
-        f"3. The build stops if the video would pass {LIMIT:.0f} seconds. It is {total:.0f} seconds now, "
-        "so speak at about the same speed.", "",
-        "Read the numbers exactly as written: they match what is on screen.", "",
-        "| Time | Scene (file name) | On screen | What to say |", "|---|---|---|---|"]
+        "The narrator is a synthetic voice." if all(s["mine"] for s in scenes) else "Drafts use a stand-in voice.",
+        "To use a recording instead, save one file per scene, named after it, in `docs/video/voice/` "
+        "(`problem.m4a`, for example; `.wav`, `.mp3` and `.aiff` also work) and build again.",
+        f"The video is {total:.0f} seconds long and may not pass {LIMIT:.0f}.", "",
+        "| Time | Scene | On screen | What is said |", "|---|---|---|---|"]
     for scene in scenes:
         end = scene["start"] + scene["frames"] / FPS
         lines.append(f"| {clock(scene['start'])} to {clock(end)} | `{scene['id']}` | {SEEN[scene['id']]} "
-                     f"| {scene['say'].replace('G S T I N', 'GSTIN').replace('G S T', 'GST').replace('C S V', 'CSV').replace('G P U', 'GPU')} |")
+                     f"| {scene['say']} |")
     (HERE / "script.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

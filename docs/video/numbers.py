@@ -10,8 +10,11 @@ from docs import fill
 SYSTEMS = (("bahi", "Bahi"), ("patram_one_pass_accept_all", "Patram, one pass"),
            ("patram_one_pass_our_checks", "One pass + our checks"),
            ("tesseract_rules_accept_all", "Tesseract + rules"))
-BENCHMARKS = (("indian_gst", "public Indian GST invoice set"), ("cord", "CORD receipts"),
-              ("fatura", "FATURA invoices"))
+BENCHMARKS = (("indian_gst", "public Indian GST invoice set", "public Indian GST invoices"),
+              ("cord", "CORD receipts", "public receipts"), ("fatura", "FATURA invoices", "public invoices"))
+
+
+BUILD = "patram1.5-7b-mlx-4bit"        # the weights of the published tables
 
 
 def percent(text: str) -> float:
@@ -29,6 +32,11 @@ def spoken(value: float) -> str:
         return "over 99 percent"
     text = f"{value:.0f}" if value >= 10 else f"{value:.1f}".removesuffix(".0")
     return f"{text} percent"
+
+
+def spoken_count(n: int) -> str:
+    small = "zero one two three four five six seven eight nine ten".split()
+    return small[n] if n < len(small) else str(n)
 
 
 def look_up(tables: Path, results: Path) -> dict:
@@ -65,10 +73,10 @@ def look_up(tables: Path, results: Path) -> dict:
     clean = int(get("headline/bahi/clean_bills_sent_to_a_person fmt=den"))
 
     benchmark = None
-    for name, label in BENCHMARKS:
+    for name, label, aloud in BENCHMARKS:
         if (sources.tables / f"benchmark_{name}.json").is_file():
             benchmark = {
-                "label": label,
+                "name": name, "label": label, "spoken": aloud,
                 "documents": get(f"summary#benchmarks/{name}/documents"),
                 "bahi": get(f"benchmark_{name}/bahi/text_read_correctly_all_fields"),
                 "single": get(f"benchmark_{name}/patram_one_pass_accept_all/text_read_correctly_all_fields"),
@@ -79,19 +87,17 @@ def look_up(tables: Path, results: Path) -> dict:
 
     test = split == "test"
     what = f"{bills} test bills never used for tuning" if test else f"{bills} development bills"
-    say = f"{'On' if test else 'These are draft figures, on'} {what}, Bahi accepted "
-    say += f"{spoken(percent(bahi['accepted']))} of the fields, and "
-    say += ("none of them were wrong. " if wrong == 0 else
-            f"{spoken(percent(bahi['silent']))} of all fields were wrong without a flag. ")
-    say += (f"One plain Patram pass, accepting everything: {spoken(percent(single['silent']))}. "
-            f"Tesseract with rules: {spoken(percent(ocr['silent']))}. ")
-    if percent(checked["silent"]) < percent(bahi["silent"]):
-        say += (f"Our checks on a single pass let less through, {spoken(percent(checked['silent']))}, but they accept only "
-                f"{spoken(percent(checked['accepted']))} of the fields. ")
-    say += f"Bahi cleared {bahi['alone']} bills with nobody looking: {bahi['alone_wrong']} had an error."
+    for row, (key, _) in zip(rows, SYSTEMS):
+        row["critical"] = get(f"headline/{key}/bills_with_every_critical_field_correct")
+        row["public"] = get(f"benchmark_{benchmark['name']}_trust/{key}:printed_fields/silent_errors") if benchmark else "-"
+    say = "On" if test else "These are draft figures. On"
+    say += (f" {what}, one plain reading got every key field right on {spoken(percent(single['critical']))}. "
+            f"Bahi: {spoken(percent(bahi['critical']))}. ")
+    say += (f"Silent errors {'fell' if percent(bahi['silent']) < percent(single['silent']) else 'went'} from "
+            f"{spoken(percent(single['silent']))} to {spoken(percent(bahi['silent'])).removesuffix(' percent')}.")
     if benchmark:
-        say += (f" On the {benchmark['label']}, Bahi read {spoken(percent(benchmark['bahi']))} of fields "
-                f"correctly; one pass, {spoken(percent(benchmark['single']))}.")
+        say += (f" On {benchmark['spoken']}, from {spoken(percent(benchmark['silent_single']))} to "
+                f"{spoken(percent(benchmark['silent'])).removesuffix(' percent')}.")
 
     failures = json.loads(sources.read(sources.tables / "failures.json"))
     names = any(f["field"] in ("supplier_name", "buyer_name") for f in failures)
@@ -101,20 +107,17 @@ def look_up(tables: Path, results: Path) -> dict:
     missed = planted - count("headline/bahi/planted_problems_caught")
     tables_wrong = int(tables.split()[0])
 
-    fail = f"What still goes wrong? {clean_sent} of {clean} bills with nothing wrong still went to a person. "
-    if names:
-        fail += "Names are sometimes misread. "
     second_page = ""
     try:
         second_page = get("breakdowns/pages:more_than_one_page/bahi_silent_errors")       # "12 of 90"
     except fill.FillError:
         pass
     late = int(second_page.split()[0]) if second_page else 0
+    fail = f"It is not perfect. {clean_sent} of {clean} clean bills still went to a person. "
     if accepted_wrong:
-        fail += f"{accepted_wrong} wrong values slipped through"
-        fail += (f", {late} of them on two-page bills, where Bahi missed the totals on page two. "
-                 if late * 2 > accepted_wrong else ". ")
-    fail += "Accepted does not mean certain."
+        fail += (f"{late} of {accepted_wrong} silent errors were on two-page bills. " if late * 2 > accepted_wrong
+                 else f"{accepted_wrong} wrong values slipped through. ")
+    fail += "And our own bills are synthetic. Real ones come next."
 
     same_coverage = ""
     if (sources.tables / "equal_coverage.json").is_file():
@@ -123,6 +126,7 @@ def look_up(tables: Path, results: Path) -> dict:
         same_coverage = (f"Held to the same number of accepted fields as Bahi: wrong among them, "
                          f"Bahi {ours}; one Patram pass {theirs}.")
 
+    rupees = float(get(f"perf/cost.json#measured/model_id={BUILD}/electricity_inr"))
     refused = fill.not_publishable(sources)
     return {
         "draft": refused or ([] if test else [f"the tables are for the {split} split"]),
@@ -130,6 +134,10 @@ def look_up(tables: Path, results: Path) -> dict:
         "clean_sent": clean_sent, "clean": clean, "names": names, "accepted_wrong": accepted_wrong,
         "late": late, "benchmark": benchmark, "same_coverage": same_coverage,
         "tables": tables, "tables_wrong": tables_wrong, "planted": planted, "missed": missed,
+        "gap_say": spoken(percent(single["silent"])), "gap_show": single["silent"],
+        "checked_silent": checked["silent"],
+        "checked_clean": get("headline/patram_one_pass_our_checks/clean_bills_sent_to_a_person"),
+        "rupees": rupees, "rupees_say": f"{spoken_count(round(rupees))} rupees",
         "results_say": say,
         "results_caption": f"Measured on {what}",
         "failures_say": fail,

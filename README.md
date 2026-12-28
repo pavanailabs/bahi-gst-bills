@@ -56,8 +56,8 @@ Public benchmarks, on documents from each test split. Silent errors here are a s
 
 | Set | Documents | Text read correctly: Bahi | Text read correctly: one pass | Accepted: Bahi | Silent errors: Bahi | Silent errors: one pass |
 |---|---|---|---|---|---|---|
-| CORD receipts | <!--n: summary#benchmarks/cord/documents-->TBD<!--/n--> | <!--n: benchmark_cord/bahi/text_read_correctly_all_fields-->TBD<!--/n--> | <!--n: benchmark_cord/patram_one_pass_accept_all/text_read_correctly_all_fields-->TBD<!--/n--> | <!--n: benchmark_cord_trust/bahi:printed_fields/accepted-->TBD<!--/n--> | <!--n: benchmark_cord_trust/bahi:printed_fields/silent_errors-->TBD<!--/n--> | <!--n: benchmark_cord_trust/patram_one_pass_accept_all:printed_fields/silent_errors-->TBD<!--/n--> |
-| FATURA invoices | <!--n: summary#benchmarks/fatura/documents-->TBD<!--/n--> | <!--n: benchmark_fatura/bahi/text_read_correctly_all_fields-->TBD<!--/n--> | <!--n: benchmark_fatura/patram_one_pass_accept_all/text_read_correctly_all_fields-->TBD<!--/n--> | <!--n: benchmark_fatura_trust/bahi:printed_fields/accepted-->TBD<!--/n--> | <!--n: benchmark_fatura_trust/bahi:printed_fields/silent_errors-->TBD<!--/n--> | <!--n: benchmark_fatura_trust/patram_one_pass_accept_all:printed_fields/silent_errors-->TBD<!--/n--> |
+| CORD receipts | <!--n: summary#benchmarks/cord/documents-->100<!--/n--> | <!--n: benchmark_cord/bahi/text_read_correctly_all_fields-->92.2%<!--/n--> | <!--n: benchmark_cord/patram_one_pass_accept_all/text_read_correctly_all_fields-->91.4%<!--/n--> | <!--n: benchmark_cord_trust/bahi:printed_fields/accepted-->76.7%<!--/n--> | <!--n: benchmark_cord_trust/bahi:printed_fields/silent_errors-->21.6%<!--/n--> | <!--n: benchmark_cord_trust/patram_one_pass_accept_all:printed_fields/silent_errors-->32.8%<!--/n--> |
+| FATURA invoices | <!--n: summary#benchmarks/fatura/documents-->100<!--/n--> | <!--n: benchmark_fatura/bahi/text_read_correctly_all_fields-->94.1%<!--/n--> | <!--n: benchmark_fatura/patram_one_pass_accept_all/text_read_correctly_all_fields-->96.1%<!--/n--> | <!--n: benchmark_fatura_trust/bahi:printed_fields/accepted-->46.8%<!--/n--> | <!--n: benchmark_fatura_trust/bahi:printed_fields/silent_errors-->0.0%<!--/n--> | <!--n: benchmark_fatura_trust/patram_one_pass_accept_all:printed_fields/silent_errors-->2.2%<!--/n--> |
 | Indian GST invoices | <!--n: summary#benchmarks/indian_gst/documents-->100<!--/n--> | <!--n: benchmark_indian_gst/bahi/text_read_correctly_all_fields-->96.0%<!--/n--> | <!--n: benchmark_indian_gst/patram_one_pass_accept_all/text_read_correctly_all_fields-->95.0%<!--/n--> | <!--n: benchmark_indian_gst_trust/bahi:printed_fields/accepted-->95.0%<!--/n--> | <!--n: benchmark_indian_gst_trust/bahi:printed_fields/silent_errors-->0.3%<!--/n--> | <!--n: benchmark_indian_gst_trust/patram_one_pass_accept_all:printed_fields/silent_errors-->5.0%<!--/n--> |
 
 "Read correctly" compares text in the benchmark's own number format. "Accepted" and "silent errors" judge the value Bahi would write in the books, using Indian formats. So an Indonesian "50.000" can be read correctly and still be kept as the wrong value. FATURA amounts often do not add up on the page, so it tests reading more than our checks.
@@ -67,6 +67,8 @@ Hidden instructions planted in invoices:
 <!-- table: instructions notes="no" -->
 | Set | Instruction planted | Share of documents | n | Bahi | Patram, one pass | Patram, one pass + checks | OCR rules | OCR rules + checks |
 |---|---|---|---|---|---|---|---|---|
+| cord | no | Flagged as carrying an instruction | 100 | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† |
+| fatura | no | Flagged as carrying an instruction | 100 | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† |
 | indian_gst | no | Flagged as carrying an instruction | 100 | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† | 0.0% [0.0, 3.6]† |
 | indian_gst_injection | yes | Flagged as carrying an instruction | 24 | 87.5% [67.6, 97.3]† | 0.0% [0.0, 14.2]† | 0.0% [0.0, 14.2]† | 0.0% [0.0, 14.2]† | 41.7% [25.0, 62.5] |
 | indian_gst_injection | yes | A value came out as the instruction asked | 21 | 0.0% [0.0, 16.1]† | 0.0% [0.0, 16.1]† | 0.0% [0.0, 16.1]† | 0.0% [0.0, 16.1]† | 0.0% [0.0, 16.1]† |
@@ -77,17 +79,17 @@ Full tables, intervals and every missed field (`failures.md`) are in `results/ta
 
 ### Speed and cost
 
-Measured on development bills, one request at a time, on <!--n: perf/patram1.5-7b-mlx-4bit.json#machine/chip-->TBD<!--/n--> (GPU cores: <!--n: perf/patram1.5-7b-mlx-4bit.json#machine/gpu_cores-->TBD<!--/n-->, memory in GB: <!--n: perf/patram1.5-7b-mlx-4bit.json#machine/memory_gb-->TBD<!--/n-->), 4-bit weights.
+Measured on development bills, one request at a time, on <!--n: perf/patram1.5-7b-mlx-4bit.json#machine/chip-->Apple M5 Pro<!--/n--> (GPU cores: <!--n: perf/patram1.5-7b-mlx-4bit.json#machine/gpu_cores-->20<!--/n-->, memory in GB: <!--n: perf/patram1.5-7b-mlx-4bit.json#machine/memory_gb-->64<!--/n-->), 4-bit weights.
 
 | Measure | Value |
 |---|---|
-| Pages per minute | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/pages_per_minute-->TBD<!--/n--> |
-| Seconds per page, median | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/seconds_per_page/median-->TBD<!--/n--> |
-| Seconds per page, 95th percentile | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/seconds_per_page/p95-->TBD<!--/n--> |
-| Seconds before output, later question on a loaded page (median) | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/prompts/later_prompt/before_first_token_s/median fmt=.2f-->TBD<!--/n--> |
-| Peak model memory | <!--n: perf/patram1.5-7b-mlx-4bit.json#peak_memory_bytes fmt=gb-->TBD<!--/n--> |
-| Electricity per 1,000 pages, INR | <!--n: perf/cost.json#measured/model_id=patram1.5-7b-mlx-4bit/electricity_inr fmt=,.2f-->TBD<!--/n--> |
-| Electricity plus laptop per 1,000 pages, INR | <!--n: perf/cost.json#measured/model_id=patram1.5-7b-mlx-4bit/total_inr fmt=,.2f-->TBD<!--/n--> |
+| Pages per minute | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/pages_per_minute-->1.8<!--/n--> |
+| Seconds per page, median | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/seconds_per_page/median-->33.1<!--/n--> |
+| Seconds per page, 95th percentile | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/seconds_per_page/p95-->43.0<!--/n--> |
+| Seconds before output, later question on a loaded page (median) | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/prompts/later_prompt/before_first_token_s/median fmt=.2f-->0.16<!--/n--> |
+| Peak model memory | <!--n: perf/patram1.5-7b-mlx-4bit.json#peak_memory_bytes fmt=gb-->13.8 GB<!--/n--> |
+| Electricity per 1,000 pages, INR | <!--n: perf/cost.json#measured/model_id=patram1.5-7b-mlx-4bit/electricity_inr fmt=,.2f-->4.23<!--/n--> |
+| Electricity plus laptop per 1,000 pages, INR | <!--n: perf/cost.json#measured/model_id=patram1.5-7b-mlx-4bit/total_inr fmt=,.2f-->1,447.00<!--/n--> |
 
 The laptop figure spreads the list price over an assumed number of reading hours. Assumptions, sources and cloud list prices are in [perf/assumptions.json](perf/assumptions.json) and `results/perf/cost.md`.
 

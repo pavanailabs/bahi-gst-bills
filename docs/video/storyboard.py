@@ -1,14 +1,17 @@
-"""What the video says and shows. Edit this file, then `uv run python -m docs.video.build --app-data <folder>`.
+"""The screenplay: what the video says and shows. Edit this file, then `uv run python -m docs.video.build --app-data <folder>`.
 
 Narration marked {like_this} is filled in at build time from the result tables or the batch; no number is
-typed here. ``say`` is read by the computer voice (spelled for the ear), ``caption`` is printed on screen.
+typed here. ``say`` is read aloud (worded for the ear), ``caption`` is printed on screen.
 """
 
-# The computer voice. A file voice/<scene id>.wav (or .m4a, .mp3, .aiff) replaces it for that scene.
+# The stand-in voice (macOS), for drafts. ``--eleven`` uses the narrator's voice instead, and a file
+# voice/<scene id>.wav (or .m4a, .mp3, .aiff) replaces either for that scene.
 VOICE = "Aman"
-RATE = 164                       # words a minute
+RATE = 172                       # words a minute, set to take as long as the narrator
 
 REPO_URL = "github.com/pavanailabs/bahi-gst-bills"
+DEMO_URL = "pavanailabs.github.io/bahi-gst-bills/demo"
+REGISTRATIONS = "1.67 crore"      # GSTN, 30 June 2026: 1,67,14,646 active taxpayers (docs/sources.md)
 BATCH_NAME = "Client A, October"
 REVIEWER = "Reviewer 1"
 
@@ -27,67 +30,72 @@ SPOTS: dict[str, tuple[float, float]] = {}
 COLLAGE = ["dev-016.jpg", "dev-012.jpg", "dev-032.jpg", "dev-017.jpg", "dev-018.jpg", "dev-002.jpg"]
 
 # --- Scenes, in order: id -> (what is said, caption). ------------------------------------------------------------
+# Act 1, the problem: problem, stakes, gap. Act 2, the product and what it does: what to how.
+# Act 3, the proof and the conclusion: results, failures, close.
 
 SCENES = {
     "problem": (
-        "At the end of every month, a small accountant sits with a pile of clients' purchase bills. "
-        "Photos, photocopies, faded thermal slips. Typed into a register by hand, "
-        "one wrong G S T I N or amount can mean that the tax credit does not match.",
-        "Every month: a pile of purchase bills for the register"),
+        "Every month, small accountants across India face a pile of their clients' purchase bills. "
+        "Phone photos, photocopies, faded slips. They type them in, by hand.",
+        "Every month: a pile of purchase bills, typed in by hand"),
+    "stakes": (
+        "This register is matched with GST records before a client claims tax credit. One wrong digit, "
+        "and it may not match. India has over one point six crore GST registrations.",
+        "One wrong digit can cost a client the tax credit"),
+    "gap": (
+        "AI can read a bill in seconds. But when it is wrong, it gives no warning. "
+        "In our test, one plain reading got {gap_say} of the values silently wrong.",
+        "Reading is not enough: which values are wrong?"),
     "what": (
-        "Bahi reads these bills with Patram one point five, on the accountant's own laptop. "
-        "The bills never leave it. And it says which values you can trust, and which you should check.",
-        "Patram 1.5 reads the bills on your laptop, and says what to check"),
+        "This is Bahi. It reads bills with Patram one point five, BharatGen's open model, on the accountant's "
+        "own laptop. The bills never leave it. And it says which values to trust, and which to check.",
+        "Bahi: read offline by Patram 1.5, with every value marked"),
     "start": (
-        "Here is one real task: a client's purchase bills for one month. The accountant names the batch, "
-        "chooses the files, and starts.",
-        "A real task: one client's bills for the month"),
+        "Here is one client's month. Name the batch, and add photos, scans or PDFs. "
+        "A bill in two photos becomes one.",
+        "A whole month at once: photos, scans and PDFs"),
     "reading": (
-        "Patram reads them one after another, and each bill is read more than once. This part is sped up. "
-        "On this laptop, one bill took about {seconds_say}. Nobody has to sit and watch.",
+        "Patram reads every bill two or three times, each time differently. This is sped up. "
+        "One bill took about {seconds_say} on this laptop.",
         "Reading on this laptop: about {seconds_show} per bill"),
     "accepted": (
-        "This bill passed every check. Its fields and its item lines are filled in and accepted. "
-        "Nobody has to type anything.",
-        "Accepted: every check passed, nothing to type"),
+        "This bill passed every check. Its details and item lines are ready. Nothing to type.",
+        "Accepted: details and item lines, nothing to type"),
     # One of these four is used, to match what is really wrong with the bill.
     "total.total_mismatch": (
-        "Here the printed total does not add up. Bahi shows the sum that fails, and does not quietly fix it. "
-        "The person decides: correct it, use it as printed, or leave it out. This one is left out, "
-        "to ask the supplier for a correct bill.",
-        "The printed total does not add up: a person decides"),
+        "Here, the printed total does not add up. Bahi shows the sum that fails. "
+        "Correct it, use it as printed, or leave the bill out.",
+        "Wrong sums are caught, and a person decides"),
     "total.wrong_tax_type": (
-        "This bill charges the wrong kind of tax for the two states. Bahi says so, and does not quietly "
-        "fix it. The person decides: correct it, use it as printed, or leave it out. This one is left out, "
-        "to ask the supplier for a correct bill.",
-        "Wrong kind of tax on the bill: a person decides"),
+        "This bill charges the wrong kind of tax for the two states. Bahi says so. "
+        "Correct it, use it as printed, or leave the bill out.",
+        "The wrong kind of tax is caught, and a person decides"),
     "injection.injection_suspected": (
-        "Someone has planted a line in the small print, telling software to approve this bill. "
-        "Bahi does not obey text on a bill. It holds the bill, so that a person compares it with the page.",
-        "Instructions written on a bill are not obeyed"),
+        "This one has a planted line, telling software to approve it. Bahi does not obey text on a bill. "
+        "It holds it for a person.",
+        "Hidden instructions on a bill are not obeyed"),
     "injection.not_an_invoice": (
         "This one looks like a bill, but it is not a tax invoice. Bahi holds it for a person, "
         "so that it is not claimed by mistake.",
         "Not a tax invoice: held for a person"),
     "gstin": (
-        "Here the readings of one G S T I N did not agree. So Bahi asks, instead of guessing. "
-        "The person looks closely at the page, checks all fifteen characters, and presses Enter. "
-        "Bahi moves straight on to the next doubtful item.",
-        "Readings differ: check the page, press Enter"),
+        "Here, two readings of a GST number differ. So Bahi asks. Check the page, press Enter, "
+        "and it moves to the next doubt.",
+        "Doubtful values: check the page, press Enter"),
     "export": (
-        "When the checks are done, open the purchase register. It counts what was accepted, what a person "
-        "reviewed, and what was left out. Then download it as a C S V file.",
-        "The purchase register, ready as a CSV file"),
+        "Then download the purchase register and the item lines as CSV files. "
+        "Possible duplicates are flagged, and reviewed bills are marked.",
+        "The purchase register and item lines, as CSV files"),
     "how": (
-        "How does it work? Patram reads each bill two or three ways: the whole page, then one question "
-        "per field on a zoomed part. G S T rules and arithmetic check the answers. Names and G S T I Ns "
-        "are spelled out letter by letter, because read in one go, rare names become likely ones.",
-        "Read two or three ways, then checked by GST rules and arithmetic"),
+        "Why trust it? Bahi compares the readings, then tests them. Do the sums add up? Is the GST number valid? "
+        "Does the tax fit the two states? If there is doubt, it asks.",
+        "Accepted only after the readings are compared and checked"),
     # Filled by numbers.py, because what can be claimed depends on the tables.
     "results": ("{results_say}", "{results_caption}"),
     "failures": ("{failures_say}", "{failures_caption}"),
     "close": (
-        "Every accuracy figure can be rebuilt with one command, from the recorded model outputs, "
-        "without a G P U.",
-        "One command rebuilds every accuracy figure, without a GPU"),
+        "So Bahi gives small accountants less typing, a clear list of what to check, and client papers that stay "
+        "in the office. A thousand pages use about {rupees_say} of electricity. It is open source, and one command "
+        "rebuilds every accuracy result. Bahi reads the bills, and shows you where to look.",
+        "Less typing. A clear list to check. Papers that stay in the office."),
 }

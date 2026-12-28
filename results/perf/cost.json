@@ -1,0 +1,131 @@
+{
+ "duty_cycle": {
+  "years": 3,
+  "days_per_year": 250,
+  "hours_per_day": 4
+ },
+ "measured": [
+  {
+   "model_id": "patram1.5-7b-mlx-4bit",
+   "bits": 4,
+   "pages": 22,
+   "seconds_per_page": 32.46917727272727,
+   "energy_per_page_j": 2001.4787018564878,
+   "electricity_inr": 4.225343926141473,
+   "hardware_inr": 1442.7739049242423,
+   "total_inr": 1446.9992488503838,
+   "warnings": [
+    "The laptop was on battery for part of the working window (not a checked path).",
+    "The laptop was on battery for part of the idle window (not a checked path)."
+   ]
+  }
+ ],
+ "not_included": [],
+ "cloud_gpus_calculation": [
+  {
+   "name": "AWS g6.xlarge (1x NVIDIA L4, 24 GB), Linux on demand, Mumbai",
+   "usd_per_hour": 0.9664,
+   "at_laptop_speed_inr": {
+    "patram1.5-7b-mlx-4bit": 809.1316725167346
+   }
+  }
+ ],
+ "apis_list_price": [
+  {
+   "name": "AWS Textract AnalyzeExpense, Mumbai, first 1M pages a month",
+   "usd": 10.0,
+   "inr": 928.311
+  },
+  {
+   "name": "Google Document AI Invoice parser, one-page bills",
+   "usd": 100.0,
+   "inr": 9283.11
+  },
+  {
+   "name": "Google Document AI Invoice parser, 10-page documents (best case)",
+   "usd": 10.0,
+   "inr": 928.311
+  }
+ ],
+ "assumptions": {
+  "tariff": {
+   "value": 7.6,
+   "unit": "INR per kWh",
+   "what": "Chhattisgarh (CSPDCL), FY 2026-27, LV-2.1 Non-Domestic single phase up to 5 kW, 101-400 units slab, energy charge only. Excludes fixed charge, FPPAS (fuel surcharge) and electricity duty. One state; tariffs differ elsewhere.",
+   "source_url": "https://cspdcl.co.in/CSEB/Files/tariff_schedule_fy2627.pdf",
+   "source_type": "primary",
+   "date_read": "2026-12-28",
+   "quote": "CSERC Tariff Order FY 2026-27 ... LV-2.1: Single Phase Non-Domestic- (up to 5 kW) 0 \u2013 100 units Rs. 60 per kW per month 6.50 101 - 400 units 7.60 401 and above units 9.10"
+  },
+  "laptop": {
+   "value": 479900,
+   "unit": "INR",
+   "what": "Apple India list price, 16-inch MacBook Pro, M5 Pro (18-core CPU, 20-core GPU), 64 GB, 1 TB, including all taxes. The measuring machine has the 16-inch screen but a 2 TB disk; the price is for the 1 TB configuration. The 14-inch equivalent is listed at INR 459,900.",
+   "source_url": "https://www.apple.com/in/shop/buy-mac/macbook-pro/16-inch-space-black-standard-display-apple-m5-pro-chip-18-core-cpu-20-core-gpu-64gb-memory-1tb-storage",
+   "source_type": "primary",
+   "date_read": "2026-12-28",
+   "quote": "Buy MacBook Pro, 16\", M5 Pro Chip, 18-core CPU, 20-core GPU, Space Black, Standard display, 64GB memory, 1TB storage ... \"priceCurrency\":\"INR\",\"price\":479900.00 ... Listed pricing is Maximum Retail Price (inclusive of all taxes)."
+  },
+  "mac_16gb": {
+   "value": 99900,
+   "unit": "INR",
+   "what": "Apple India list price, Mac mini M6, 16 GB, 256 GB (no screen or keyboard). Speed on it was NOT tested, so no cost per page is given. Cheapest 16 GB model seen; not every Apple model was checked.",
+   "source_url": "https://www.apple.com/in/shop/buy-mac/mac-mini/m6-chip-12-core-cpu-12-core-gpu-16gb-memory-256gb-storage",
+   "source_type": "primary",
+   "date_read": "2026-12-28",
+   "quote": "Buy Mac mini, M6 Chip, 12-core CPU, 12-core GPU, 16GB memory, 256GB storage ... \"priceCurrency\":\"INR\",\"price\":99900.00"
+  },
+  "usd_inr": {
+   "value": 92.8311,
+   "unit": "INR per USD",
+   "what": "RBI reference rate for 24 December 2026, as republished by the MSEI exchange.",
+   "source_url": "https://www.msei.in/markets/currency/historical-data/rbireferenceratearchives",
+   "source_type": "secondary",
+   "date_read": "2026-12-28",
+   "quote": "Historical Data for RBI Reference Rate ... Date USDINR EURINR GBPINR JPYINR 24-Dec-2026 92.8311 99.2074 118.5506 57.3500"
+  },
+  "cloud_gpus": [
+   {
+    "name": "AWS g6.xlarge (1x NVIDIA L4, 24 GB), Linux on demand, Mumbai",
+    "value": 0.9664,
+    "unit": "USD per hour",
+    "source_url": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/Asia%20Pacific%20%28Mumbai%29/Linux/index.json",
+    "source_type": "primary",
+    "date_read": "2026-12-28",
+    "quote": "\"price\": \"0.9664000000\", \"Location\": \"Asia Pacific (Mumbai)\", \"Instance Type\": \"g6.xlarge\"",
+    "memory_source_url": "https://aws.amazon.com/ec2/instance-types/g6/",
+    "memory_quote": "G6 instances feature up to 8 NVIDIA L4 Tensor Core GPUs with 24 GB of memory per GPU"
+   }
+  ],
+  "apis": [
+   {
+    "name": "AWS Textract AnalyzeExpense, Mumbai, first 1M pages a month",
+    "value": 10.0,
+    "unit": "USD per 1000 pages",
+    "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonTextract/current/ap-south-1/index.json",
+    "source_type": "primary",
+    "date_read": "2026-12-28",
+    "quote": "$0.01 per Pages for SyncExpensePagesProcessed in Asia Pacific (Mumbai)"
+   },
+   {
+    "name": "Google Document AI Invoice parser, one-page bills",
+    "value": 100.0,
+    "unit": "USD per 1000 pages",
+    "what": "Billed per count of up to 10 pages in a document, so a one-page bill pays a whole count.",
+    "source_url": "https://cloud.google.com/document-ai/pricing",
+    "source_type": "primary",
+    "date_read": "2026-12-28",
+    "quote": "Invoice parser* $0.10 / 1 count ... * 1 count equals up to 10 pages in a document ... To parse a document with between 1 to 10 pages costs $0.10."
+   },
+   {
+    "name": "Google Document AI Invoice parser, 10-page documents (best case)",
+    "value": 10.0,
+    "unit": "USD per 1000 pages",
+    "source_url": "https://cloud.google.com/document-ai/pricing",
+    "source_type": "primary",
+    "date_read": "2026-12-28",
+    "quote": "Invoice parser* $0.10 / 1 count ... * 1 count equals up to 10 pages in a document"
+   }
+  ]
+ }
+}

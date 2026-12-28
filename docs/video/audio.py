@@ -1,4 +1,4 @@
-"""One sound file per scene: the narrator's own recording if there is one, else the computer voice."""
+"""One sound file per scene: a recording if there is one, else the narrator's voice (eleven.py) or the stand-in voice."""
 
 from __future__ import annotations
 
@@ -19,10 +19,10 @@ def _to_wav(source: Path, out: Path) -> None:
                     "-ac", "1", "-ar", str(RATE_HZ), "-c:a", "pcm_s16le", str(out)], check=True)
 
 
-def narrate(scene: str, text: str, work: Path, voices: Path, voice: str, rate: int) -> tuple[Path, float, bool]:
-    """(wav file, seconds, whether it is the narrator's own)."""
+def narrate(scene: str, text: str, work: Path, voices: Path, voice: str, rate: int, narrator=None) -> tuple[Path, float, bool]:
+    """(wav file, seconds, whether it is a narrator's voice and not the stand-in)."""
     out = work / f"{scene}.wav"
-    mine = own_voice(voices, scene)
+    mine = own_voice(voices, scene) or (narrator and narrator.take(scene))
     if mine:
         _to_wav(mine, out)
     else:
