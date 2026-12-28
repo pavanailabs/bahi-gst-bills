@@ -78,4 +78,4 @@ The numbers are for a 4-bit build of Patram 1.5 (a third-party MLX conversion) o
 
 ## Next steps
 
-First, permission to test on real bills and an accountant's time: all our target bills are synthetic, and no accountant has tried Bahi yet. Then matching against a downloaded GSTR-2B, bills in Indian scripts, and a cheaper machine.
+First, clients' real bills and an accountant's time: the target bills measured here are synthetic, and Bahi is untested in daily office work. Then matching against a downloaded GSTR-2B, bills in Indian scripts, and a cheaper machine.

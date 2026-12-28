@@ -335,7 +335,7 @@ Prompts, their sources and what failed are in [bahi/extract/PROMPTS.md](bahi/ext
 
 ## Limits
 
-- All our target bills are synthetic. We have not measured accuracy on real clients' bills.
+- All the target bills in our results are synthetic. We have not measured accuracy on real clients' bills. We looked at a few real bills of our own in private; they are not published and not part of any result here.
 - The set has few layouts, font "handwriting" and simulated damage. It has no discounts, cess, freight lines or reverse charge.
 - English with a little Hindi only. At most three pages per bill. Bills wholly in an Indian script are out of scope.
 - Accepted does not mean certain. Check the silent error rate above, and the failure list.
