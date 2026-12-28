@@ -26,7 +26,7 @@ class Pic:
     cursor: tuple[float, float] | None = None   # in the image's own pixels
     ripple: float | None = None              # 0..1, a click
     badge: str = ""                          # a chip such as a key press, bottom right
-    note: str = ""                           # a chip top centre
+    note: str = ""                           # a chip bottom centre
 
 
 @dataclass
@@ -94,7 +94,7 @@ def _chip(frame: Image.Image, text: str, at: str) -> None:
     draw = ImageDraw.Draw(frame)
     face = font(34)
     width = int(draw.textlength(text, font=face)) + 56
-    x, y = ((W - width) // 2, 18) if at == "top" else (W - width - 30, CONTENT_H - 96)
+    x, y = ((W - width) // 2 if at == "centre" else W - width - 30, CONTENT_H - 96)
     draw.rounded_rectangle((x, y, x + width, y + 66), 12, fill=(28, 31, 35), outline=(255, 255, 255), width=2)
     draw.text((x + 28, y + 33), text, font=face, fill=(255, 255, 255), anchor="lm")
 
@@ -130,9 +130,9 @@ def compose(pic: Pic, band: str) -> Image.Image:
         content.paste(ARROW, (int(cx) - 3, int(cy) - 3), ARROW)
     frame.paste(content, (0, 0))
     if pic.badge:
-        _chip(frame, pic.badge, "bottom")
+        _chip(frame, pic.badge, "right")
     if pic.note:
-        _chip(frame, pic.note, "top")
+        _chip(frame, pic.note, "centre")
     frame.paste(_load(band), (0, CONTENT_H))
     return frame
 

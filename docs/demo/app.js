@@ -368,7 +368,7 @@ function fieldRow(field, shared = "", settled = false) {
     id: `f-${field.name}`, value: field.text, className: field.amount ? "num" : CODES.has(field.name) ? "code" : "", autocomplete: "off",
     spellcheck: false, placeholder: field.status === "abstain" ? "Type the value" : "Not on the bill", title: field.text,
   });
-  if (long) input.rows = Math.min(4, Math.max(1, Math.ceil(field.text.length / 22)));
+  if (long) input.rows = Math.min(6, Math.max(1, Math.ceil(field.text.length / 16)));
   input.dataset.field = field.name;
   if (field.open) input.dataset.open = "";
   input.addEventListener("keydown", (e) => {
