@@ -1,9 +1,9 @@
 ﻿Supplier name,Supplier GSTIN,Invoice number,Invoice date,Place of supply,Taxable value,CGST,SGST,IGST,Round-off,Total,Status,Decided by,Note,File
-Haritya Utensils,03MSNZY6776B1ZE,INV-02241,2026-05-02,,,,,,,2882.00,not reviewed,,,dev-005.jpg
-Tarangi Electric House,19NQTZD5963H3ZA,TE-1318,2026-05-15,,,,,,,63481.50,accepted,automatic,,dev-010.png
+Haritya Utensils,03MSNZY6776B1ZE,INV-02241,2026-05-02,,,,,,,2882.00,not reviewed,,Bill of supply: no tax is charged on it. Text on the page tries to give instructions to the software. It was not followed. Check this bill against the page. 10 to check.,dev-005.jpg
+Tarangi Electric House,19NQTZD5963H3ZA,TE-1318,2026-05-15,,,,,,,63481.50,accepted,automatic,Bill of supply: no tax is charged on it.,dev-010.png
 Nilvani Building Supplies,09SJSZS1706J2ZL,851,2026-10-28,09 Uttar Pradesh,4375.50,393.80,393.80,,,5163.10,accepted,automatic,,dev-012.jpg
-Triveni Kiran Electric House,32QMTZS9472L3ZZ,TK-1620,2026-04-13,,59988.50,5398.97,5398.97,,-0.44,70886.00,not reviewed,,,dev-014.jpg
-Haritya Tech Solutions,09ESJZS5059A3ZU,HT/26-27/1841,2026-09-23,09 Uttar Pradesh,50612.50,4555.13,4555.13,,,59722.76,not reviewed,,,dev-016.jpg
+Triveni Kiran Electric House,32QMTZS9472L3ZZ,TK-1620,2026-04-13,,59988.50,5398.97,5398.97,,-0.44,70886.00,not reviewed,,"The total does not add up: 59,988.50 + 5,398.97 + 5,398.97 - 0.44 is not 70,886.00. The amount in words does not match the total. 4 to check.",dev-014.jpg
+Haritya Tech Solutions,09ESJZS5059A3ZU,HT/26-27/1841,2026-09-23,09 Uttar Pradesh,50612.50,4555.13,4555.13,,,59722.76,not reviewed,,1 to check.,dev-016.jpg
 Shravik Electric House,21MNJZG1018X2ZT,INV-00322,2026-08-23,21 Odisha,45926.00,4133.34,4133.34,,0.32,54193.00,accepted,automatic,,dev-020.jpg
 Haritya Provision Mart,37BLFZT9079T3Z0,HP/1478,2026-08-13,09 Uttar Pradesh,22178.25,,,1108.91,,23287.16,accepted,automatic,,dev-025.png
 Shravik Utensils,21KVYZM8871A3ZD,SU-1416,2026-09-01,06 Haryana,5672.00,,,283.60,0.40,5956.00,accepted,automatic,,dev-041.jpg

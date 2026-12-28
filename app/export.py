@@ -6,7 +6,7 @@ import csv
 import re
 from pathlib import Path
 
-from .review import Effective, effective, plain
+from .review import Effective, effective, plain, sentence
 from .store import Batch
 
 BILL_COLUMNS = {
@@ -70,6 +70,17 @@ def _line_row(eff: Effective, item, filename: str) -> list[str]:
     ]
 
 
+def _notes(eff: Effective, twins: list[str]) -> list[str]:
+    """What someone who sees only the register needs to know about this row."""
+    notes = [f"Possible duplicate of {', '.join(twins)}."] if twins else []
+    if eff.values.get("doc_type") == "bill_of_supply" and not any(eff.values.get(t) for t in ("cgst", "sgst", "igst")):
+        notes.append("Bill of supply: no tax is charged on it.")
+    if eff.status == "not reviewed":
+        notes += [sentence(reason, None, eff.values, {}) for reason in eff.open_problems]
+        notes.append(f"{eff.outstanding} to check.")
+    return notes
+
+
 def tables(batch: Batch) -> tuple[list[list[str]], list[list[str]], dict]:
     """Register rows, line-item rows, and counts for the screen. Bills that are
     left out appear in neither table; unfinished ones are marked as such."""
@@ -91,12 +102,10 @@ def tables(batch: Batch) -> tuple[list[list[str]], list[list[str]], dict]:
             summary["not_reviewed"].append(filename)
         else:
             summary[eff.status] += 1
-        notes = []
         if bill["id"] in twins:
             summary["duplicates"].append(filename)
-            notes.append("Possible duplicate of " + ", ".join(twins[bill["id"]]))
         decided = ", ".join(eff.reviewers) or ("automatic" if eff.status == "accepted" else "")
-        register.append([_cell(eff, n) for n in BILL_COLUMNS] + [eff.status, decided, "; ".join(notes), filename])
+        register.append([_cell(eff, n) for n in BILL_COLUMNS] + [eff.status, decided, " ".join(_notes(eff, twins.get(bill["id"], []))), filename])
         lines += [_line_row(eff, item, filename) for item in eff.lines]
     return register, lines, summary
 

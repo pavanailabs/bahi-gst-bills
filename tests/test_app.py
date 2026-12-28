@@ -1,5 +1,6 @@
 import csv
 import io
+from types import SimpleNamespace
 
 import pytest
 from PIL import Image
@@ -78,6 +79,10 @@ def test_review_decisions_and_export(setup):
     draft = client.get(f"{url}/export/register")
     assert "DRAFT" in draft.headers["Content-Disposition"]
     assert [r["Status"] for r in rows(client, url)] == ["accepted", "not reviewed", "not reviewed"]
+    # The register alone says why a bill is held.
+    notes = [r["Note"] for r in rows(client, url)]
+    assert notes[0] == "" and notes[1] == "The total does not add up: 1,000.00 + 90.00 + 90.00 is not 1,810.00. 3 to check."
+    assert notes[2] == "1 to check."
 
     # One decision settles the wrong total: the bill's problem and the field.
     assert decide(client, url, "0002", "problem:total_mismatch", "as_printed").json["outstanding"] == 1
@@ -205,6 +210,13 @@ def test_a_torn_line_loses_nothing_else(setup):
     reopened = Batch(batch.folder)
     assert "problem:total_mismatch" in reopened.decisions()["0002"]
     assert effective(reopened.results()["0002"], reopened.decisions()["0002"]).status == "not reviewed"
+
+
+def test_the_register_explains_a_bill_of_supply():
+    def notes(**values):
+        return export._notes(SimpleNamespace(values=values, status="accepted"), [])
+    assert notes(doc_type="bill_of_supply", cgst=None, igst=0) == ["Bill of supply: no tax is charged on it."]
+    assert notes(doc_type="bill_of_supply", cgst=900) == notes(doc_type="tax_invoice", cgst=None) == []
 
 
 def test_a_bill_without_a_total_is_not_accepted():
