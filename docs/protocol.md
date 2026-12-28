@@ -47,6 +47,27 @@ from the frozen system, faults included.
   bills to be measured fairly.
 - The breakdown table got a split by number of pages. It only groups results that were there already.
 
+## The second version and the second test, written before any system read the new bills
+
+Added on 28 December 2026. The first test showed that amounts at the top of page 2 can be missed. The reader now searches every
+half of every page before it takes an amount as not printed (`search_every_page` in `bahi/extract`). We knew about the fault
+from test bills, so the first test cannot measure the repair. It keeps its numbers, and the first version stays in the code
+(`every_page=False`) so that they can be rebuilt.
+
+1. **What changed.** Only bills of more than one page are read differently. Prompts, checks and thresholds are the same. All 171
+   one-page bills of the first sets were replayed from their recorded calls and gave identical readings.
+2. **Practice.** 24 new two-page bills (`data/second`, seed 20270102). The reader is tuned on these only.
+3. **Second test.** 120 new bills (seed 20270103), 40 of them with two pages, against 6 in the first test. The totals come after
+   none to eight rows of page 2, or stand on page 1 before a page of terms, and page 1 may end with a sum carried over. One bill in
+   four has a problem. Because the mix is different, its overall numbers are not to be compared with those of the first test. Both
+   versions read all 120 bills, once, after a new freeze.
+4. **Which version we keep.** The new one, if on the 40 two-page bills it has fewer silent errors than the first and the share of
+   fields read correctly is not more than one point lower. Otherwise the product goes back to the first version. Both results are
+   published either way.
+5. **Photographed bills.** 30 new bills (seed 20270101) are printed, photographed with a phone and read once under the same freeze by
+   the version that is kept. Their answers were committed before a photo was taken. Nothing is tuned on them, and a photo is left out
+   only if a sheet is missing from it.
+
 ## The history of this repository
 
 Before the repository was published, its history was rebuilt once to leave out two files of private working notes, private links

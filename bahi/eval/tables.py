@@ -14,7 +14,7 @@ from pathlib import Path
 from ..schemas import FIELD_NAMES, LINE_FIELDS, Extraction, ManifestEntry, Reading, State
 from . import metrics as M
 from . import score as S
-from .runner import AS_OF, SYSTEMS, Paths, read_extractions, write_text
+from .runner import AS_OF, SETS, SYSTEMS, Paths, read_extractions, write_text
 from .score import Scored, score_bench, score_target
 
 LABELS = {
@@ -557,7 +557,7 @@ def failures_markdown(rows: list[dict]) -> str:
 
 
 def render(summary: dict) -> list[Table]:
-    out, on_development = [], summary["split"] == "dev"
+    out, on_development = [], SETS[summary["split"]].development
     if target := summary["target"]:
         fitted = threshold_note(target, on_development)
         out += [headline(target, fitted), fields_table(target),

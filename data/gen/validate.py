@@ -172,7 +172,7 @@ def check_entry(e: ManifestEntry, root: Path) -> list[str]:
     bad = check_truth(e)
     if not bad:
         bad = check_sums(e) + check_parties(e) + check_case(e)
-    if (e.layout in HELD_OUT) != e.held_out_layout or (e.held_out_layout and e.split != "test"):
+    if (e.layout in HELD_OUT) != e.held_out_layout or (e.held_out_layout and e.split in ("dev", "practice")):
         bad.append("held-out layout rule")
     return bad + check_images(e, root)
 

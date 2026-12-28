@@ -31,7 +31,9 @@ AMOUNTS = (*EQUATION, "invoice_total", "amount_in_words")
 
 
 def extract_bill(client, doc_id: str, corpus: str, images: list[bytes], *, fields: Sequence[str] = FIELD_NAMES,
-                 lines: bool = True) -> Extraction:
+                 lines: bool = True, every_page: bool = True) -> Extraction:
+    """``every_page=False`` is the first version, which our first test was run with. The two differ only on
+    bills of more than one page: see ``search_every_page``."""
     fields = [f for f in FIELD_NAMES if f in fields]
     out = Extraction(doc_id, corpus, client.model_id, {f: [] for f in fields})
 
@@ -68,8 +70,9 @@ def extract_bill(client, doc_id: str, corpus: str, images: list[bytes], *, field
         out.notices.append(Reason.INJECTION_SUSPECTED)
     elif quoted and quoted.finish_reason == "length":
         out.errors.append(f"p2.instructions: {CALL_FAILED}")     # the rest of the small print is unread, so a person looks
-    found = second_read(ask_more, upright, fields, out)
-    third_read(ask_more, upright, found, out)
+    elsewhere = {} if every_page and len(images) > 1 else None
+    found = second_read(ask_more, upright, fields, out, elsewhere)
+    third_read(ask_more, upright, found, out, elsewhere or {})
     return out
 
 
@@ -94,11 +97,15 @@ def right_way_up(ask: Callable, images: list[bytes]) -> list[bytes]:
     return out
 
 
-def second_read(ask: Callable, images: list[bytes], fields: list[str], out: Extraction) -> dict[str, str]:
+def second_read(ask: Callable, images: list[bytes], fields: list[str], out: Extraction,
+                elsewhere: dict[str, list[bytes]] | None = None) -> dict[str, str]:
     """Ask each question on the half of the page where such things usually are, and
     on the other half when p1 saw a value that this one does not have. Parties and
     dates are looked for on the first page, totals on the last; the second try takes
-    in the other pages of the bill too. Returns the half each reading came from."""
+    in the other pages of the bill too. Returns the half each reading came from.
+
+    With ``elsewhere``, an amount that is not on the lower half of the last page is looked for on all
+    the others, whatever p1 said. It is filled with the slices to look at closely for what turned up."""
     found = {}
     signed = None
     for usual, other in (("bottom", "top"), ("top", "bottom")):
@@ -116,10 +123,14 @@ def second_read(ask: Callable, images: list[bytes], fields: list[str], out: Extr
             reading = ask_field(ask, f"p2.{name}", half, name, prompts.question(name))
             if reading is None:
                 continue
-            if reading.state == State.ABSENT and out.readings[name][0].state == State.PRESENT:
+            seen_before = out.readings[name][0].state == State.PRESENT
+            if reading.state == State.ABSENT and (seen_before or (elsewhere is not None and usual == "bottom")):
                 missed[name] = reading
             else:
                 out.readings[name].append(reading)
+        if elsewhere is not None and usual == "bottom":
+            elsewhere |= search_every_page(ask, images, missed, out)
+            continue
         half = [slice_of(b, *HALVES[other]) for b in page] if missed else []
         half = half + images[1:] if usual == "top" else images[:-1] + half
         for name, first in missed.items():
@@ -132,6 +143,30 @@ def second_read(ask: Callable, images: list[bytes], fields: list[str], out: Extr
     return found
 
 
+def search_every_page(ask: Callable, images: list[bytes], missed: dict[str, Reading], out: Extraction) -> dict[str, list[bytes]]:
+    """On a bill of several pages the totals can stand at the top of the last page, or on an earlier page with
+    only the terms of sale after them. "Not on the page" counts as an answer only once every half of every page
+    was searched. Returns, for each amount that turned up, the slices on which to look closer."""
+    before = images[:-1]
+    places = (("upper", [slice_of(images[-1], *HALVES["top"])], lambda: [slice_of(images[-1], *s) for s in CLOSE_UPS["top"]]),
+              ("before", [slice_of(b, *HALVES[h]) for b in before for h in ("top", "bottom")],
+               lambda: [slice_of(b, *s) for b in reversed(before) for h in ("bottom", "top") for s in CLOSE_UPS[h]]))
+    left, turned_up = dict(missed), {}
+    for tag, halves, close_ups in places:
+        slices = None
+        for name in list(left):
+            reading = ask_field(ask, f"p2.{name}.{tag}", halves, name, prompts.question(name))
+            if reading is None or reading.state == State.ABSENT:
+                continue
+            slices = slices or close_ups()
+            out.readings[name].append(reading)
+            turned_up[name] = slices
+            del left[name]
+    for name, reading in left.items():
+        out.readings[name].append(reading)
+    return turned_up
+
+
 def signature(ask: Callable, half: list[bytes]) -> Reading | None:
     """The seller as the signature names it, or None on a bill that nobody signs for."""
     reading = ask_field(ask, "p2.supplier_name.signature", half, "supplier_name", prompts.signature())
@@ -142,15 +177,16 @@ def signature(ask: Callable, half: list[bytes]) -> Reading | None:
     return reading if reading.value else None
 
 
-def third_read(ask: Callable, images: list[bytes], found: dict[str, str], out: Extraction) -> None:
+def third_read(ask: Callable, images: list[bytes], found: dict[str, str], out: Extraction,
+               elsewhere: dict[str, list[bytes]]) -> None:
     """Look closer at what the first two reads leave open. If the amounts then do
     not add up, look again at every amount: is it the bill, or our reading?"""
     unsettled = [f for f, r in out.readings.items() if is_open(f, r)]
     unsettled = [f for f in unsettled if not (f in prompts.PARTY and gstin_by_name(ask, images, f, found, out))]
-    look_closer(ask, images, unsettled, found, out)
+    look_closer(ask, images, unsettled, found, out, elsewhere)
     if not adds_up(out.readings):
         read_twice = [f for f in AMOUNTS if f in found and all(r.pass_id != "p3" for r in out.readings[f])]
-        look_closer(ask, images, read_twice, found, out)
+        look_closer(ask, images, read_twice, found, out, elsewhere)
 
 
 def gstin_by_name(ask: Callable, images: list[bytes], name: str, found: dict[str, str], out: Extraction) -> bool:
@@ -167,7 +203,17 @@ def gstin_by_name(ask: Callable, images: list[bytes], name: str, found: dict[str
     return True
 
 
-def look_closer(ask: Callable, images: list[bytes], fields: list[str], found: dict[str, str], out: Extraction) -> None:
+def look_closer(ask: Callable, images: list[bytes], fields: list[str], found: dict[str, str], out: Extraction,
+                elsewhere: dict[str, list[bytes]]) -> None:
+    for name in fields:
+        # A slice without the amount says nothing against the read that saw it, so only a value is kept. If none
+        # comes, the first two reads still differ and a person decides.
+        for n, close_up in enumerate(elsewhere.get(name, []), 1):
+            reading = ask_field(ask, f"p3.{name}.elsewhere.{n}", [close_up], name, prompts.closer(name, None))
+            if reading and reading.state != State.ABSENT:
+                out.readings[name].append(reading)
+                break
+    fields = [f for f in fields if f not in elsewhere]
     pages = {"first": images[:1], "last": images[-1:], "any": images}
     for half, slices in CLOSE_UPS.items():
         for where in pages:

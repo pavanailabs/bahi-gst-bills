@@ -382,7 +382,7 @@ def stub_call(self, images, prompt, max_tokens):
 
 
 def stub_extract(prompt):
-    def extract_bill(client, doc_id, corpus, images, *, fields, lines):
+    def extract_bill(client, doc_id, corpus, images, *, fields, lines, every_page):
         readings, calls = {f: [] for f in fields}, []
         for p in ("p1", "p2.top"):
             answer = client.read(images, f"{prompt} {doc_id}", 50, CallTag(corpus, doc_id, p))

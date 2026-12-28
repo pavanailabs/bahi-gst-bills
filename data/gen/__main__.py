@@ -20,9 +20,9 @@ CHROME_ARGS = ["--disable-gpu", "--disable-partial-raster", "--disable-skia-runt
 TARGET = Path(__file__).resolve().parent.parent / "target"
 
 
-def make(renderer: Renderer, seed: int, split: str, index: int, slot: Slot, out: Path) -> ManifestEntry:
+def make(renderer: Renderer, seed: int, split: str, index: int, slot: Slot, out: Path, bill: B.Bill | None = None) -> ManifestEntry:
     doc_id = f"{split}-{index:03d}"
-    bill = B.build(seed, split, index, slot)
+    bill = bill or B.build(seed, split, index, slot)
     paths = []
     for page_no, (image, boxes) in enumerate(renderer.render(bill), 1):
         digest = hashlib.sha256(f"{seed}|{split}|{index}|{page_no}".encode()).digest()

@@ -16,8 +16,9 @@ from pathlib import Path
 from ..client import REPO, PatramClient, Recorder, ReplayClient, UnnamedBuild, _safe
 from . import freeze
 from .compare import compare_builds, recorded_builds
-from .runner import MANIFEST, RESULTS, Paths, RunStopped, limited, load_corpus, run_corpus
+from .runner import RESULTS, SETS, Paths, RunStopped, limited, load_corpus, run_corpus
 from .tables import summarise, write_all
+from .versions import write_versions
 
 DEFAULT_MODEL_ID = "patram1.5-7b-mlx-4bit"
 SCRATCH = REPO / ".cache" / "eval-limited"
@@ -33,7 +34,7 @@ def parse(argv: list[str] | None) -> argparse.Namespace:
                                       "(default: --model; a replay without it covers every recorded build)")
     p.add_argument("--hardware", help="the machine that serves the model, e.g. \"Apple M5 Pro, 64 GB\"; shown beside its speed")
     p.add_argument("--replay", action="store_true", help="use the recorded calls; needs no model and no GPU")
-    p.add_argument("--split", choices=("test", "dev"), default="test")
+    p.add_argument("--split", choices=tuple(SETS), help="one set of bills (default: every test set; a replay takes those that were run)")
     p.add_argument("--only", help="comma-separated: target and benchmark names (default: all; for dev, target only)")
     p.add_argument("--limit", type=int, help="first N documents of each set; written to .cache/, never published")
     p.add_argument("--bench-n", type=int, default=100, help="sample size per benchmark (a replay uses the recorded one)")
@@ -87,16 +88,30 @@ def read_everything(client, a: argparse.Namespace, names: list[str], out: Paths,
     return problems
 
 
-def main(argv: list[str] | None = None, client=None, manifest: Path = MANIFEST, published: Paths = Paths(RESULTS),
+def main(argv: list[str] | None = None, client=None, manifest: Path | None = None, published: Paths = Paths(RESULTS),
          benchmarks: dict | None = None) -> int:
     a = parse(argv)
     if benchmarks is None:
         from benchmarks import ALL as benchmarks
+    if a.split or a.only or manifest:
+        splits = [a.split or "test"]
+    elif a.replay:         # the first test and the benchmarks, then the sets that came later; the current version is shown last
+        splits = [s for s in ("test", "test2-first", "photo", "test2") if s == "test" or recorded_builds(published, s)]
+    else:
+        splits = ["test", "photo", "test2"]
+    worst = 0
+    for split in splits:
+        a.split = split
+        worst = max(worst, one_set(a, client, manifest or SETS[split].manifest, published, benchmarks))
+    return worst
+
+
+def one_set(a: argparse.Namespace, client, manifest: Path, published: Paths, benchmarks: dict) -> int:
     known = ["target", *benchmarks]
     names = a.only.split(",") if a.only else (known if a.split == "test" else ["target"])
     if unknown := set(names) - set(known):
         raise SystemExit(f"--only takes {', '.join(known)}; got {', '.join(sorted(unknown))}")
-    uses_test = a.split == "test" or names != ["target"]
+    uses_test = not SETS[a.split].development or names != ["target"]
     state = check_freeze(uses_test, a.replay)
 
     out = published
@@ -129,7 +144,7 @@ def main(argv: list[str] | None = None, client=None, manifest: Path = MANIFEST, 
         found, scored = summarise(out, c.model_id, a.split, manifest, benchmarks, shown, state)
         if scored:
             summary, folder = found | {"quantisation": quantisation}, tables_folder(out, c.model_id, a.split)
-            tables = write_all(folder, summary, scored, out)
+            tables = write_all(folder, summary, scored, out) + write_versions(folder, out, c.model_id, a.split, manifest)
     if not tables:
         print("There is no recorded run to build tables from.", file=sys.stderr)
         return 1

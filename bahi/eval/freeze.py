@@ -31,6 +31,8 @@ FOLDERS = ("bahi/extract", "bahi/verify", "baselines", "benchmarks")
 FILES = ("bahi/normalise.py", "bahi/gstin.py", "bahi/schemas.py", "bahi/client.py", "bahi/pipeline.py",
          "bahi/eval/metrics.py", "bahi/eval/score.py", "bahi/eval/runner.py")
 MANIFEST = "data/target/manifest.jsonl"
+SECOND = "data/second/manifest.jsonl"        # its practice bills are not frozen
+PHOTO = "data/photo/manifest.jsonl"          # the answers only: the photos are taken after the freeze
 SKIPPED_PARTS = {"__pycache__", "data"}      # benchmarks/data is downloaded, not part of the repository
 
 
@@ -39,7 +41,7 @@ def _sha(path: Path) -> str:
 
 
 def frozen_files(root: Path) -> list[str]:
-    found = {f for f in (*FILES, MANIFEST) if (root / f).exists()}
+    found = {f for f in (*FILES, MANIFEST, SECOND, PHOTO) if (root / f).exists()}
     for folder in FOLDERS:
         for p in (root / folder).rglob("*"):
             inside = p.relative_to(root / folder)
@@ -48,6 +50,8 @@ def frozen_files(root: Path) -> list[str]:
                 found.add(p.relative_to(root).as_posix())
     if MANIFEST in found:
         found |= {f"data/target/{p}" for e in read_manifest(root / MANIFEST) for p in e.image_paths}
+    if SECOND in found:
+        found |= {f"data/second/{p}" for e in read_manifest(root / SECOND, "test2") for p in e.image_paths}
     return sorted(found)
 
 
@@ -70,7 +74,7 @@ def status(root: Path = REPO) -> dict:
 
 def test_data_read(root: Path) -> bool:
     """Whether some system has already answered on the test split or a benchmark."""
-    return any(p.name != "dev.run.json" for p in (root / "results" / "records").glob("*/*.run.json"))
+    return any(p.name not in ("dev.run.json", "practice.run.json", "practice-first.run.json") for p in (root / "results" / "records").glob("*/*.run.json"))
 
 
 def _git(root: Path, *args: str) -> str:
@@ -88,7 +92,7 @@ def freeze(root: Path = REPO, reason: str | None = None) -> dict:
     files = hashes(root)
     if MANIFEST not in files:
         raise SystemExit("There is no manifest to freeze yet.")
-    dirty = _git(root, "status", "--porcelain", "--", *FOLDERS, *FILES, "data/target")
+    dirty = _git(root, "status", "--porcelain", "--", *FOLDERS, *FILES, "data")
     if dirty:
         raise SystemExit(f"Commit these first, so that the commit describes what is frozen:\n{dirty}")
     record = {"commit": _git(root, "rev-parse", "HEAD"),

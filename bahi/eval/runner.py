@@ -19,7 +19,7 @@ import os
 import shutil
 import time
 from collections.abc import Callable
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from datetime import date
 from pathlib import Path
 
@@ -35,6 +35,27 @@ BENCH_SEED = 20261228
 MAX_LOST = 3                      # give up when the endpoint is unreachable for this many documents in a row
 RESULTS = REPO / "results"
 MANIFEST = REPO / "data" / "target" / "manifest.jsonl"
+
+
+@dataclass(frozen=True)
+class BillSet:
+    """A set of labelled bills, and the version of the reader that reads it."""
+    manifest: Path
+    split: str                    # as the manifest names it
+    every_page: bool              # False: the first version, see bahi.extract.extract_bill
+    development: bool = False
+
+
+_SECOND, _PHOTO = (REPO / "data" / d / "manifest.jsonl" for d in ("second", "photo"))
+SETS = {
+    "dev": BillSet(MANIFEST, "dev", False, development=True),
+    "test": BillSet(MANIFEST, "test", False),
+    "practice-first": BillSet(_SECOND, "practice", False, development=True),
+    "practice": BillSet(_SECOND, "practice", True, development=True),
+    "test2-first": BillSet(_SECOND, "test2", False),
+    "test2": BillSet(_SECOND, "test2", True),
+    "photo": BillSet(_PHOTO, "photo", True),
+}
 
 
 class RunStopped(RuntimeError):
@@ -72,14 +93,15 @@ class Corpus:
     fields: tuple[str, ...] = FIELD_NAMES
     lines: bool = True
     seed: int | None = None       # benchmarks: how the sample was drawn
+    every_page: bool = True       # makes no difference to one page, which is all that the benchmarks have
 
 
 def target_corpus(manifest: Path, split: str) -> Corpus:
     docs = []
-    for e in read_manifest(manifest, split):
+    for e in read_manifest(manifest, SETS[split].split):
         paths = [manifest.parent / p for p in e.image_paths]
         docs.append(Doc(e.doc_id, lambda paths=paths: [page for p in paths for page in load_pages(p)]))
-    return Corpus(split, docs)
+    return Corpus(split, docs, every_page=SETS[split].every_page)
 
 
 def benchmark_corpus(bench, n: int, seed: int, need_images: bool) -> Corpus:
@@ -195,7 +217,8 @@ def read_document(client, doc: Doc, corpus: Corpus, policy: dict[str, dict], rec
 
     def bahi() -> BillResult:
         result, seen["patram"] = run_bill(client, doc.doc_id, corpus.name, images, fields=corpus.fields,
-                                          lines=corpus.lines, policy=policy["bahi"], as_of=AS_OF)
+                                          lines=corpus.lines, policy=policy["bahi"], as_of=AS_OF,
+                                          every_page=corpus.every_page)
         return result
 
     def first_pass() -> Extraction:
@@ -309,7 +332,7 @@ def _progress(corpus: str, i: int, n: int, doc_id: str, result: BillResult, extr
 
 
 def limited(corpus: Corpus, limit: int | None) -> Corpus:
-    return corpus if limit is None else Corpus(corpus.name, corpus.docs[:limit], corpus.fields, corpus.lines, corpus.seed)
+    return corpus if limit is None else replace(corpus, docs=corpus.docs[:limit])
 
 
 def load_corpus(name: str, split: str, manifest: Path, benchmarks: dict, bench_n: int, replay_from: Paths | None,

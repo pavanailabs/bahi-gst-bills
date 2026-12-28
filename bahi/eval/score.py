@@ -15,7 +15,7 @@ from pathlib import Path
 from ..normalise import decimal_str
 from ..schemas import CRITICAL_FIELDS, LINE_FIELDS, BillResult, ManifestEntry, Status, read_manifest
 from . import metrics as M
-from .runner import SYSTEMS, Paths, read_records
+from .runner import SETS, SYSTEMS, Paths, read_records
 
 
 @dataclass
@@ -55,7 +55,7 @@ def _reader(results: dict[str, dict[str, BillResult]]) -> str:
 
 def score_target(paths: Paths, model_id: str, split: str, manifest: Path) -> Scored:
     run, results = _records(paths, model_id, split)
-    listed = {e.doc_id: e for e in read_manifest(manifest, split)}
+    listed = {e.doc_id: e for e in read_manifest(manifest, SETS[split].split)}
     unknown = set(results["bahi"]) - set(listed)
     if unknown:
         raise ValueError(f"{split}: records for bills that are not in the manifest: {sorted(unknown)[:5]}")

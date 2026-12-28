@@ -198,6 +198,8 @@ def handwriting(image: Image.Image, boxes: list[dict], rng: random.Random) -> Im
     keep = _keep_clear(boxes)
     values = [b["box"] for b in boxes if b["f"]]
     for _ in range(800):
+        if not values:          # a page of terms
+            break
         b = rng.choice(values)
         x = int(b[0] + rng.uniform(-260, 260) * unit)
         y = int(b[1] + rng.uniform(-110, 110) * unit)

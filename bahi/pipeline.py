@@ -46,12 +46,12 @@ def _png(image) -> bytes:
 
 
 def run_bill(client, doc_id: str, corpus: str, images: list[bytes], *, fields=FIELD_NAMES, lines: bool = True,
-             policy=None, as_of: date | None = None) -> tuple[BillResult, Extraction]:
+             policy=None, as_of: date | None = None, every_page: bool = True) -> tuple[BillResult, Extraction]:
     """Read a bill with Patram and decide what can be trusted."""
     from .extract import extract_bill
     from .verify import decide
 
-    extraction = extract_bill(client, doc_id, corpus, images, fields=fields, lines=lines)
+    extraction = extract_bill(client, doc_id, corpus, images, fields=fields, lines=lines, every_page=every_page)
     return decide(extraction, policy=policy, as_of=as_of), extraction
 
 

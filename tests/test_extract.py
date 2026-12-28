@@ -147,9 +147,55 @@ def test_three_pages_use_first_top_and_last_bottom():
     assert last.width / last.height == pytest.approx(120 / 110, abs=0.02)
 
 
-def test_totals_that_are_not_on_the_last_page_are_looked_for_on_every_page():
-    client = Scripted(**{"p2.invoice_total": "none", "p2.invoice_total.top": "1,180.00", "p2.supplier_name.signature": "none"})
+TOTALS = ("total_taxable_value", "total_cgst", "total_sgst", "invoice_total", "amount_in_words")
+
+
+def without_totals():
+    values = {k: None if k in TOTALS else v for k, v in GOOD.items()}
+    return json.dumps({"values": values, "not_on_page": list(TOTALS), "unclear": []}, ensure_ascii=False)
+
+
+def test_a_total_that_the_first_read_missed_is_looked_for_on_the_upper_half_of_the_last_page():
+    script = {"p1": without_totals(), "p2.invoice_total": "none", "p2.invoice_total.upper": "1,180.00", "p3.invoice_total.elsewhere.1": "1,180.00"}
+    client = Scripted(**script)
     ex = run(client, images=[page(), page()])
+    assert [(r.pass_id, r.value) for r in ex.readings["invoice_total"]] == [("p1", None), ("p2", 118000), ("p3", 118000)]
+    assert "p2.invoice_total.before" not in client.tags
+    first = run(Scripted(**{"p1": without_totals(), "p2.invoice_total": "none"}), images=[page(), page()], every_page=False)
+    assert [r.state for r in first.readings["invoice_total"]] == [State.ABSENT] * 2      # the fault of the first version
+
+
+def test_totals_on_page_one_before_a_page_of_terms_are_found():
+    client = Scripted(**{"p2.invoice_total": "none", "p2.invoice_total.upper": "none", "p2.invoice_total.before": "1,180.00"})
+    ex = run(client, images=[page(), page()])
+    assert len(dict(zip(client.tags, client.images))["p2.invoice_total.before"]) == 2     # both halves of page 1
+    assert reading(ex, "invoice_total", "p2").value == 118000
+
+
+def test_a_closer_look_that_finds_nothing_does_not_outvote_the_read_that_saw_the_total():
+    client = Scripted(**{"p1": without_totals(), "p2.invoice_total": "none", "p2.invoice_total.upper": "1,180.00"})
+    ex = run(client, images=[page(), page()])        # every p3 answer is "none"
+    assert [r.state for r in ex.readings["invoice_total"]] == [State.ABSENT, State.PRESENT]
+
+
+def test_not_on_the_page_counts_only_after_every_half_was_searched():
+    client = Scripted(**{"p2.igst": "none", "p2.igst.upper": "none", "p2.igst.before": "none"})
+    ex = run(client, images=[page(), page(), page()])
+    seen = dict(zip(client.tags, client.images))
+    assert len(seen["p2.igst"]) == len(seen["p2.igst.upper"]) == 1 and len(seen["p2.igst.before"]) == 4
+    assert [r.state for r in ex.readings["igst"]] == [State.ABSENT] * 2
+
+
+def test_one_page_is_read_the_same_by_both_versions():
+    script = {"p2.invoice_total": "none", "p2.invoice_total.top": "1,180.00", "p2.cgst": "80.00"}
+    first, second = Scripted(**script), Scripted(**script)
+    a, b = run(first, every_page=False), run(second)
+    assert first.tags == second.tags and first.images == second.images and a.readings == b.readings
+
+
+def test_first_version_looks_for_totals_on_every_page_only_if_the_first_read_saw_them():
+    client = Scripted(**{"p2.invoice_total": "none", "p2.invoice_total.top": "1,180.00", "p2.supplier_name.signature": "none"})
+    ex = run(client, images=[page(), page()], every_page=False)
     seen = dict(zip(client.tags, client.images))
     assert len(seen["p2.invoice_total.top"]) == 2
     assert reading(ex, "invoice_total", "p2").value == 118000
