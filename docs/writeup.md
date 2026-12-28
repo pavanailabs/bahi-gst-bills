@@ -1,6 +1,6 @@
 # Bahi: GST purchase bills, read on the accountant's own laptop
 
-Patram Innovision Hackathon by BharatGen, Track 4 "Built for Bharat". Code, data and recorded model outputs: `<repository-url>`
+Patram Innovision Hackathon by BharatGen, Track 4 "Built for Bharat". Code, data and recorded model outputs: [https://github.com/pavanailabs/bahi-gst-bills](https://github.com/pavanailabs/bahi-gst-bills)
 
 ## Problem
 

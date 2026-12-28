@@ -104,7 +104,7 @@ TBD
 No GPU, no model and no Tesseract needed. You need [uv](https://docs.astral.sh/uv/) on macOS or Linux.
 
 ```bash
-git clone <repository-url> bahi && cd bahi
+git clone https://github.com/pavanailabs/bahi-gst-bills.git bahi && cd bahi
 uv sync
 uv run python -m bahi.eval --replay
 ```

@@ -8,7 +8,7 @@ typed here. ``say`` is read by the computer voice (spelled for the ear), ``capti
 VOICE = "Aman"
 RATE = 164                       # words a minute
 
-REPO_URL = "<repository URL>"    # TODO before the final build
+REPO_URL = "github.com/pavanailabs/bahi-gst-bills"
 BATCH_NAME = "Client A, October"
 REVIEWER = "Reviewer 1"
 
