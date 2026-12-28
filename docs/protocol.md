@@ -40,6 +40,9 @@ from the frozen system, faults included.
 - **What we changed: the app only.** A bill on which no total was found is no longer accepted there, and its blank amounts are
   put before the person (`unfound_amounts` in `app/review.py`). It flags none of the 60 development bills. The evaluation does
   not use it, and no published number includes it, because we knew the answer when we wrote it.
+- **A second app fault, found by our own audit.** When the checks mended a misread character in a GSTIN (O for 0, S for 5), the
+  decision and the published numbers used the mended GSTIN, but the app showed and exported the misread one. It now shows and
+  exports the mended one, so the product does what was measured. No published number changed.
 - **What we did not change.** The reading itself: it should search both halves of every page for a total. That needs new test
   bills to be measured fairly.
 - The breakdown table got a split by number of pages. It only groups results that were there already.

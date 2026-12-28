@@ -70,6 +70,8 @@ def shown(name: str, value, raw: str | None) -> str:
     kind = FIELDS[name].kind
     if value is None:
         return raw or ""
+    if name in ("supplier_gstin", "buyer_gstin"):
+        return value    # as mended by the checks (0 for O, 5 for S); the raw text still has the misread character
     if kind == "amount":
         return indian(value)
     if kind == "date":

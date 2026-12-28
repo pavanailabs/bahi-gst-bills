@@ -317,3 +317,15 @@ def test_line_rows_can_be_added_and_a_failed_bill_read_again(setup):
     assert client.get(url).json["bills"][0]["state"] == "waiting"
     worker.step()
     assert not client.get(f"{url}/bills/0001").json["failed"]
+
+
+def test_a_mended_gstin_is_shown_and_exported_as_mended():
+    """The checks read O as 0 and S as 5 where only a digit can stand; the person and the register get that value."""
+    from app.review import shown
+    from bahi.schemas import FIELDS
+
+    printed, misread = "29AAAZK5230K1ZQ", "29AAAZKS23OK1ZQ"
+    assert FIELDS["supplier_gstin"].normalise(misread) != printed
+    for name in ("supplier_gstin", "buyer_gstin"):
+        assert shown(name, printed, misread) == printed
+    assert shown("invoice_number", "KT38", "KT/38") == "KT/38"    # others stay as printed
