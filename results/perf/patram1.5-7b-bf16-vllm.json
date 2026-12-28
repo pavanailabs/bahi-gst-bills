@@ -1,0 +1,4995 @@
+{
+ "model_id": "patram1.5-7b-bf16-vllm",
+ "bits": null,
+ "measured_at": "2026-12-28T08:27:43+00:00",
+ "server": "other",
+ "machine": null,
+ "hardware": "NVIDIA L4, 24 GB",
+ "load_s": null,
+ "peak_memory_bytes": null,
+ "summary": {
+  "bills_read": 20,
+  "bills_failed": 0,
+  "pages": 22,
+  "calls": 473,
+  "bills_with_extraction_errors": 1,
+  "seconds_per_bill": {
+   "n": 20,
+   "median": 45.350849999999994,
+   "p95": 64.01641500000001
+  },
+  "seconds_per_page": {
+   "n": 20,
+   "median": 42.70905,
+   "p95": 53.34929
+  },
+  "mean_seconds_per_page": 41.999545454545455,
+  "pages_per_minute": 1.4285868894685008,
+  "prompts": {
+   "first_prompt": {
+    "total_s": {
+     "n": 20,
+     "median": 1.5701,
+     "p95": 3.34399
+    },
+    "before_first_token_s": null
+   },
+   "later_prompt": {
+    "total_s": {
+     "n": 60,
+     "median": 12.114650000000001,
+     "p95": 23.51030499999999
+    },
+    "before_first_token_s": null
+   },
+   "crop_first": {
+    "total_s": {
+     "n": 393,
+     "median": 0.4364,
+     "p95": 1.8423799999999988
+    },
+    "before_first_token_s": null
+   },
+   "crop_later": {
+    "total_s": null,
+    "before_first_token_s": null
+   }
+  },
+  "output_tokens_per_s": null,
+  "prompt_tokens_per_call": {
+   "n": 473,
+   "median": 2847.0,
+   "p95": 3042.0
+  },
+  "prompt_tokens_per_bill": {
+   "n": 20,
+   "median": 60949.5,
+   "p95": 96551.75000000001
+  },
+  "output_tokens_per_bill": {
+   "n": 20,
+   "median": 623.0,
+   "p95": 854.15
+  },
+  "mean_power_w": null,
+  "max_1min_power_w": null,
+  "idle_power_w": null,
+  "energy_per_page_j": null
+ },
+ "warnings": [],
+ "power": null,
+ "bills": [
+  {
+   "doc_id": "dev-000",
+   "pages": 1,
+   "seconds": 36.1751,
+   "error": null,
+   "extraction_errors": [],
+   "calls": [
+    {
+     "pass_id": "p1.upright",
+     "kind": "first_prompt",
+     "latency_s": 1.57,
+     "prompt_tokens": 2847,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1",
+     "kind": "later_prompt",
+     "latency_s": 12.1842,
+     "prompt_tokens": 3042,
+     "completion_tokens": 200,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1.lines",
+     "kind": "later_prompt",
+     "latency_s": 5.4936,
+     "prompt_tokens": 2928,
+     "completion_tokens": 90,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.instructions",
+     "kind": "later_prompt",
+     "latency_s": 1.2154,
+     "prompt_tokens": 2911,
+     "completion_tokens": 19,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name.signature",
+     "kind": "crop_first",
+     "latency_s": 3.0783,
+     "prompt_tokens": 2902,
+     "completion_tokens": 26,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value",
+     "kind": "crop_first",
+     "latency_s": 0.1944,
+     "prompt_tokens": 2873,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst",
+     "kind": "crop_first",
+     "latency_s": 0.1911,
+     "prompt_tokens": 2863,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst",
+     "kind": "crop_first",
+     "latency_s": 0.1957,
+     "prompt_tokens": 2863,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst",
+     "kind": "crop_first",
+     "latency_s": 0.1907,
+     "prompt_tokens": 2863,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off",
+     "kind": "crop_first",
+     "latency_s": 0.1909,
+     "prompt_tokens": 2864,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total",
+     "kind": "crop_first",
+     "latency_s": 0.1911,
+     "prompt_tokens": 2864,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words",
+     "kind": "crop_first",
+     "latency_s": 0.671,
+     "prompt_tokens": 2859,
+     "completion_tokens": 10,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value.top",
+     "kind": "crop_first",
+     "latency_s": 1.7973,
+     "prompt_tokens": 2873,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst.top",
+     "kind": "crop_first",
+     "latency_s": 0.4309,
+     "prompt_tokens": 2863,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst.top",
+     "kind": "crop_first",
+     "latency_s": 0.4312,
+     "prompt_tokens": 2863,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off.top",
+     "kind": "crop_first",
+     "latency_s": 0.3115,
+     "prompt_tokens": 2864,
+     "completion_tokens": 4,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total.top",
+     "kind": "crop_first",
+     "latency_s": 0.4326,
+     "prompt_tokens": 2864,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.doc_type",
+     "kind": "crop_first",
+     "latency_s": 0.2525,
+     "prompt_tokens": 2890,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_gstin",
+     "kind": "crop_first",
+     "latency_s": 0.7331,
+     "prompt_tokens": 2893,
+     "completion_tokens": 11,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_number",
+     "kind": "crop_first",
+     "latency_s": 0.3725,
+     "prompt_tokens": 2857,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_date",
+     "kind": "crop_first",
+     "latency_s": 0.4314,
+     "prompt_tokens": 2857,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_name",
+     "kind": "crop_first",
+     "latency_s": 1.276,
+     "prompt_tokens": 2899,
+     "completion_tokens": 20,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.3953,
+     "prompt_tokens": 2883,
+     "completion_tokens": 22,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.place_of_supply",
+     "kind": "crop_first",
+     "latency_s": 0.1929,
+     "prompt_tokens": 2870,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    }
+   ]
+  },
+  {
+   "doc_id": "dev-001",
+   "pages": 1,
+   "seconds": 63.4685,
+   "error": null,
+   "extraction_errors": [],
+   "calls": [
+    {
+     "pass_id": "p1.upright",
+     "kind": "first_prompt",
+     "latency_s": 1.6018,
+     "prompt_tokens": 2847,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1",
+     "kind": "later_prompt",
+     "latency_s": 14.6201,
+     "prompt_tokens": 3042,
+     "completion_tokens": 240,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1.lines",
+     "kind": "later_prompt",
+     "latency_s": 30.2752,
+     "prompt_tokens": 2928,
+     "completion_tokens": 498,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.instructions",
+     "kind": "later_prompt",
+     "latency_s": 0.4304,
+     "prompt_tokens": 2911,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name.signature",
+     "kind": "crop_first",
+     "latency_s": 1.9391,
+     "prompt_tokens": 2902,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value",
+     "kind": "crop_first",
+     "latency_s": 0.6131,
+     "prompt_tokens": 2873,
+     "completion_tokens": 9,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst",
+     "kind": "crop_first",
+     "latency_s": 0.1926,
+     "prompt_tokens": 2863,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst",
+     "kind": "crop_first",
+     "latency_s": 0.1933,
+     "prompt_tokens": 2863,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst",
+     "kind": "crop_first",
+     "latency_s": 0.6129,
+     "prompt_tokens": 2863,
+     "completion_tokens": 9,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off",
+     "kind": "crop_first",
+     "latency_s": 0.4937,
+     "prompt_tokens": 2864,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total",
+     "kind": "crop_first",
+     "latency_s": 0.6143,
+     "prompt_tokens": 2864,
+     "completion_tokens": 9,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words",
+     "kind": "crop_first",
+     "latency_s": 0.7931,
+     "prompt_tokens": 2859,
+     "completion_tokens": 12,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.doc_type",
+     "kind": "crop_first",
+     "latency_s": 1.6865,
+     "prompt_tokens": 2890,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_gstin",
+     "kind": "crop_first",
+     "latency_s": 0.8008,
+     "prompt_tokens": 2893,
+     "completion_tokens": 12,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_number",
+     "kind": "crop_first",
+     "latency_s": 0.3771,
+     "prompt_tokens": 2857,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_date",
+     "kind": "crop_first",
+     "latency_s": 0.4985,
+     "prompt_tokens": 2857,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_name",
+     "kind": "crop_first",
+     "latency_s": 0.9834,
+     "prompt_tokens": 2899,
+     "completion_tokens": 15,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.4666,
+     "prompt_tokens": 2883,
+     "completion_tokens": 23,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.place_of_supply",
+     "kind": "crop_first",
+     "latency_s": 0.32,
+     "prompt_tokens": 2870,
+     "completion_tokens": 4,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.supplier_gstin.half",
+     "kind": "crop_first",
+     "latency_s": 0.8024,
+     "prompt_tokens": 2883,
+     "completion_tokens": 12,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.buyer_gstin.half",
+     "kind": "crop_first",
+     "latency_s": 0.738,
+     "prompt_tokens": 2879,
+     "completion_tokens": 11,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    }
+   ]
+  },
+  {
+   "doc_id": "dev-002",
+   "pages": 1,
+   "seconds": 51.2275,
+   "error": null,
+   "extraction_errors": [],
+   "calls": [
+    {
+     "pass_id": "p1.upright",
+     "kind": "first_prompt",
+     "latency_s": 1.5715,
+     "prompt_tokens": 2847,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1",
+     "kind": "later_prompt",
+     "latency_s": 13.8304,
+     "prompt_tokens": 3042,
+     "completion_tokens": 227,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1.lines",
+     "kind": "later_prompt",
+     "latency_s": 23.3266,
+     "prompt_tokens": 2928,
+     "completion_tokens": 384,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.instructions",
+     "kind": "later_prompt",
+     "latency_s": 0.4918,
+     "prompt_tokens": 2911,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name.signature",
+     "kind": "crop_first",
+     "latency_s": 2.1486,
+     "prompt_tokens": 2524,
+     "completion_tokens": 16,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value",
+     "kind": "crop_first",
+     "latency_s": 0.1926,
+     "prompt_tokens": 2495,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst",
+     "kind": "crop_first",
+     "latency_s": 0.192,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst",
+     "kind": "crop_first",
+     "latency_s": 0.3676,
+     "prompt_tokens": 2485,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst",
+     "kind": "crop_first",
+     "latency_s": 0.1914,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off",
+     "kind": "crop_first",
+     "latency_s": 0.4876,
+     "prompt_tokens": 2486,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total",
+     "kind": "crop_first",
+     "latency_s": 0.3691,
+     "prompt_tokens": 2486,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words",
+     "kind": "crop_first",
+     "latency_s": 0.7833,
+     "prompt_tokens": 2481,
+     "completion_tokens": 12,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value.top",
+     "kind": "crop_first",
+     "latency_s": 1.4675,
+     "prompt_tokens": 2495,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst.top",
+     "kind": "crop_first",
+     "latency_s": 0.3673,
+     "prompt_tokens": 2485,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.doc_type",
+     "kind": "crop_first",
+     "latency_s": 0.2371,
+     "prompt_tokens": 2512,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_gstin",
+     "kind": "crop_first",
+     "latency_s": 0.7847,
+     "prompt_tokens": 2515,
+     "completion_tokens": 12,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_number",
+     "kind": "crop_first",
+     "latency_s": 0.1898,
+     "prompt_tokens": 2479,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_date",
+     "kind": "crop_first",
+     "latency_s": 0.4847,
+     "prompt_tokens": 2479,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_name",
+     "kind": "crop_first",
+     "latency_s": 0.9641,
+     "prompt_tokens": 2521,
+     "completion_tokens": 15,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.3765,
+     "prompt_tokens": 2505,
+     "completion_tokens": 22,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.place_of_supply",
+     "kind": "crop_first",
+     "latency_s": 0.427,
+     "prompt_tokens": 2492,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    }
+   ]
+  },
+  {
+   "doc_id": "dev-003",
+   "pages": 1,
+   "seconds": 51.0022,
+   "error": null,
+   "extraction_errors": [],
+   "calls": [
+    {
+     "pass_id": "p1.upright",
+     "kind": "first_prompt",
+     "latency_s": 1.5622,
+     "prompt_tokens": 2847,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1",
+     "kind": "later_prompt",
+     "latency_s": 13.4762,
+     "prompt_tokens": 3042,
+     "completion_tokens": 221,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1.lines",
+     "kind": "later_prompt",
+     "latency_s": 18.3942,
+     "prompt_tokens": 2928,
+     "completion_tokens": 303,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.instructions",
+     "kind": "later_prompt",
+     "latency_s": 1.2756,
+     "prompt_tokens": 2911,
+     "completion_tokens": 20,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name.signature",
+     "kind": "crop_first",
+     "latency_s": 2.131,
+     "prompt_tokens": 2524,
+     "completion_tokens": 16,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value",
+     "kind": "crop_first",
+     "latency_s": 0.5483,
+     "prompt_tokens": 2495,
+     "completion_tokens": 8,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst",
+     "kind": "crop_first",
+     "latency_s": 0.5467,
+     "prompt_tokens": 2485,
+     "completion_tokens": 8,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst",
+     "kind": "crop_first",
+     "latency_s": 0.5466,
+     "prompt_tokens": 2485,
+     "completion_tokens": 8,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst",
+     "kind": "crop_first",
+     "latency_s": 0.1906,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off",
+     "kind": "crop_first",
+     "latency_s": 0.1901,
+     "prompt_tokens": 2486,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total",
+     "kind": "crop_first",
+     "latency_s": 0.5479,
+     "prompt_tokens": 2486,
+     "completion_tokens": 8,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words",
+     "kind": "crop_first",
+     "latency_s": 1.0211,
+     "prompt_tokens": 2481,
+     "completion_tokens": 16,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.doc_type",
+     "kind": "crop_first",
+     "latency_s": 1.3462,
+     "prompt_tokens": 2512,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_gstin",
+     "kind": "crop_first",
+     "latency_s": 0.6667,
+     "prompt_tokens": 2515,
+     "completion_tokens": 10,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_number",
+     "kind": "crop_first",
+     "latency_s": 0.547,
+     "prompt_tokens": 2479,
+     "completion_tokens": 8,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_date",
+     "kind": "crop_first",
+     "latency_s": 0.4281,
+     "prompt_tokens": 2479,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_name",
+     "kind": "crop_first",
+     "latency_s": 0.9658,
+     "prompt_tokens": 2521,
+     "completion_tokens": 15,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.4391,
+     "prompt_tokens": 2505,
+     "completion_tokens": 23,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.place_of_supply",
+     "kind": "crop_first",
+     "latency_s": 0.3104,
+     "prompt_tokens": 2492,
+     "completion_tokens": 4,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.supplier_gstin.half",
+     "kind": "crop_first",
+     "latency_s": 0.6343,
+     "prompt_tokens": 2505,
+     "completion_tokens": 10,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.buyer_gstin.half",
+     "kind": "crop_first",
+     "latency_s": 1.4047,
+     "prompt_tokens": 2502,
+     "completion_tokens": 23,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.buyer_gstin.1",
+     "kind": "crop_first",
+     "latency_s": 2.2789,
+     "prompt_tokens": 2025,
+     "completion_tokens": 24,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    }
+   ]
+  },
+  {
+   "doc_id": "dev-004",
+   "pages": 1,
+   "seconds": 40.7756,
+   "error": null,
+   "extraction_errors": [],
+   "calls": [
+    {
+     "pass_id": "p1.upright",
+     "kind": "first_prompt",
+     "latency_s": 1.5977,
+     "prompt_tokens": 2847,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1",
+     "kind": "later_prompt",
+     "latency_s": 12.6093,
+     "prompt_tokens": 3042,
+     "completion_tokens": 207,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1.lines",
+     "kind": "later_prompt",
+     "latency_s": 16.8159,
+     "prompt_tokens": 2928,
+     "completion_tokens": 277,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.instructions",
+     "kind": "later_prompt",
+     "latency_s": 0.3137,
+     "prompt_tokens": 2911,
+     "completion_tokens": 4,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name.signature",
+     "kind": "crop_first",
+     "latency_s": 1.0502,
+     "prompt_tokens": 2104,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value",
+     "kind": "crop_first",
+     "latency_s": 0.3647,
+     "prompt_tokens": 2075,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst",
+     "kind": "crop_first",
+     "latency_s": 0.1883,
+     "prompt_tokens": 2065,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst",
+     "kind": "crop_first",
+     "latency_s": 0.1898,
+     "prompt_tokens": 2065,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst",
+     "kind": "crop_first",
+     "latency_s": 0.3061,
+     "prompt_tokens": 2065,
+     "completion_tokens": 4,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off",
+     "kind": "crop_first",
+     "latency_s": 0.3655,
+     "prompt_tokens": 2066,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total",
+     "kind": "crop_first",
+     "latency_s": 0.3636,
+     "prompt_tokens": 2066,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words",
+     "kind": "crop_first",
+     "latency_s": 0.1883,
+     "prompt_tokens": 2061,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.doc_type",
+     "kind": "crop_first",
+     "latency_s": 1.1222,
+     "prompt_tokens": 2092,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name",
+     "kind": "crop_first",
+     "latency_s": 1.0091,
+     "prompt_tokens": 2102,
+     "completion_tokens": 16,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_gstin",
+     "kind": "crop_first",
+     "latency_s": 0.6579,
+     "prompt_tokens": 2095,
+     "completion_tokens": 10,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_number",
+     "kind": "crop_first",
+     "latency_s": 0.3633,
+     "prompt_tokens": 2059,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_date",
+     "kind": "crop_first",
+     "latency_s": 0.4789,
+     "prompt_tokens": 2059,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_name",
+     "kind": "crop_first",
+     "latency_s": 0.8918,
+     "prompt_tokens": 2101,
+     "completion_tokens": 14,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.3587,
+     "prompt_tokens": 2085,
+     "completion_tokens": 22,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.place_of_supply",
+     "kind": "crop_first",
+     "latency_s": 0.2472,
+     "prompt_tokens": 2072,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    }
+   ]
+  },
+  {
+   "doc_id": "dev-005",
+   "pages": 1,
+   "seconds": 30.1894,
+   "error": null,
+   "extraction_errors": [],
+   "calls": [
+    {
+     "pass_id": "p1.upright",
+     "kind": "first_prompt",
+     "latency_s": 0.5153,
+     "prompt_tokens": 1016,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1",
+     "kind": "later_prompt",
+     "latency_s": 13.0656,
+     "prompt_tokens": 1211,
+     "completion_tokens": 229,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1.lines",
+     "kind": "later_prompt",
+     "latency_s": 4.9267,
+     "prompt_tokens": 1097,
+     "completion_tokens": 86,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.instructions",
+     "kind": "later_prompt",
+     "latency_s": 0.9717,
+     "prompt_tokens": 1080,
+     "completion_tokens": 16,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name.signature",
+     "kind": "crop_first",
+     "latency_s": 1.8721,
+     "prompt_tokens": 2902,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value",
+     "kind": "crop_first",
+     "latency_s": 0.1947,
+     "prompt_tokens": 2873,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst",
+     "kind": "crop_first",
+     "latency_s": 0.1936,
+     "prompt_tokens": 2863,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst",
+     "kind": "crop_first",
+     "latency_s": 0.1933,
+     "prompt_tokens": 2863,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst",
+     "kind": "crop_first",
+     "latency_s": 0.1942,
+     "prompt_tokens": 2863,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off",
+     "kind": "crop_first",
+     "latency_s": 0.1937,
+     "prompt_tokens": 2864,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total",
+     "kind": "crop_first",
+     "latency_s": 0.1936,
+     "prompt_tokens": 2864,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words",
+     "kind": "crop_first",
+     "latency_s": 0.1936,
+     "prompt_tokens": 2859,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total.top",
+     "kind": "crop_first",
+     "latency_s": 1.8183,
+     "prompt_tokens": 2864,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words.top",
+     "kind": "crop_first",
+     "latency_s": 0.733,
+     "prompt_tokens": 2859,
+     "completion_tokens": 11,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.doc_type",
+     "kind": "crop_first",
+     "latency_s": 0.2921,
+     "prompt_tokens": 2890,
+     "completion_tokens": 4,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_gstin",
+     "kind": "crop_first",
+     "latency_s": 0.6765,
+     "prompt_tokens": 2893,
+     "completion_tokens": 10,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_number",
+     "kind": "crop_first",
+     "latency_s": 0.3743,
+     "prompt_tokens": 2857,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_date",
+     "kind": "crop_first",
+     "latency_s": 0.3727,
+     "prompt_tokens": 2857,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_name",
+     "kind": "crop_first",
+     "latency_s": 1.1578,
+     "prompt_tokens": 2899,
+     "completion_tokens": 18,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.3972,
+     "prompt_tokens": 2883,
+     "completion_tokens": 22,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.place_of_supply",
+     "kind": "crop_first",
+     "latency_s": 0.1946,
+     "prompt_tokens": 2870,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    }
+   ]
+  },
+  {
+   "doc_id": "dev-006",
+   "pages": 2,
+   "seconds": 57.4664,
+   "error": null,
+   "extraction_errors": [],
+   "calls": [
+    {
+     "pass_id": "p1.upright",
+     "kind": "first_prompt",
+     "latency_s": 3.3425,
+     "prompt_tokens": 5676,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1",
+     "kind": "later_prompt",
+     "latency_s": 12.0451,
+     "prompt_tokens": 5871,
+     "completion_tokens": 180,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1.lines",
+     "kind": "later_prompt",
+     "latency_s": 27.0007,
+     "prompt_tokens": 5757,
+     "completion_tokens": 405,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.instructions",
+     "kind": "later_prompt",
+     "latency_s": 1.733,
+     "prompt_tokens": 5740,
+     "completion_tokens": 25,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name.signature",
+     "kind": "crop_first",
+     "latency_s": 1.2906,
+     "prompt_tokens": 2524,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value",
+     "kind": "crop_first",
+     "latency_s": 0.1924,
+     "prompt_tokens": 2495,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst",
+     "kind": "crop_first",
+     "latency_s": 0.1917,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst",
+     "kind": "crop_first",
+     "latency_s": 0.1909,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst",
+     "kind": "crop_first",
+     "latency_s": 0.1907,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off",
+     "kind": "crop_first",
+     "latency_s": 0.1916,
+     "prompt_tokens": 2486,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total",
+     "kind": "crop_first",
+     "latency_s": 0.193,
+     "prompt_tokens": 2486,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words",
+     "kind": "crop_first",
+     "latency_s": 0.1917,
+     "prompt_tokens": 2481,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value.top",
+     "kind": "crop_first",
+     "latency_s": 2.1678,
+     "prompt_tokens": 5324,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst.top",
+     "kind": "crop_first",
+     "latency_s": 0.4111,
+     "prompt_tokens": 5314,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off.top",
+     "kind": "crop_first",
+     "latency_s": 0.4075,
+     "prompt_tokens": 5315,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total.top",
+     "kind": "crop_first",
+     "latency_s": 0.4116,
+     "prompt_tokens": 5315,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.doc_type",
+     "kind": "crop_first",
+     "latency_s": 1.3498,
+     "prompt_tokens": 2512,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name",
+     "kind": "crop_first",
+     "latency_s": 1.0241,
+     "prompt_tokens": 2522,
+     "completion_tokens": 16,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_gstin",
+     "kind": "crop_first",
+     "latency_s": 0.7275,
+     "prompt_tokens": 2515,
+     "completion_tokens": 11,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_number",
+     "kind": "crop_first",
+     "latency_s": 0.3685,
+     "prompt_tokens": 2479,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_date",
+     "kind": "crop_first",
+     "latency_s": 0.3692,
+     "prompt_tokens": 2479,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_name",
+     "kind": "crop_first",
+     "latency_s": 1.2032,
+     "prompt_tokens": 2521,
+     "completion_tokens": 19,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.4385,
+     "prompt_tokens": 2505,
+     "completion_tokens": 23,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.place_of_supply",
+     "kind": "crop_first",
+     "latency_s": 0.251,
+     "prompt_tokens": 2492,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    }
+   ]
+  },
+  {
+   "doc_id": "dev-007",
+   "pages": 1,
+   "seconds": 46.406,
+   "error": null,
+   "extraction_errors": [],
+   "calls": [
+    {
+     "pass_id": "p1.upright",
+     "kind": "first_prompt",
+     "latency_s": 1.5528,
+     "prompt_tokens": 2847,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1",
+     "kind": "later_prompt",
+     "latency_s": 11.9453,
+     "prompt_tokens": 3042,
+     "completion_tokens": 196,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1.lines",
+     "kind": "later_prompt",
+     "latency_s": 20.2206,
+     "prompt_tokens": 2928,
+     "completion_tokens": 333,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.instructions",
+     "kind": "later_prompt",
+     "latency_s": 1.0337,
+     "prompt_tokens": 2911,
+     "completion_tokens": 16,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name.signature",
+     "kind": "crop_first",
+     "latency_s": 2.5729,
+     "prompt_tokens": 2524,
+     "completion_tokens": 23,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value",
+     "kind": "crop_first",
+     "latency_s": 0.4287,
+     "prompt_tokens": 2495,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst",
+     "kind": "crop_first",
+     "latency_s": 0.4285,
+     "prompt_tokens": 2485,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst",
+     "kind": "crop_first",
+     "latency_s": 0.4271,
+     "prompt_tokens": 2485,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst",
+     "kind": "crop_first",
+     "latency_s": 0.1897,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off",
+     "kind": "crop_first",
+     "latency_s": 0.309,
+     "prompt_tokens": 2486,
+     "completion_tokens": 4,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total",
+     "kind": "crop_first",
+     "latency_s": 0.428,
+     "prompt_tokens": 2486,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words",
+     "kind": "crop_first",
+     "latency_s": 0.8435,
+     "prompt_tokens": 2481,
+     "completion_tokens": 13,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.doc_type",
+     "kind": "crop_first",
+     "latency_s": 1.3494,
+     "prompt_tokens": 2512,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_gstin",
+     "kind": "crop_first",
+     "latency_s": 0.6673,
+     "prompt_tokens": 2515,
+     "completion_tokens": 10,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_number",
+     "kind": "crop_first",
+     "latency_s": 0.1904,
+     "prompt_tokens": 2479,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_date",
+     "kind": "crop_first",
+     "latency_s": 0.4865,
+     "prompt_tokens": 2479,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_name",
+     "kind": "crop_first",
+     "latency_s": 1.143,
+     "prompt_tokens": 2521,
+     "completion_tokens": 18,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.4386,
+     "prompt_tokens": 2505,
+     "completion_tokens": 23,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.place_of_supply",
+     "kind": "crop_first",
+     "latency_s": 0.191,
+     "prompt_tokens": 2492,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    }
+   ]
+  },
+  {
+   "doc_id": "dev-008",
+   "pages": 1,
+   "seconds": 42.385,
+   "error": null,
+   "extraction_errors": [],
+   "calls": [
+    {
+     "pass_id": "p1.upright",
+     "kind": "first_prompt",
+     "latency_s": 0.8065,
+     "prompt_tokens": 1652,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1",
+     "kind": "later_prompt",
+     "latency_s": 13.6594,
+     "prompt_tokens": 1847,
+     "completion_tokens": 234,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1.lines",
+     "kind": "later_prompt",
+     "latency_s": 11.3563,
+     "prompt_tokens": 1733,
+     "completion_tokens": 195,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.instructions",
+     "kind": "later_prompt",
+     "latency_s": 0.4156,
+     "prompt_tokens": 1716,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name.signature",
+     "kind": "crop_first",
+     "latency_s": 2.5047,
+     "prompt_tokens": 2902,
+     "completion_tokens": 18,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value",
+     "kind": "crop_first",
+     "latency_s": 0.4347,
+     "prompt_tokens": 2873,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst",
+     "kind": "crop_first",
+     "latency_s": 0.1942,
+     "prompt_tokens": 2863,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst",
+     "kind": "crop_first",
+     "latency_s": 0.4336,
+     "prompt_tokens": 2863,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst",
+     "kind": "crop_first",
+     "latency_s": 0.194,
+     "prompt_tokens": 2863,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off",
+     "kind": "crop_first",
+     "latency_s": 0.3137,
+     "prompt_tokens": 2864,
+     "completion_tokens": 4,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total",
+     "kind": "crop_first",
+     "latency_s": 0.4353,
+     "prompt_tokens": 2864,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words",
+     "kind": "crop_first",
+     "latency_s": 0.7331,
+     "prompt_tokens": 2859,
+     "completion_tokens": 11,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst.top",
+     "kind": "crop_first",
+     "latency_s": 1.8227,
+     "prompt_tokens": 2863,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.doc_type",
+     "kind": "crop_first",
+     "latency_s": 0.2354,
+     "prompt_tokens": 2890,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_gstin",
+     "kind": "crop_first",
+     "latency_s": 0.7363,
+     "prompt_tokens": 2893,
+     "completion_tokens": 11,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_number",
+     "kind": "crop_first",
+     "latency_s": 0.253,
+     "prompt_tokens": 2857,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_date",
+     "kind": "crop_first",
+     "latency_s": 0.4925,
+     "prompt_tokens": 2857,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_name",
+     "kind": "crop_first",
+     "latency_s": 1.338,
+     "prompt_tokens": 2899,
+     "completion_tokens": 21,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.397,
+     "prompt_tokens": 2883,
+     "completion_tokens": 22,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.place_of_supply",
+     "kind": "crop_first",
+     "latency_s": 0.1935,
+     "prompt_tokens": 2870,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.supplier_gstin.half",
+     "kind": "crop_first",
+     "latency_s": 0.7202,
+     "prompt_tokens": 2882,
+     "completion_tokens": 11,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.taxable_value.1",
+     "kind": "crop_first",
+     "latency_s": 1.566,
+     "prompt_tokens": 2872,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.taxable_value.2",
+     "kind": "crop_first",
+     "latency_s": 1.3721,
+     "prompt_tokens": 2644,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    }
+   ]
+  },
+  {
+   "doc_id": "dev-009",
+   "pages": 1,
+   "seconds": 44.2957,
+   "error": null,
+   "extraction_errors": [],
+   "calls": [
+    {
+     "pass_id": "p1.upright",
+     "kind": "first_prompt",
+     "latency_s": 1.5629,
+     "prompt_tokens": 2847,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1",
+     "kind": "later_prompt",
+     "latency_s": 14.56,
+     "prompt_tokens": 3042,
+     "completion_tokens": 239,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1.lines",
+     "kind": "later_prompt",
+     "latency_s": 13.0565,
+     "prompt_tokens": 2928,
+     "completion_tokens": 215,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.instructions",
+     "kind": "later_prompt",
+     "latency_s": 0.8545,
+     "prompt_tokens": 2911,
+     "completion_tokens": 13,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name.signature",
+     "kind": "crop_first",
+     "latency_s": 2.7191,
+     "prompt_tokens": 2902,
+     "completion_tokens": 21,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value",
+     "kind": "crop_first",
+     "latency_s": 0.1949,
+     "prompt_tokens": 2873,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst",
+     "kind": "crop_first",
+     "latency_s": 0.1925,
+     "prompt_tokens": 2863,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst",
+     "kind": "crop_first",
+     "latency_s": 0.1933,
+     "prompt_tokens": 2863,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst",
+     "kind": "crop_first",
+     "latency_s": 0.1932,
+     "prompt_tokens": 2863,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off",
+     "kind": "crop_first",
+     "latency_s": 0.1935,
+     "prompt_tokens": 2864,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total",
+     "kind": "crop_first",
+     "latency_s": 0.1935,
+     "prompt_tokens": 2864,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words",
+     "kind": "crop_first",
+     "latency_s": 0.1927,
+     "prompt_tokens": 2859,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value.top",
+     "kind": "crop_first",
+     "latency_s": 1.9908,
+     "prompt_tokens": 2873,
+     "completion_tokens": 9,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst.top",
+     "kind": "crop_first",
+     "latency_s": 0.493,
+     "prompt_tokens": 2863,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off.top",
+     "kind": "crop_first",
+     "latency_s": 0.3734,
+     "prompt_tokens": 2864,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total.top",
+     "kind": "crop_first",
+     "latency_s": 0.6128,
+     "prompt_tokens": 2864,
+     "completion_tokens": 9,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words.top",
+     "kind": "crop_first",
+     "latency_s": 0.6735,
+     "prompt_tokens": 2859,
+     "completion_tokens": 10,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.doc_type",
+     "kind": "crop_first",
+     "latency_s": 0.2272,
+     "prompt_tokens": 2890,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_gstin",
+     "kind": "crop_first",
+     "latency_s": 0.7369,
+     "prompt_tokens": 2893,
+     "completion_tokens": 11,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_number",
+     "kind": "crop_first",
+     "latency_s": 0.3758,
+     "prompt_tokens": 2857,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_date",
+     "kind": "crop_first",
+     "latency_s": 0.4934,
+     "prompt_tokens": 2857,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_name",
+     "kind": "crop_first",
+     "latency_s": 1.5792,
+     "prompt_tokens": 2899,
+     "completion_tokens": 25,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.3961,
+     "prompt_tokens": 2883,
+     "completion_tokens": 22,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.place_of_supply",
+     "kind": "crop_first",
+     "latency_s": 0.3147,
+     "prompt_tokens": 2870,
+     "completion_tokens": 4,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    }
+   ]
+  },
+  {
+   "doc_id": "dev-010",
+   "pages": 1,
+   "seconds": 43.0331,
+   "error": null,
+   "extraction_errors": [],
+   "calls": [
+    {
+     "pass_id": "p1.upright",
+     "kind": "first_prompt",
+     "latency_s": 1.6099,
+     "prompt_tokens": 2847,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1",
+     "kind": "later_prompt",
+     "latency_s": 13.1137,
+     "prompt_tokens": 3042,
+     "completion_tokens": 215,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1.lines",
+     "kind": "later_prompt",
+     "latency_s": 16.8128,
+     "prompt_tokens": 2928,
+     "completion_tokens": 277,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.instructions",
+     "kind": "later_prompt",
+     "latency_s": 0.4329,
+     "prompt_tokens": 2911,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name.signature",
+     "kind": "crop_first",
+     "latency_s": 2.4252,
+     "prompt_tokens": 2524,
+     "completion_tokens": 21,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value",
+     "kind": "crop_first",
+     "latency_s": 0.1915,
+     "prompt_tokens": 2495,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst",
+     "kind": "crop_first",
+     "latency_s": 0.1916,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst",
+     "kind": "crop_first",
+     "latency_s": 0.19,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst",
+     "kind": "crop_first",
+     "latency_s": 0.1899,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off",
+     "kind": "crop_first",
+     "latency_s": 0.19,
+     "prompt_tokens": 2486,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total",
+     "kind": "crop_first",
+     "latency_s": 0.429,
+     "prompt_tokens": 2486,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words",
+     "kind": "crop_first",
+     "latency_s": 1.081,
+     "prompt_tokens": 2481,
+     "completion_tokens": 17,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.doc_type",
+     "kind": "crop_first",
+     "latency_s": 1.3971,
+     "prompt_tokens": 2512,
+     "completion_tokens": 4,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_gstin",
+     "kind": "crop_first",
+     "latency_s": 0.7267,
+     "prompt_tokens": 2515,
+     "completion_tokens": 11,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_number",
+     "kind": "crop_first",
+     "latency_s": 0.3689,
+     "prompt_tokens": 2479,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_date",
+     "kind": "crop_first",
+     "latency_s": 0.4865,
+     "prompt_tokens": 2479,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_name",
+     "kind": "crop_first",
+     "latency_s": 1.2623,
+     "prompt_tokens": 2521,
+     "completion_tokens": 20,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.3792,
+     "prompt_tokens": 2505,
+     "completion_tokens": 22,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.place_of_supply",
+     "kind": "crop_first",
+     "latency_s": 0.192,
+     "prompt_tokens": 2492,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    }
+   ]
+  },
+  {
+   "doc_id": "dev-011",
+   "pages": 1,
+   "seconds": 47.4567,
+   "error": null,
+   "extraction_errors": [],
+   "calls": [
+    {
+     "pass_id": "p1.upright",
+     "kind": "first_prompt",
+     "latency_s": 1.5566,
+     "prompt_tokens": 2847,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1",
+     "kind": "later_prompt",
+     "latency_s": 13.523,
+     "prompt_tokens": 3042,
+     "completion_tokens": 222,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1.lines",
+     "kind": "later_prompt",
+     "latency_s": 12.2031,
+     "prompt_tokens": 2928,
+     "completion_tokens": 201,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.instructions",
+     "kind": "later_prompt",
+     "latency_s": 0.4338,
+     "prompt_tokens": 2911,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name.signature",
+     "kind": "crop_first",
+     "latency_s": 1.6497,
+     "prompt_tokens": 2902,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value",
+     "kind": "crop_first",
+     "latency_s": 0.4335,
+     "prompt_tokens": 2873,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst",
+     "kind": "crop_first",
+     "latency_s": 0.3121,
+     "prompt_tokens": 2863,
+     "completion_tokens": 4,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst",
+     "kind": "crop_first",
+     "latency_s": 0.3122,
+     "prompt_tokens": 2863,
+     "completion_tokens": 4,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst",
+     "kind": "crop_first",
+     "latency_s": 0.1913,
+     "prompt_tokens": 2863,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off",
+     "kind": "crop_first",
+     "latency_s": 0.3723,
+     "prompt_tokens": 2864,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total",
+     "kind": "crop_first",
+     "latency_s": 0.4341,
+     "prompt_tokens": 2864,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words",
+     "kind": "crop_first",
+     "latency_s": 0.1921,
+     "prompt_tokens": 2859,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst.top",
+     "kind": "crop_first",
+     "latency_s": 1.6273,
+     "prompt_tokens": 2863,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.doc_type",
+     "kind": "crop_first",
+     "latency_s": 0.2539,
+     "prompt_tokens": 2890,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name",
+     "kind": "crop_first",
+     "latency_s": 1.0345,
+     "prompt_tokens": 2900,
+     "completion_tokens": 16,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_gstin",
+     "kind": "crop_first",
+     "latency_s": 0.2547,
+     "prompt_tokens": 2893,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_number",
+     "kind": "crop_first",
+     "latency_s": 0.3714,
+     "prompt_tokens": 2857,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_date",
+     "kind": "crop_first",
+     "latency_s": 0.4321,
+     "prompt_tokens": 2857,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_name",
+     "kind": "crop_first",
+     "latency_s": 1.157,
+     "prompt_tokens": 2899,
+     "completion_tokens": 18,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.4572,
+     "prompt_tokens": 2883,
+     "completion_tokens": 23,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.place_of_supply",
+     "kind": "crop_first",
+     "latency_s": 0.2524,
+     "prompt_tokens": 2870,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.buyer_name.1",
+     "kind": "crop_first",
+     "latency_s": 1.638,
+     "prompt_tokens": 2907,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.buyer_gstin.1",
+     "kind": "crop_first",
+     "latency_s": 1.4537,
+     "prompt_tokens": 2883,
+     "completion_tokens": 23,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.igst.1",
+     "kind": "crop_first",
+     "latency_s": 1.1598,
+     "prompt_tokens": 2304,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.round_off.1",
+     "kind": "crop_first",
+     "latency_s": 0.3649,
+     "prompt_tokens": 2311,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.igst.2",
+     "kind": "crop_first",
+     "latency_s": 1.1541,
+     "prompt_tokens": 2304,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    }
+   ]
+  },
+  {
+   "doc_id": "dev-012",
+   "pages": 1,
+   "seconds": 32.5443,
+   "error": null,
+   "extraction_errors": [],
+   "calls": [
+    {
+     "pass_id": "p1.upright",
+     "kind": "first_prompt",
+     "latency_s": 0.5121,
+     "prompt_tokens": 1016,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1",
+     "kind": "later_prompt",
+     "latency_s": 10.666,
+     "prompt_tokens": 1211,
+     "completion_tokens": 187,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1.lines",
+     "kind": "later_prompt",
+     "latency_s": 9.1754,
+     "prompt_tokens": 1097,
+     "completion_tokens": 161,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.instructions",
+     "kind": "later_prompt",
+     "latency_s": 0.5758,
+     "prompt_tokens": 1080,
+     "completion_tokens": 9,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name.signature",
+     "kind": "crop_first",
+     "latency_s": 1.3259,
+     "prompt_tokens": 2524,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value",
+     "kind": "crop_first",
+     "latency_s": 0.4274,
+     "prompt_tokens": 2495,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst",
+     "kind": "crop_first",
+     "latency_s": 0.3091,
+     "prompt_tokens": 2485,
+     "completion_tokens": 4,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst",
+     "kind": "crop_first",
+     "latency_s": 0.3084,
+     "prompt_tokens": 2485,
+     "completion_tokens": 4,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst",
+     "kind": "crop_first",
+     "latency_s": 0.1902,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off",
+     "kind": "crop_first",
+     "latency_s": 0.1897,
+     "prompt_tokens": 2486,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total",
+     "kind": "crop_first",
+     "latency_s": 0.4281,
+     "prompt_tokens": 2486,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words",
+     "kind": "crop_first",
+     "latency_s": 0.1917,
+     "prompt_tokens": 2481,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.doc_type",
+     "kind": "crop_first",
+     "latency_s": 1.3432,
+     "prompt_tokens": 2512,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name",
+     "kind": "crop_first",
+     "latency_s": 1.4988,
+     "prompt_tokens": 2522,
+     "completion_tokens": 24,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.3798,
+     "prompt_tokens": 2515,
+     "completion_tokens": 22,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_number",
+     "kind": "crop_first",
+     "latency_s": 0.1903,
+     "prompt_tokens": 2479,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_date",
+     "kind": "crop_first",
+     "latency_s": 0.486,
+     "prompt_tokens": 2479,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_name",
+     "kind": "crop_first",
+     "latency_s": 1.1441,
+     "prompt_tokens": 2521,
+     "completion_tokens": 18,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.3784,
+     "prompt_tokens": 2505,
+     "completion_tokens": 22,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.place_of_supply",
+     "kind": "crop_first",
+     "latency_s": 0.3682,
+     "prompt_tokens": 2492,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    }
+   ]
+  },
+  {
+   "doc_id": "dev-013",
+   "pages": 2,
+   "seconds": 74.4268,
+   "error": null,
+   "extraction_errors": [],
+   "calls": [
+    {
+     "pass_id": "p1.upright",
+     "kind": "first_prompt",
+     "latency_s": 3.3723,
+     "prompt_tokens": 5676,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1",
+     "kind": "later_prompt",
+     "latency_s": 14.9221,
+     "prompt_tokens": 5871,
+     "completion_tokens": 223,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1.lines",
+     "kind": "later_prompt",
+     "latency_s": 28.6716,
+     "prompt_tokens": 5757,
+     "completion_tokens": 430,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.instructions",
+     "kind": "later_prompt",
+     "latency_s": 2.7893,
+     "prompt_tokens": 5740,
+     "completion_tokens": 41,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name.signature",
+     "kind": "crop_first",
+     "latency_s": 1.5949,
+     "prompt_tokens": 2902,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value",
+     "kind": "crop_first",
+     "latency_s": 0.1918,
+     "prompt_tokens": 2873,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst",
+     "kind": "crop_first",
+     "latency_s": 0.1908,
+     "prompt_tokens": 2863,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst",
+     "kind": "crop_first",
+     "latency_s": 0.1907,
+     "prompt_tokens": 2863,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst",
+     "kind": "crop_first",
+     "latency_s": 0.1914,
+     "prompt_tokens": 2863,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off",
+     "kind": "crop_first",
+     "latency_s": 0.1928,
+     "prompt_tokens": 2864,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total",
+     "kind": "crop_first",
+     "latency_s": 0.1892,
+     "prompt_tokens": 2864,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words",
+     "kind": "crop_first",
+     "latency_s": 0.191,
+     "prompt_tokens": 2859,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value.top",
+     "kind": "crop_first",
+     "latency_s": 3.7857,
+     "prompt_tokens": 5702,
+     "completion_tokens": 8,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst.top",
+     "kind": "crop_first",
+     "latency_s": 0.5247,
+     "prompt_tokens": 5692,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst.top",
+     "kind": "crop_first",
+     "latency_s": 0.5153,
+     "prompt_tokens": 5692,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off.top",
+     "kind": "crop_first",
+     "latency_s": 0.2595,
+     "prompt_tokens": 5693,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total.top",
+     "kind": "crop_first",
+     "latency_s": 0.6551,
+     "prompt_tokens": 5693,
+     "completion_tokens": 8,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words.top",
+     "kind": "crop_first",
+     "latency_s": 1.4421,
+     "prompt_tokens": 5688,
+     "completion_tokens": 20,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.doc_type",
+     "kind": "crop_first",
+     "latency_s": 1.672,
+     "prompt_tokens": 2890,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name",
+     "kind": "crop_first",
+     "latency_s": 1.1005,
+     "prompt_tokens": 2900,
+     "completion_tokens": 17,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_gstin",
+     "kind": "crop_first",
+     "latency_s": 0.7424,
+     "prompt_tokens": 2893,
+     "completion_tokens": 11,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_number",
+     "kind": "crop_first",
+     "latency_s": 0.3784,
+     "prompt_tokens": 2857,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_date",
+     "kind": "crop_first",
+     "latency_s": 0.4364,
+     "prompt_tokens": 2857,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_name",
+     "kind": "crop_first",
+     "latency_s": 0.9753,
+     "prompt_tokens": 2899,
+     "completion_tokens": 15,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.4622,
+     "prompt_tokens": 2883,
+     "completion_tokens": 23,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.place_of_supply",
+     "kind": "crop_first",
+     "latency_s": 0.4346,
+     "prompt_tokens": 2870,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.round_off.1",
+     "kind": "crop_first",
+     "latency_s": 1.207,
+     "prompt_tokens": 2311,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.round_off.2",
+     "kind": "crop_first",
+     "latency_s": 1.407,
+     "prompt_tokens": 2641,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    }
+   ]
+  },
+  {
+   "doc_id": "dev-014",
+   "pages": 1,
+   "seconds": 52.8167,
+   "error": null,
+   "extraction_errors": [],
+   "calls": [
+    {
+     "pass_id": "p1.upright",
+     "kind": "first_prompt",
+     "latency_s": 1.5702,
+     "prompt_tokens": 2847,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1",
+     "kind": "later_prompt",
+     "latency_s": 15.0432,
+     "prompt_tokens": 3042,
+     "completion_tokens": 247,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1.lines",
+     "kind": "later_prompt",
+     "latency_s": 13.6585,
+     "prompt_tokens": 2928,
+     "completion_tokens": 225,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.instructions",
+     "kind": "later_prompt",
+     "latency_s": 0.5547,
+     "prompt_tokens": 2911,
+     "completion_tokens": 8,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name.signature",
+     "kind": "crop_first",
+     "latency_s": 2.735,
+     "prompt_tokens": 2524,
+     "completion_tokens": 26,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value",
+     "kind": "crop_first",
+     "latency_s": 0.1903,
+     "prompt_tokens": 2495,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst",
+     "kind": "crop_first",
+     "latency_s": 0.1917,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst",
+     "kind": "crop_first",
+     "latency_s": 0.1901,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst",
+     "kind": "crop_first",
+     "latency_s": 0.1898,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off",
+     "kind": "crop_first",
+     "latency_s": 0.1903,
+     "prompt_tokens": 2486,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total",
+     "kind": "crop_first",
+     "latency_s": 0.191,
+     "prompt_tokens": 2486,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words",
+     "kind": "crop_first",
+     "latency_s": 0.7839,
+     "prompt_tokens": 2481,
+     "completion_tokens": 12,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value.top",
+     "kind": "crop_first",
+     "latency_s": 1.7011,
+     "prompt_tokens": 2495,
+     "completion_tokens": 9,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst.top",
+     "kind": "crop_first",
+     "latency_s": 0.6064,
+     "prompt_tokens": 2485,
+     "completion_tokens": 9,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst.top",
+     "kind": "crop_first",
+     "latency_s": 0.6046,
+     "prompt_tokens": 2485,
+     "completion_tokens": 9,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off.top",
+     "kind": "crop_first",
+     "latency_s": 0.487,
+     "prompt_tokens": 2486,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total.top",
+     "kind": "crop_first",
+     "latency_s": 0.6065,
+     "prompt_tokens": 2486,
+     "completion_tokens": 9,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.doc_type",
+     "kind": "crop_first",
+     "latency_s": 0.2305,
+     "prompt_tokens": 2512,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_gstin",
+     "kind": "crop_first",
+     "latency_s": 0.7262,
+     "prompt_tokens": 2515,
+     "completion_tokens": 11,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_number",
+     "kind": "crop_first",
+     "latency_s": 0.3669,
+     "prompt_tokens": 2479,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_date",
+     "kind": "crop_first",
+     "latency_s": 0.4865,
+     "prompt_tokens": 2479,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_name",
+     "kind": "crop_first",
+     "latency_s": 1.4401,
+     "prompt_tokens": 2521,
+     "completion_tokens": 23,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.3787,
+     "prompt_tokens": 2505,
+     "completion_tokens": 22,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.place_of_supply",
+     "kind": "crop_first",
+     "latency_s": 0.1919,
+     "prompt_tokens": 2492,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.taxable_value.1",
+     "kind": "crop_first",
+     "latency_s": 1.4017,
+     "prompt_tokens": 2017,
+     "completion_tokens": 9,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.cgst.1",
+     "kind": "crop_first",
+     "latency_s": 0.5942,
+     "prompt_tokens": 2007,
+     "completion_tokens": 9,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.sgst.1",
+     "kind": "crop_first",
+     "latency_s": 0.5955,
+     "prompt_tokens": 2007,
+     "completion_tokens": 9,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.round_off.1",
+     "kind": "crop_first",
+     "latency_s": 0.4784,
+     "prompt_tokens": 2014,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.invoice_total.1",
+     "kind": "crop_first",
+     "latency_s": 0.4201,
+     "prompt_tokens": 2006,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.igst.1",
+     "kind": "crop_first",
+     "latency_s": 1.5579,
+     "prompt_tokens": 2862,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.amount_in_words.1",
+     "kind": "crop_first",
+     "latency_s": 0.7919,
+     "prompt_tokens": 2860,
+     "completion_tokens": 12,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.igst.2",
+     "kind": "crop_first",
+     "latency_s": 1.3745,
+     "prompt_tokens": 2634,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    }
+   ]
+  },
+  {
+   "doc_id": "dev-015",
+   "pages": 1,
+   "seconds": 32.6492,
+   "error": null,
+   "extraction_errors": [],
+   "calls": [
+    {
+     "pass_id": "p1.upright",
+     "kind": "first_prompt",
+     "latency_s": 1.5777,
+     "prompt_tokens": 2847,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1",
+     "kind": "later_prompt",
+     "latency_s": 14.5159,
+     "prompt_tokens": 3042,
+     "completion_tokens": 238,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1.lines",
+     "kind": "later_prompt",
+     "latency_s": 5.5565,
+     "prompt_tokens": 2928,
+     "completion_tokens": 91,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.instructions",
+     "kind": "later_prompt",
+     "latency_s": 0.2549,
+     "prompt_tokens": 2911,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name.signature",
+     "kind": "crop_first",
+     "latency_s": 1.63,
+     "prompt_tokens": 2524,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value",
+     "kind": "crop_first",
+     "latency_s": 0.1919,
+     "prompt_tokens": 2495,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst",
+     "kind": "crop_first",
+     "latency_s": 0.1912,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst",
+     "kind": "crop_first",
+     "latency_s": 0.1901,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst",
+     "kind": "crop_first",
+     "latency_s": 0.191,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off",
+     "kind": "crop_first",
+     "latency_s": 0.1902,
+     "prompt_tokens": 2486,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total",
+     "kind": "crop_first",
+     "latency_s": 0.1912,
+     "prompt_tokens": 2486,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words",
+     "kind": "crop_first",
+     "latency_s": 0.1917,
+     "prompt_tokens": 2481,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total.top",
+     "kind": "crop_first",
+     "latency_s": 1.703,
+     "prompt_tokens": 2486,
+     "completion_tokens": 9,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words.top",
+     "kind": "crop_first",
+     "latency_s": 0.5459,
+     "prompt_tokens": 2481,
+     "completion_tokens": 8,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.doc_type",
+     "kind": "crop_first",
+     "latency_s": 0.2806,
+     "prompt_tokens": 2512,
+     "completion_tokens": 4,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.3796,
+     "prompt_tokens": 2515,
+     "completion_tokens": 22,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_number",
+     "kind": "crop_first",
+     "latency_s": 0.3675,
+     "prompt_tokens": 2479,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_date",
+     "kind": "crop_first",
+     "latency_s": 0.4876,
+     "prompt_tokens": 2479,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_name",
+     "kind": "crop_first",
+     "latency_s": 0.9053,
+     "prompt_tokens": 2521,
+     "completion_tokens": 14,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.3797,
+     "prompt_tokens": 2505,
+     "completion_tokens": 22,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.place_of_supply",
+     "kind": "crop_first",
+     "latency_s": 0.3101,
+     "prompt_tokens": 2492,
+     "completion_tokens": 4,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    }
+   ]
+  },
+  {
+   "doc_id": "dev-016",
+   "pages": 1,
+   "seconds": 48.8567,
+   "error": null,
+   "extraction_errors": [],
+   "calls": [
+    {
+     "pass_id": "p1.upright",
+     "kind": "first_prompt",
+     "latency_s": 1.5944,
+     "prompt_tokens": 2847,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1",
+     "kind": "later_prompt",
+     "latency_s": 15.4764,
+     "prompt_tokens": 3042,
+     "completion_tokens": 254,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1.lines",
+     "kind": "later_prompt",
+     "latency_s": 16.0227,
+     "prompt_tokens": 2928,
+     "completion_tokens": 264,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.instructions",
+     "kind": "later_prompt",
+     "latency_s": 0.191,
+     "prompt_tokens": 2911,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name.signature",
+     "kind": "crop_first",
+     "latency_s": 2.7849,
+     "prompt_tokens": 2902,
+     "completion_tokens": 21,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value",
+     "kind": "crop_first",
+     "latency_s": 0.6133,
+     "prompt_tokens": 2873,
+     "completion_tokens": 9,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst",
+     "kind": "crop_first",
+     "latency_s": 0.6123,
+     "prompt_tokens": 2863,
+     "completion_tokens": 9,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst",
+     "kind": "crop_first",
+     "latency_s": 0.6137,
+     "prompt_tokens": 2863,
+     "completion_tokens": 9,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst",
+     "kind": "crop_first",
+     "latency_s": 0.1926,
+     "prompt_tokens": 2863,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off",
+     "kind": "crop_first",
+     "latency_s": 0.1925,
+     "prompt_tokens": 2864,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total",
+     "kind": "crop_first",
+     "latency_s": 0.6128,
+     "prompt_tokens": 2864,
+     "completion_tokens": 9,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words",
+     "kind": "crop_first",
+     "latency_s": 1.0923,
+     "prompt_tokens": 2859,
+     "completion_tokens": 17,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.doc_type",
+     "kind": "crop_first",
+     "latency_s": 1.7265,
+     "prompt_tokens": 2890,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_gstin",
+     "kind": "crop_first",
+     "latency_s": 0.7982,
+     "prompt_tokens": 2893,
+     "completion_tokens": 12,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_number",
+     "kind": "crop_first",
+     "latency_s": 0.6165,
+     "prompt_tokens": 2857,
+     "completion_tokens": 9,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_date",
+     "kind": "crop_first",
+     "latency_s": 0.4951,
+     "prompt_tokens": 2857,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_name",
+     "kind": "crop_first",
+     "latency_s": 1.1658,
+     "prompt_tokens": 2899,
+     "completion_tokens": 18,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.4032,
+     "prompt_tokens": 2883,
+     "completion_tokens": 22,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.place_of_supply",
+     "kind": "crop_first",
+     "latency_s": 0.3802,
+     "prompt_tokens": 2870,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    }
+   ]
+  },
+  {
+   "doc_id": "dev-017",
+   "pages": 1,
+   "seconds": 41.6867,
+   "error": null,
+   "extraction_errors": [],
+   "calls": [
+    {
+     "pass_id": "p1.upright",
+     "kind": "first_prompt",
+     "latency_s": 1.5706,
+     "prompt_tokens": 2847,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1",
+     "kind": "later_prompt",
+     "latency_s": 12.4854,
+     "prompt_tokens": 3042,
+     "completion_tokens": 205,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1.lines",
+     "kind": "later_prompt",
+     "latency_s": 10.4481,
+     "prompt_tokens": 2928,
+     "completion_tokens": 172,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.instructions",
+     "kind": "later_prompt",
+     "latency_s": 1.8192,
+     "prompt_tokens": 2911,
+     "completion_tokens": 29,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name.signature",
+     "kind": "crop_first",
+     "latency_s": 2.2521,
+     "prompt_tokens": 2524,
+     "completion_tokens": 18,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value",
+     "kind": "crop_first",
+     "latency_s": 0.1934,
+     "prompt_tokens": 2495,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst",
+     "kind": "crop_first",
+     "latency_s": 0.1921,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst",
+     "kind": "crop_first",
+     "latency_s": 0.1903,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst",
+     "kind": "crop_first",
+     "latency_s": 0.1902,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off",
+     "kind": "crop_first",
+     "latency_s": 0.1907,
+     "prompt_tokens": 2486,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total",
+     "kind": "crop_first",
+     "latency_s": 0.4313,
+     "prompt_tokens": 2486,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words",
+     "kind": "crop_first",
+     "latency_s": 0.6642,
+     "prompt_tokens": 2481,
+     "completion_tokens": 10,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value.top",
+     "kind": "crop_first",
+     "latency_s": 1.5115,
+     "prompt_tokens": 2495,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst.top",
+     "kind": "crop_first",
+     "latency_s": 0.4278,
+     "prompt_tokens": 2485,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst.top",
+     "kind": "crop_first",
+     "latency_s": 0.4272,
+     "prompt_tokens": 2485,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off.top",
+     "kind": "crop_first",
+     "latency_s": 0.4856,
+     "prompt_tokens": 2486,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.doc_type",
+     "kind": "crop_first",
+     "latency_s": 0.2206,
+     "prompt_tokens": 2512,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_gstin",
+     "kind": "crop_first",
+     "latency_s": 0.7859,
+     "prompt_tokens": 2515,
+     "completion_tokens": 12,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_number",
+     "kind": "crop_first",
+     "latency_s": 0.3687,
+     "prompt_tokens": 2479,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_date",
+     "kind": "crop_first",
+     "latency_s": 0.4275,
+     "prompt_tokens": 2479,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_name",
+     "kind": "crop_first",
+     "latency_s": 1.2022,
+     "prompt_tokens": 2521,
+     "completion_tokens": 19,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.4983,
+     "prompt_tokens": 2505,
+     "completion_tokens": 24,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.place_of_supply",
+     "kind": "crop_first",
+     "latency_s": 0.1899,
+     "prompt_tokens": 2492,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.buyer_gstin.half",
+     "kind": "crop_first",
+     "latency_s": 0.6932,
+     "prompt_tokens": 2502,
+     "completion_tokens": 11,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.buyer_gstin.1",
+     "kind": "crop_first",
+     "latency_s": 2.2159,
+     "prompt_tokens": 2025,
+     "completion_tokens": 23,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    }
+   ]
+  },
+  {
+   "doc_id": "dev-018",
+   "pages": 1,
+   "seconds": 48.6051,
+   "error": null,
+   "extraction_errors": [],
+   "calls": [
+    {
+     "pass_id": "p1.upright",
+     "kind": "first_prompt",
+     "latency_s": 1.348,
+     "prompt_tokens": 2460,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1",
+     "kind": "later_prompt",
+     "latency_s": 13.3417,
+     "prompt_tokens": 2655,
+     "completion_tokens": 222,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1.lines",
+     "kind": "later_prompt",
+     "latency_s": 14.6639,
+     "prompt_tokens": 2541,
+     "completion_tokens": 245,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.instructions",
+     "kind": "later_prompt",
+     "latency_s": 0.4271,
+     "prompt_tokens": 2524,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name.signature",
+     "kind": "crop_first",
+     "latency_s": 1.6258,
+     "prompt_tokens": 2902,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value",
+     "kind": "crop_first",
+     "latency_s": 0.2047,
+     "prompt_tokens": 2873,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst",
+     "kind": "crop_first",
+     "latency_s": 0.2016,
+     "prompt_tokens": 2863,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst",
+     "kind": "crop_first",
+     "latency_s": 0.1986,
+     "prompt_tokens": 2863,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst",
+     "kind": "crop_first",
+     "latency_s": 0.1978,
+     "prompt_tokens": 2863,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off",
+     "kind": "crop_first",
+     "latency_s": 0.1987,
+     "prompt_tokens": 2864,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total",
+     "kind": "crop_first",
+     "latency_s": 0.1997,
+     "prompt_tokens": 2864,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words",
+     "kind": "crop_first",
+     "latency_s": 0.1987,
+     "prompt_tokens": 2859,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value.top",
+     "kind": "crop_first",
+     "latency_s": 1.8719,
+     "prompt_tokens": 2873,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst.top",
+     "kind": "crop_first",
+     "latency_s": 0.4455,
+     "prompt_tokens": 2863,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off.top",
+     "kind": "crop_first",
+     "latency_s": 0.3808,
+     "prompt_tokens": 2864,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total.top",
+     "kind": "crop_first",
+     "latency_s": 0.4483,
+     "prompt_tokens": 2864,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.doc_type",
+     "kind": "crop_first",
+     "latency_s": 0.2656,
+     "prompt_tokens": 2890,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name",
+     "kind": "crop_first",
+     "latency_s": 1.1659,
+     "prompt_tokens": 2900,
+     "completion_tokens": 18,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_gstin",
+     "kind": "crop_first",
+     "latency_s": 0.7432,
+     "prompt_tokens": 2893,
+     "completion_tokens": 11,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_number",
+     "kind": "crop_first",
+     "latency_s": 0.3821,
+     "prompt_tokens": 2857,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_date",
+     "kind": "crop_first",
+     "latency_s": 0.4999,
+     "prompt_tokens": 2857,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_name",
+     "kind": "crop_first",
+     "latency_s": 1.1685,
+     "prompt_tokens": 2899,
+     "completion_tokens": 18,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.4048,
+     "prompt_tokens": 2883,
+     "completion_tokens": 22,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.place_of_supply",
+     "kind": "crop_first",
+     "latency_s": 0.3814,
+     "prompt_tokens": 2870,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.supplier_gstin.half",
+     "kind": "crop_first",
+     "latency_s": 0.7449,
+     "prompt_tokens": 2882,
+     "completion_tokens": 11,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.supplier_gstin.1",
+     "kind": "crop_first",
+     "latency_s": 1.9391,
+     "prompt_tokens": 2654,
+     "completion_tokens": 11,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    }
+   ]
+  },
+  {
+   "doc_id": "dev-019",
+   "pages": 1,
+   "seconds": 38.5233,
+   "error": null,
+   "extraction_errors": [
+    "p1: no usable answer for document_title, supplier_name, supplier_gstin, invoice_number, invoice_date, buyer_name, buyer_gstin, place_of_supply, total_taxable_value, total_cgst, total_sgst, total_igst, round_off, invoice_total, amount_in_words"
+   ],
+   "calls": [
+    {
+     "pass_id": "p1.upright",
+     "kind": "first_prompt",
+     "latency_s": 1.5585,
+     "prompt_tokens": 2847,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1",
+     "kind": "later_prompt",
+     "latency_s": 0.3842,
+     "prompt_tokens": 3042,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p1.lines",
+     "kind": "later_prompt",
+     "latency_s": 12.512,
+     "prompt_tokens": 2928,
+     "completion_tokens": 206,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.instructions",
+     "kind": "later_prompt",
+     "latency_s": 0.4336,
+     "prompt_tokens": 2911,
+     "completion_tokens": 6,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_name.signature",
+     "kind": "crop_first",
+     "latency_s": 2.2054,
+     "prompt_tokens": 2524,
+     "completion_tokens": 17,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.taxable_value",
+     "kind": "crop_first",
+     "latency_s": 0.1935,
+     "prompt_tokens": 2495,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.cgst",
+     "kind": "crop_first",
+     "latency_s": 0.1914,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.sgst",
+     "kind": "crop_first",
+     "latency_s": 0.1911,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.igst",
+     "kind": "crop_first",
+     "latency_s": 0.1904,
+     "prompt_tokens": 2485,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.round_off",
+     "kind": "crop_first",
+     "latency_s": 0.1903,
+     "prompt_tokens": 2486,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_total",
+     "kind": "crop_first",
+     "latency_s": 0.3706,
+     "prompt_tokens": 2486,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.amount_in_words",
+     "kind": "crop_first",
+     "latency_s": 1.0203,
+     "prompt_tokens": 2481,
+     "completion_tokens": 16,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.doc_type",
+     "kind": "crop_first",
+     "latency_s": 1.4042,
+     "prompt_tokens": 2512,
+     "completion_tokens": 4,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.supplier_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.3796,
+     "prompt_tokens": 2515,
+     "completion_tokens": 22,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_number",
+     "kind": "crop_first",
+     "latency_s": 0.3675,
+     "prompt_tokens": 2479,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.invoice_date",
+     "kind": "crop_first",
+     "latency_s": 0.4868,
+     "prompt_tokens": 2479,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_name",
+     "kind": "crop_first",
+     "latency_s": 0.9651,
+     "prompt_tokens": 2521,
+     "completion_tokens": 15,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.buyer_gstin",
+     "kind": "crop_first",
+     "latency_s": 1.4383,
+     "prompt_tokens": 2505,
+     "completion_tokens": 23,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p2.place_of_supply",
+     "kind": "crop_first",
+     "latency_s": 0.2517,
+     "prompt_tokens": 2492,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.doc_type.1",
+     "kind": "crop_first",
+     "latency_s": 1.1592,
+     "prompt_tokens": 2002,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.supplier_name.1",
+     "kind": "crop_first",
+     "latency_s": 1.0655,
+     "prompt_tokens": 2051,
+     "completion_tokens": 17,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.supplier_gstin.1",
+     "kind": "crop_first",
+     "latency_s": 0.7146,
+     "prompt_tokens": 2038,
+     "completion_tokens": 11,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.invoice_number.1",
+     "kind": "crop_first",
+     "latency_s": 0.3619,
+     "prompt_tokens": 2013,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.invoice_date.1",
+     "kind": "crop_first",
+     "latency_s": 0.4778,
+     "prompt_tokens": 2002,
+     "completion_tokens": 7,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.buyer_name.1",
+     "kind": "crop_first",
+     "latency_s": 0.9482,
+     "prompt_tokens": 2052,
+     "completion_tokens": 15,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.buyer_gstin.1",
+     "kind": "crop_first",
+     "latency_s": 1.4137,
+     "prompt_tokens": 2028,
+     "completion_tokens": 23,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.place_of_supply.1",
+     "kind": "crop_first",
+     "latency_s": 0.3028,
+     "prompt_tokens": 2006,
+     "completion_tokens": 4,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.taxable_value.1",
+     "kind": "crop_first",
+     "latency_s": 1.614,
+     "prompt_tokens": 2872,
+     "completion_tokens": 3,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.cgst.1",
+     "kind": "crop_first",
+     "latency_s": 0.1926,
+     "prompt_tokens": 2862,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.sgst.1",
+     "kind": "crop_first",
+     "latency_s": 0.1925,
+     "prompt_tokens": 2862,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.igst.1",
+     "kind": "crop_first",
+     "latency_s": 0.1925,
+     "prompt_tokens": 2862,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.round_off.1",
+     "kind": "crop_first",
+     "latency_s": 0.1937,
+     "prompt_tokens": 2869,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.invoice_total.1",
+     "kind": "crop_first",
+     "latency_s": 0.3728,
+     "prompt_tokens": 2861,
+     "completion_tokens": 5,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.amount_in_words.1",
+     "kind": "crop_first",
+     "latency_s": 1.0333,
+     "prompt_tokens": 2860,
+     "completion_tokens": 16,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.cgst.2",
+     "kind": "crop_first",
+     "latency_s": 1.3675,
+     "prompt_tokens": 2634,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.sgst.2",
+     "kind": "crop_first",
+     "latency_s": 0.1913,
+     "prompt_tokens": 2634,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.igst.2",
+     "kind": "crop_first",
+     "latency_s": 0.1917,
+     "prompt_tokens": 2634,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    },
+    {
+     "pass_id": "p3.round_off.2",
+     "kind": "crop_first",
+     "latency_s": 0.1921,
+     "prompt_tokens": 2641,
+     "completion_tokens": 2,
+     "finish_reason": "stop",
+     "cached": false,
+     "timing": null
+    }
+   ]
+  }
+ ]
+}

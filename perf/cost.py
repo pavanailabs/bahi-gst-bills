@@ -89,7 +89,7 @@ def markdown(c: dict) -> str:
     out += [f"- Left out: {s}" for s in c["not_included"]]
     if c["rented"]:
         out += ["", "## A rented GPU (measured speed, the price we were charged per hour, before tax)", "",
-                "One bill at a time, on a machine that is busy the whole hour. Several at once would cost less; not measured.", "",
+                "One bill at a time, on a machine that is busy the whole hour. Reading several bills at once was not tried.", "",
                 "| Model | GPU | Pages | s/page | INR/hour | INR per 1,000 pages |", "|---|---|---|---|---|---|"]
         out += [f"| {r['model_id']} | {r['name']} | {r['pages']} | {_n(r['seconds_per_page'])} | {r['inr_per_hour']} | "
                 f"{_n(r['total_inr'])} |" for r in c["rented"]] + [""]

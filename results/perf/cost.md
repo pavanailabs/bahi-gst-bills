@@ -15,6 +15,15 @@ Laptop INR 479,900 over 3 years x 250 days x 4 h/day of reading. Electricity INR
 - patram1.5-7b-mlx-4bit: The laptop was on battery for part of the working window (not a checked path).
 - patram1.5-7b-mlx-4bit: The laptop was on battery for part of the idle window (not a checked path).
 
+## A rented GPU (measured speed, the price we were charged per hour, before tax)
+
+One bill at a time, on a machine that is busy the whole hour. Reading several bills at once was not tried.
+
+| Model | GPU | Pages | s/page | INR/hour | INR per 1,000 pages |
+|---|---|---|---|---|---|
+| patram1.5-7b-bf16-vllm | E2E Networks GDC3 L4 (1x NVIDIA L4, 24 GB), on demand, Delhi | 22 | 42.00 | 49 | 571.66 |
+
+
 Power is the whole laptop, without charger losses.
 Tax basis differs between rows: the laptop price includes all taxes; the tariff excludes duty, fuel surcharge and fixed charges; cloud and API list prices are before local taxes.
 
@@ -42,6 +51,7 @@ Commercial invoice extraction APIs (list price; accuracy not compared):
 - Apple India list price, 16-inch MacBook Pro, M5 Pro (18-core CPU, 20-core GPU), 64 GB, 1 TB, including all taxes. The measuring machine has the 16-inch screen but a 2 TB disk; the price is for the 1 TB configuration. The 14-inch equivalent is listed at INR 459,900. (primary, read 2026-12-28): https://www.apple.com/in/shop/buy-mac/macbook-pro/16-inch-space-black-standard-display-apple-m5-pro-chip-18-core-cpu-20-core-gpu-64gb-memory-1tb-storage
 - Apple India list price, Mac mini M6, 16 GB, 256 GB (no screen or keyboard). Speed on it was NOT tested, so no cost per page is given. Cheapest 16 GB model seen; not every Apple model was checked. (primary, read 2026-12-28): https://www.apple.com/in/shop/buy-mac/mac-mini/m6-chip-12-core-cpu-12-core-gpu-16gb-memory-256gb-storage
 - RBI reference rate for 24 December 2026, as republished by the MSEI exchange. (secondary, read 2026-12-28): https://www.msei.in/markets/currency/historical-data/rbireferenceratearchives
+- E2E Networks GDC3 L4 (1x NVIDIA L4, 24 GB), on demand, Delhi (primary, read 2026-12-28): https://myaccount.e2enetworks.com/products/create-node?tab=gpu
 - AWS g6.xlarge (1x NVIDIA L4, 24 GB), Linux on demand, Mumbai (primary, read 2026-12-28): https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/Asia%20Pacific%20%28Mumbai%29/Linux/index.json
 - AWS Textract AnalyzeExpense, Mumbai, first 1M pages a month (primary, read 2026-12-28): https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonTextract/current/ap-south-1/index.json
 - Google Document AI Invoice parser, one-page bills (primary, read 2026-12-28): https://cloud.google.com/document-ai/pricing

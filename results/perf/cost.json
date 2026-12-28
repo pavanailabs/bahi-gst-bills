@@ -34,6 +34,17 @@
    ]
   }
  ],
+ "rented": [
+  {
+   "model_id": "patram1.5-7b-bf16-vllm",
+   "name": "E2E Networks GDC3 L4 (1x NVIDIA L4, 24 GB), on demand, Delhi",
+   "pages": 22,
+   "seconds_per_page": 41.999545454545455,
+   "inr_per_hour": 49,
+   "total_inr": 571.6604797979799,
+   "warnings": []
+  }
+ ],
  "not_included": [],
  "cloud_gpus_calculation": [
   {
@@ -140,6 +151,19 @@
     "source_type": "primary",
     "date_read": "2026-12-28",
     "quote": "Invoice parser* $0.10 / 1 count ... * 1 count equals up to 10 pages in a document"
+   }
+  ],
+  "rented_gpus": [
+   {
+    "name": "E2E Networks GDC3 L4 (1x NVIDIA L4, 24 GB), on demand, Delhi",
+    "hardware": "NVIDIA L4, 24 GB",
+    "value": 49,
+    "unit": "INR per hour, before 18% GST",
+    "source_url": "https://myaccount.e2enetworks.com/products/create-node?tab=gpu",
+    "source_type": "primary",
+    "date_read": "2026-12-28",
+    "quote": "On-Demand Rs. 49 /hr",
+    "what": "The price shown when we rented the machine that our vLLM measurements ran on (the page needs an account)."
    }
   ]
  }

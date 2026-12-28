@@ -10,9 +10,23 @@ Built for the Patram Innovision Hackathon by BharatGen, Track 4 "Built for Bhara
 
 ## Results
 
-**Which weights:** every accuracy figure here comes from a 4-bit build of Patram 1.5, made by a third party and run on an Apple laptop. It is not the official full-precision release. We also ran the official weights on the same test bills, on the laptop and on BharatGen's own vLLM server: [what lower precision changes](#what-lower-precision-changes).
+**Which weights:** unless a table says otherwise, the accuracy figures here come from a 4-bit build of Patram 1.5, made by a third party and run on an Apple laptop. It is not the official full-precision release. We also ran the official weights on the bills of the first test, on the laptop and on BharatGen's own vLLM server: [what lower precision changes](#what-lower-precision-changes).
 
 Every result here is filled in by `uv run python -m docs.fill` from files that the scripts wrote.
+
+### At a glance
+
+| Test, each read once after a freeze | Read correctly: Bahi | one pass | Silent errors: Bahi | one pass | one pass + our checks | Accepted: Bahi | one pass + our checks |
+|---|---|---|---|---|---|---|---|
+| First test, <!--n: summary#target/bills-->120<!--/n--> bills, first version | <!--n: headline/bahi/fields_read_correctly-->98.3%<!--/n--> | <!--n: headline/patram_one_pass_accept_all/fields_read_correctly-->93.8%<!--/n--> | **<!--n: headline/bahi/silent_errors-->0.7%<!--/n-->** | <!--n: headline/patram_one_pass_accept_all/silent_errors-->5.9%<!--/n--> | <!--n: headline/patram_one_pass_our_checks/silent_errors-->0.3%<!--/n--> | <!--n: headline/bahi/fields_accepted-->91.8%<!--/n--> | <!--n: headline/patram_one_pass_our_checks/fields_accepted-->62.7%<!--/n--> |
+| The same bills and version, official weights on BharatGen's vLLM server | <!--n: patram1.5-7b-bf16-vllm-test/headline/bahi/fields_read_correctly-->TBD<!--/n--> | <!--n: patram1.5-7b-bf16-vllm-test/headline/patram_one_pass_accept_all/fields_read_correctly-->TBD<!--/n--> | **<!--n: patram1.5-7b-bf16-vllm-test/headline/bahi/silent_errors-->TBD<!--/n-->** | <!--n: patram1.5-7b-bf16-vllm-test/headline/patram_one_pass_accept_all/silent_errors-->TBD<!--/n--> | <!--n: patram1.5-7b-bf16-vllm-test/headline/patram_one_pass_our_checks/silent_errors-->TBD<!--/n--> | <!--n: patram1.5-7b-bf16-vllm-test/headline/bahi/fields_accepted-->TBD<!--/n--> | <!--n: patram1.5-7b-bf16-vllm-test/headline/patram_one_pass_our_checks/fields_accepted-->TBD<!--/n--> |
+| **Second test, <!--n: patram1.5-7b-mlx-4bit-test2/summary#target/bills-->120<!--/n--> new bills, the version in this repository** | <!--n: patram1.5-7b-mlx-4bit-test2/headline/bahi/fields_read_correctly-->99.4%<!--/n--> | <!--n: patram1.5-7b-mlx-4bit-test2/headline/patram_one_pass_accept_all/fields_read_correctly-->92.9%<!--/n--> | **<!--n: patram1.5-7b-mlx-4bit-test2/headline/bahi/silent_errors-->0.0%<!--/n-->** | <!--n: patram1.5-7b-mlx-4bit-test2/headline/patram_one_pass_accept_all/silent_errors-->6.6%<!--/n--> | <!--n: patram1.5-7b-mlx-4bit-test2/headline/patram_one_pass_our_checks/silent_errors-->0.3%<!--/n--> | <!--n: patram1.5-7b-mlx-4bit-test2/headline/bahi/fields_accepted-->91.3%<!--/n--> | <!--n: patram1.5-7b-mlx-4bit-test2/headline/patram_one_pass_our_checks/fields_accepted-->62.0%<!--/n--> |
+| <!--n: patram1.5-7b-mlx-4bit-photo/summary#target/bills-->TBD<!--/n--> bills photographed from a screen, same version | <!--n: patram1.5-7b-mlx-4bit-photo/headline/bahi/fields_read_correctly-->TBD<!--/n--> | <!--n: patram1.5-7b-mlx-4bit-photo/headline/patram_one_pass_accept_all/fields_read_correctly-->TBD<!--/n--> | **<!--n: patram1.5-7b-mlx-4bit-photo/headline/bahi/silent_errors-->TBD<!--/n-->** | <!--n: patram1.5-7b-mlx-4bit-photo/headline/patram_one_pass_accept_all/silent_errors-->TBD<!--/n--> | <!--n: patram1.5-7b-mlx-4bit-photo/headline/patram_one_pass_our_checks/silent_errors-->TBD<!--/n--> | <!--n: patram1.5-7b-mlx-4bit-photo/headline/bahi/fields_accepted-->TBD<!--/n--> | <!--n: patram1.5-7b-mlx-4bit-photo/headline/patram_one_pass_our_checks/fields_accepted-->TBD<!--/n--> |
+| Public Indian GST invoices (synthetic), <!--n: summary#benchmarks/indian_gst/documents-->100<!--/n-->, first version | <!--n: benchmark_indian_gst/bahi/text_read_correctly_all_fields-->96.0%<!--/n--> | <!--n: benchmark_indian_gst/patram_one_pass_accept_all/text_read_correctly_all_fields-->95.0%<!--/n--> | **<!--n: benchmark_indian_gst_trust/bahi:printed_fields/silent_errors-->0.3%<!--/n-->** | <!--n: benchmark_indian_gst_trust/patram_one_pass_accept_all:printed_fields/silent_errors-->5.0%<!--/n--> | <!--n: benchmark_indian_gst_trust/patram_one_pass_our_checks:printed_fields/silent_errors-->0.0%<!--/n--> | <!--n: benchmark_indian_gst_trust/bahi:printed_fields/accepted-->95.0%<!--/n--> | <!--n: benchmark_indian_gst_trust/patram_one_pass_our_checks:printed_fields/accepted-->64.2%<!--/n--> |
+
+"One pass" is one plain reading by Patram that accepts everything. Our checks alone already stop most of its silent errors, but they send far more fields to a person. The extra readings are what lets Bahi accept more. None seen does not mean none: the intervals are in the tables below.
+
+### The first test
 
 <!--n: summary#target/bills-->120<!--/n--> synthetic test bills, read once after prompts, checks and thresholds were frozen. A **silent error** is a field that was accepted and is wrong, as a share of **all** header fields scored, not only the accepted ones.
 
@@ -88,10 +102,31 @@ Full tables, intervals and every missed field (`failures.md`) are in `results/ta
 Most silent errors above came from two-page bills whose totals stand at the top of page two. The first test cannot measure a repair that it prompted. So we changed the reader to search every page, practised on 24 other bills, froze again, and read 120 new bills once with both versions, 40 of them with two pages. The rule for keeping the new version was [written down first](docs/protocol.md). On the two-page bills:
 
 <!-- table: patram1.5-7b-mlx-4bit-test2/versions rows="more than one page" cols="Measure;n;First version;Current version;Current minus first" notes="no" -->
-TBD
+| Measure | n | First version | Current version | Current minus first |
+|---|---|---|---|---|
+| Fields read correctly (present) | 40 | 94.5% [91.0, 97.5] | 99.2% (misses on 2 of 40 bills [0.6, 16.9]†) | +4.7 points [+2.0, +8.1] |
+| Bills with every critical field correct | 40 | 72.5% [57.5, 85.0] | 95.0% [83.1, 99.4]† | +22.5 points [+10.0, +37.5] |
+| Exact line items (F1) | 40 | 97.9% [96.3, 99.2] | 98.1% [96.5, 99.3] | +0.1 points; only 1 of 40 bills differ |
+| Fields accepted (present) | 40 | 89.2% [83.4, 93.9] | 90.7% [85.3, 95.2] | +1.6 points [+0.4, +2.8] |
+| Silent errors (header fields) | 40 | 2.0% (12 of 600; on 4 of 40 bills [2.8, 23.7]†) | 0.0% (0 of 600; on 0 of 40 bills [0.0, 8.8]†) | -2.0 points; only 4 of 40 bills differ |
+| Bills with an accepted item table that has an error | 40 | 7.5% [1.6, 20.4]† | 5.0% [0.6, 16.9]† | -2.5 points; only 1 of 40 bills differ |
+| Values given for fields that are not printed | 40 | 0 of 93, 0 accepted | 0 of 93, 0 accepted | n/a |
+| Seconds of model time per bill, median | 40 | 57.3 | 61.0 | n/a |
 <!-- /table -->
 
-One-page bills are read the same way by both. The mix of bills differs from the first test, so do not compare the two tests' overall numbers.
+One-page bills are read the same way by both. All systems on all <!--n: patram1.5-7b-mlx-4bit-test2/summary#target/bills-->120<!--/n--> new bills:
+
+<!-- table: patram1.5-7b-mlx-4bit-test2/headline cols="System;Fields read correctly (present);Bills with every critical field correct;Fields accepted (present);Silent errors (header fields);Planted problems caught;Clean bills sent to a person" notes="no" -->
+| System | Fields read correctly (present) | Bills with every critical field correct | Fields accepted (present) | Silent errors (header fields) | Planted problems caught | Clean bills sent to a person |
+|---|---|---|---|---|---|---|
+| Bahi (Patram + checks) | 99.4% [98.9, 99.8] | 94.2% [90.0, 98.3] | 91.3% [88.8, 93.6] | 0.0% (0 of 1800; on 0 of 120 bills [0.0, 3.0]†) | 100.0% [88.4, 100.0]† | 44.4% [34.4, 54.4] |
+| Patram, one pass, accept all | 92.9% [91.1, 94.6] | 52.5% [43.3, 61.7] | 99.8% | 6.6% [5.1, 8.2] | 6.7% | 4.4% |
+| Patram, one pass + our checks | 93.6% [91.8, 95.3] | 57.5% [48.3, 66.7] | 62.0% [59.5, 64.3] | 0.3% (6 of 1800; on 4 of 120 bills [0.9, 8.3]†) | 83.3% [70.0, 96.7] | 100.0% [96.0, 100.0]† |
+| Tesseract + rules, accept all | 82.9% [79.6, 86.3] | 46.7% [38.3, 55.0] | 99.6% | 14.0% [11.3, 16.7] | 0.0% | 3.3% |
+| Tesseract + rules + our checks | 83.4% [80.1, 86.6] | 48.3% [40.0, 56.7] | 59.4% [54.6, 64.3] | 0.8% [0.4, 1.3] | 100.0% [88.4, 100.0]† | 97.8% [92.2, 99.7]† |
+<!-- /table -->
+
+The mix of bills differs from the first test, so do not compare the two tests' overall numbers. The item table is judged apart: <!--n: patram1.5-7b-mlx-4bit-test2/headline/bahi/accepted_item_tables_with_an_error-->4 of 111<!--/n--> accepted tables had an error.
 
 ### Photographed bills
 
@@ -107,15 +142,15 @@ Measured on <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/pages-->22<!--/n--> d
 
 | Measure | Laptop, 4-bit | Laptop, official weights | NVIDIA L4, official weights |
 |---|---|---|---|
-| Pages per minute | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/pages_per_minute-->1.8<!--/n--> | <!--n: perf/patram1.5-7b-bf16.json#summary/pages_per_minute-->1.1<!--/n--> | <!--n: perf/patram1.5-7b-bf16-vllm.json#summary/pages_per_minute-->TBD<!--/n--> |
-| Seconds per page, median | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/seconds_per_page/median-->33.1<!--/n--> | <!--n: perf/patram1.5-7b-bf16.json#summary/seconds_per_page/median-->55.5<!--/n--> | <!--n: perf/patram1.5-7b-bf16-vllm.json#summary/seconds_per_page/median-->TBD<!--/n--> |
-| Seconds per page, 95th percentile | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/seconds_per_page/p95-->43.0<!--/n--> | <!--n: perf/patram1.5-7b-bf16.json#summary/seconds_per_page/p95-->72.4<!--/n--> | <!--n: perf/patram1.5-7b-bf16-vllm.json#summary/seconds_per_page/p95-->TBD<!--/n--> |
-| Seconds before output, later question on a loaded page (median) | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/prompts/later_prompt/before_first_token_s/median fmt=.2f-->0.16<!--/n--> | <!--n: perf/patram1.5-7b-bf16.json#summary/prompts/later_prompt/before_first_token_s/median fmt=.2f-->0.22<!--/n--> | <!--n: perf/patram1.5-7b-bf16-vllm.json#summary/prompts/later_prompt/before_first_token_s/median fmt=.2f-->TBD<!--/n--> |
-| Peak model memory | <!--n: perf/patram1.5-7b-mlx-4bit.json#peak_memory_bytes fmt=gb-->13.8 GB<!--/n--> | <!--n: perf/patram1.5-7b-bf16.json#peak_memory_bytes fmt=gb-->24.7 GB<!--/n--> | the card's 24 GB, which vLLM fills |
+| Pages per minute | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/pages_per_minute-->1.8<!--/n--> | <!--n: perf/patram1.5-7b-bf16.json#summary/pages_per_minute-->1.1<!--/n--> | <!--n: perf/patram1.5-7b-bf16-vllm.json#summary/pages_per_minute-->1.4<!--/n--> |
+| Seconds per page, median | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/seconds_per_page/median-->33.1<!--/n--> | <!--n: perf/patram1.5-7b-bf16.json#summary/seconds_per_page/median-->55.5<!--/n--> | <!--n: perf/patram1.5-7b-bf16-vllm.json#summary/seconds_per_page/median-->42.7<!--/n--> |
+| Seconds per page, 95th percentile | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/seconds_per_page/p95-->43.0<!--/n--> | <!--n: perf/patram1.5-7b-bf16.json#summary/seconds_per_page/p95-->72.4<!--/n--> | <!--n: perf/patram1.5-7b-bf16-vllm.json#summary/seconds_per_page/p95-->53.3<!--/n--> |
+| Seconds before output, later question on a loaded page (median) | <!--n: perf/patram1.5-7b-mlx-4bit.json#summary/prompts/later_prompt/before_first_token_s/median fmt=.2f-->0.16<!--/n--> | <!--n: perf/patram1.5-7b-bf16.json#summary/prompts/later_prompt/before_first_token_s/median fmt=.2f-->0.22<!--/n--> | not reported by the server |
+| Peak model memory | <!--n: perf/patram1.5-7b-mlx-4bit.json#peak_memory_bytes fmt=gb-->13.8 GB<!--/n--> | <!--n: perf/patram1.5-7b-bf16.json#peak_memory_bytes fmt=gb-->24.7 GB<!--/n--> | 24 GB card, reserved up front |
 | Electricity per 1,000 pages, INR | <!--n: perf/cost.json#measured/model_id=patram1.5-7b-mlx-4bit/electricity_inr fmt=,.2f-->4.23<!--/n--> | <!--n: perf/cost.json#measured/model_id=patram1.5-7b-bf16/electricity_inr fmt=,.2f-->6.47<!--/n--> | in the hourly price |
-| Everything per 1,000 pages, INR | <!--n: perf/cost.json#measured/model_id=patram1.5-7b-mlx-4bit/total_inr fmt=,.0f-->1,447<!--/n--> | <!--n: perf/cost.json#measured/model_id=patram1.5-7b-bf16/total_inr fmt=,.0f-->2,406<!--/n--> | <!--n: perf/cost.json#rented/model_id=patram1.5-7b-bf16-vllm/total_inr fmt=,.0f-->TBD<!--/n--> |
+| Everything per 1,000 pages, INR | <!--n: perf/cost.json#measured/model_id=patram1.5-7b-mlx-4bit/total_inr fmt=,.0f-->1,447<!--/n--> | <!--n: perf/cost.json#measured/model_id=patram1.5-7b-bf16/total_inr fmt=,.0f-->2,406<!--/n--> | <!--n: perf/cost.json#rented/model_id=patram1.5-7b-bf16-vllm/total_inr fmt=,.0f-->572<!--/n--> |
 
-The laptop figure spreads its list price, ₹<!--n: perf/cost.json#assumptions/laptop/value fmt=,.0f-->479,900<!--/n-->, over <!--n: perf/cost.json#duty_cycle/years-->3<!--/n--> years of <!--n: perf/cost.json#duty_cycle/days_per_year-->250<!--/n--> days with <!--n: perf/cost.json#duty_cycle/hours_per_day-->4<!--/n--> hours of reading a day. We assumed those hours, and with fewer the cost per page is higher. The GPU's is the price we paid, ₹<!--n: perf/cost.json#rented/model_id=patram1.5-7b-bf16-vllm/inr_per_hour-->TBD<!--/n--> an hour before tax, for a machine that is busy the whole hour. It is cheaper per page only if it is kept busy, and then the bills leave the office. Assumptions, sources and cloud list prices are in [perf/assumptions.json](perf/assumptions.json) and `results/perf/cost.md`.
+The laptop figure spreads its list price, ₹<!--n: perf/cost.json#assumptions/laptop/value fmt=,.0f-->479,900<!--/n-->, over <!--n: perf/cost.json#duty_cycle/years-->3<!--/n--> years of <!--n: perf/cost.json#duty_cycle/days_per_year-->250<!--/n--> days with <!--n: perf/cost.json#duty_cycle/hours_per_day-->4<!--/n--> hours of reading a day. We assumed those hours, and with fewer the cost per page is higher. The GPU's is the price we paid, ₹<!--n: perf/cost.json#rented/model_id=patram1.5-7b-bf16-vllm/inr_per_hour-->49<!--/n--> an hour before tax, for a machine that is busy the whole hour. It is cheaper per page only if it is kept busy, and then the bills leave the office. Assumptions, sources and cloud list prices are in [perf/assumptions.json](perf/assumptions.json) and `results/perf/cost.md`.
 
 ### What lower precision changes
 
@@ -150,7 +185,7 @@ uv sync --extra bench
 uv run hf auth login
 uv run hf download bharatgenai/Patram1.5-7B --revision 02bef1fe7f87ee19288aacca852a7314567e3d96 \
   --local-dir models/Patram1.5-7B-official
-bash models/Patram1.5-7B-official/vllm_patch/launch_vllm.sh 0 8000 models/Patram1.5-7B-official
+bash models/Patram1.5-7B-official/vllm_patch/launch_vllm.sh 0 8000 models/Patram1.5-7B-official   # see below for a 24 GB card
 # wait until the server has started, then:
 uv run python -m benchmarks.download
 uv run python -m bahi.eval --endpoint http://localhost:8000/v1 --model-id patram1.5-7b-bf16-rerun --hardware "your GPU"
@@ -158,9 +193,20 @@ uv run python -m bahi.eval --endpoint http://localhost:8000/v1 --model-id patram
 
 The launch arguments are GPU number, port and model folder.
 
+**On a 24 GB card the launcher stops** unless three settings are changed ([what we tried](docs/evidence/vllm-24gb.md)). This writes a changed copy next to it. Start that one instead:
+
+```bash
+cd models/Patram1.5-7B-official/vllm_patch
+sed -e 's/--max-model-len 32768/--max-model-len 8192 --max-num-batched-tokens 4096/' \
+    -e 's/--gpu-memory-utilization 0.90/--gpu-memory-utilization 0.93/' launch_vllm.sh > launch_24gb.sh
+cd ../../.. && bash models/Patram1.5-7B-official/vllm_patch/launch_24gb.sh 0 8000 models/Patram1.5-7B-official
+```
+
+If it stops on a larger card with `max_tokens_per_mm_item ... is larger than max_num_batched_tokens`, add `--max-num-batched-tokens 4096` there too.
+
 - `--model-id` is needed because that server calls every build "patram". It names the weights and precision in the results. Do not use a name that is already in `results/raw/`, or our recorded answers are overwritten.
 - The server must return token probabilities (`logprobs`). The trust score uses them, so without them our accepted share and error rate do not apply.
-- **What we ran this way:** the 120 bills of the first test, on a rented NVIDIA L4 (24 GB), with the settings above. No call failed. We have not run the benchmarks, the second test or the photographed bills on vLLM.
+- **What we ran this way:** the 120 bills of the first test, on a rented NVIDIA L4 (24 GB), with these settings. No call failed. We have not run the benchmarks, the second test or the photographed bills on vLLM.
 - For a quick check first, add `--only target --limit 5`. It writes to `.cache/` and publishes nothing.
 - A live run on test data refuses to start if any frozen file differs from `results/FREEZE.json`. Do not edit prompts, checks or data before it.
 - To read only those 120 bills, add `--split test --only target`. That took us about an hour and a half on the L4.
