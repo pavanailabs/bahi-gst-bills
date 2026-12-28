@@ -16,6 +16,16 @@ a split is a balanced mix of layouts, degradations, severities and problem cases
 gives the same manifest. Image bytes may differ between machines or Chrome versions,
 so the committed images are the reference.
 
+## The later sets
+
+- `data/second/`: 24 practice bills, all of two pages, and 120 bills for the second test, 40 of them with two pages. Made on 28
+  December 2026 by `data/gen/second.py` with other seeds, after the first test had shown a fault with two-page bills.
+- `data/photo/`: 30 bills made by `data/gen/printset.py` and photographed with a phone from a screen, 34 photos. `degradation` and
+  `severity` in this manifest describe the bill as it was drawn, not the photo. The photos were made smaller and saved again without
+  the data that phones hide in them.
+
+Why they were made, how they were used and what was decided on them is in [docs/protocol.md](../docs/protocol.md).
+
 ## How a bill is made
 
 A bill is built as printed strings, rendered from an HTML template with Chrome, checked

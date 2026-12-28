@@ -282,7 +282,7 @@ The trust weights are fixed and written down in [bahi/verify/policy.py](bahi/ver
 
 - The model can tell that a page is not upright, but not which way to turn it. So the page is turned and the same yes/no question is asked again.
 - Tilted pages are straightened, so that an amount is not paired with the label of the next row.
-- Questions go to zoomed, overlapping halves of the page. If the first read saw a value that a zoomed read does not find, another part of the page is searched.
+- Questions go to zoomed, overlapping halves of the page. If the first read saw a value that a zoomed read does not find, another part of the page is searched. An amount counts as not printed only after every half of every page has been searched.
 - The model is asked to write names letter by letter and GSTINs character by character, so that rare names are not turned into likely ones and characters are not dropped.
 - Asked for a GSTIN that a seller does not print, the model may offer the buyer's. So it is also asked whether the seller prints one at all.
 - The local server keeps the state of a page image, so later questions on that page skip the image step ([check](docs/evidence/image-reuse.md)).
@@ -294,10 +294,11 @@ Prompts, their sources and what failed are in [bahi/extract/PROMPTS.md](bahi/ext
 ## How we evaluate
 
 - **Our own set:** synthetic bills, 60 for development and 120 for test, with exact ground truth. Two layouts appear only in the test split. Pages are degraded (photo, photocopy, blur, low resolution, stamps).
+- **A second test:** 120 other bills, 40 of them with two pages, made after the first test showed a fault there and read once after a second freeze. And 30 bills photographed with a phone from a screen.
 - **Planted problems:** wrong total, bad GSTIN check digit, unregistered supplier, wrong tax type, blank number or date, not an invoice, hidden instruction, covered field. See the [data card](data/README.md).
 - **Public sets:** CORD receipts, FATURA invoices, a synthetic Indian GST invoice set and its prompt-injection set. See [benchmarks/README.md](benchmarks/README.md).
 - **Five systems:** Bahi; one Patram pass accepting everything; one pass with our checks; Tesseract with rules; the same with our checks.
-- **Freeze before test** (git tag `freeze`): prompts, checks, thresholds, data and scoring are hashed before the test split is read. A later freeze is recorded with its reason and named under the tables. [docs/protocol.md](docs/protocol.md) has the rules, everything that touched evaluation data before the freeze, and what changed after it.
+- **Freeze before test** (git tag `freeze`): prompts, checks, thresholds, data and scoring are hashed before the test split is read. A later freeze is recorded with its reason and named under the tables. The second one is tagged `freeze-2`. [docs/protocol.md](docs/protocol.md) has the rules, everything that touched evaluation data before the freeze, and what changed after it.
 - **Our server against the official code:** on the full weights, 19 of 21 answers were identical to those of BharatGen's own Transformers code. The other two had the same values in another layout. That is a small check, on three development bills ([details](docs/evidence/official-code.md)).
 
 ## Limits
@@ -306,10 +307,10 @@ Prompts, their sources and what failed are in [bahi/extract/PROMPTS.md](bahi/ext
 - The set has few layouts, font "handwriting" and simulated damage. It has no discounts, cess, freight lines or reverse charge.
 - English with a little Hindi only. At most three pages per bill. Bills wholly in an Indian script are out of scope.
 - Accepted does not mean certain. Check the silent error rate above, and the failure list.
-- **Totals on a second page can be missed.** This caused most of our silent errors: both reads found no total, and two answers "not on the page" counted as agreement. We did not repair the frozen system after seeing the test. The app now asks a person when it finds no total. That guard is only in the app and is in none of the numbers above.
+- **Totals on a second page** caused most of the first version's silent errors: both reads found no total, and two answers "not on the page" counted as agreement. The current version searches every page, and it made no such error on the second test. That test has 40 two-page bills and none of three pages. The app also asks a person when it finds no total; that guard is in none of the numbers above.
 - Hidden instructions can be worded so that they pass, above all in Hindi written in Latin letters.
 - A bill in the register can still fail to give credit, for example if the supplier has not reported it. Bahi does not check GSTR-2B.
-- The model reads one request at a time. Speed and power were measured on one laptop, and power is for the whole laptop.
+- The model reads one request at a time. Speed was measured on one laptop and one rented GPU. Power was measured on the laptop only, and is for the whole of it.
 - AI bill readers already exist, some at low cost. Bahi does not rest its case on price.
 
 ## Data and licences
