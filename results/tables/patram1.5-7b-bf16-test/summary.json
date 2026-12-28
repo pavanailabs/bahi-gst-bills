@@ -42337,6 +42337,348 @@
     "values_differ": 22,
     "tables_differ": 5
    }
-  ]
+  ],
+  "one_pass": {
+   "builds": {
+    "patram1.5-7b-bf16": {
+     "reading": {
+      "value": 0.9567,
+      "num": 1415,
+      "den": 1479,
+      "low": 0.9402,
+      "high": 0.9716,
+      "exact": false,
+      "few": null
+     },
+     "critical": {
+      "value": 0.6667,
+      "num": 80,
+      "den": 120,
+      "low": 0.5833,
+      "high": 0.75,
+      "exact": false,
+      "few": null
+     },
+     "exact_lines": {
+      "value": 0.9264,
+      "num": 1170,
+      "den": 1263,
+      "low": 0.8739,
+      "high": 0.9694,
+      "exact": false,
+      "few": null
+     },
+     "coverage": {
+      "value": 0.9946,
+      "num": 1471,
+      "den": 1479,
+      "low": null,
+      "high": null,
+      "exact": false,
+      "few": {
+       "misses": true,
+       "bills": 1,
+       "of": 120,
+       "low": 0.0002,
+       "high": 0.0456
+      }
+     },
+     "silent": {
+      "value": 0.0361,
+      "num": 65,
+      "den": 1800,
+      "low": 0.0256,
+      "high": 0.0478,
+      "exact": false,
+      "few": null
+     },
+     "wrong_tables": {
+      "value": 0.0917,
+      "num": 11,
+      "den": 120,
+      "low": 0.0417,
+      "high": 0.15,
+      "exact": false,
+      "few": null
+     }
+    },
+    "patram1.5-7b-bf16-vllm": {
+     "reading": {
+      "value": 0.9588,
+      "num": 1418,
+      "den": 1479,
+      "low": 0.9427,
+      "high": 0.9731,
+      "exact": false,
+      "few": null
+     },
+     "critical": {
+      "value": 0.6667,
+      "num": 80,
+      "den": 120,
+      "low": 0.5833,
+      "high": 0.75,
+      "exact": false,
+      "few": null
+     },
+     "exact_lines": {
+      "value": 0.9222,
+      "num": 1162,
+      "den": 1260,
+      "low": 0.869,
+      "high": 0.9657,
+      "exact": false,
+      "few": null
+     },
+     "coverage": {
+      "value": 0.9946,
+      "num": 1471,
+      "den": 1479,
+      "low": null,
+      "high": null,
+      "exact": false,
+      "few": {
+       "misses": true,
+       "bills": 1,
+       "of": 120,
+       "low": 0.0002,
+       "high": 0.0456
+      }
+     },
+     "silent": {
+      "value": 0.0344,
+      "num": 62,
+      "den": 1800,
+      "low": 0.0244,
+      "high": 0.045,
+      "exact": false,
+      "few": null
+     },
+     "wrong_tables": {
+      "value": 0.1,
+      "num": 12,
+      "den": 120,
+      "low": 0.05,
+      "high": 0.1583,
+      "exact": false,
+      "few": null
+     }
+    },
+    "patram1.5-7b-mlx-4bit": {
+     "reading": {
+      "value": 0.9385,
+      "num": 1388,
+      "den": 1479,
+      "low": 0.9211,
+      "high": 0.9534,
+      "exact": false,
+      "few": null
+     },
+     "critical": {
+      "value": 0.55,
+      "num": 66,
+      "den": 120,
+      "low": 0.4583,
+      "high": 0.6333,
+      "exact": false,
+      "few": null
+     },
+     "exact_lines": {
+      "value": 0.9746,
+      "num": 1228,
+      "den": 1260,
+      "low": 0.9473,
+      "high": 0.9956,
+      "exact": false,
+      "few": null
+     },
+     "coverage": {
+      "value": 1.0,
+      "num": 1479,
+      "den": 1479,
+      "low": null,
+      "high": null,
+      "exact": false,
+      "few": {
+       "misses": true,
+       "bills": 0,
+       "of": 120,
+       "low": 0.0,
+       "high": 0.0303
+      }
+     },
+     "silent": {
+      "value": 0.0589,
+      "num": 106,
+      "den": 1800,
+      "low": 0.0456,
+      "high": 0.0739,
+      "exact": false,
+      "few": null
+     },
+     "wrong_tables": {
+      "value": 0.05,
+      "num": 6,
+      "den": 120,
+      "low": 0.0167,
+      "high": 0.0917,
+      "exact": false,
+      "few": null
+     }
+    }
+   },
+   "pairs": [
+    {
+     "reading": {
+      "value": 0.002,
+      "low": null,
+      "high": null,
+      "differing": 4,
+      "bills": 120,
+      "events": true
+     },
+     "critical": {
+      "value": 0.0,
+      "low": null,
+      "high": null,
+      "differing": 2,
+      "bills": 120,
+      "events": true
+     },
+     "exact_lines": {
+      "value": -0.0041,
+      "low": null,
+      "high": null,
+      "differing": 1,
+      "bills": 120,
+      "events": true
+     },
+     "coverage": {
+      "value": 0.0,
+      "low": null,
+      "high": null,
+      "differing": 0,
+      "bills": 120,
+      "events": true
+     },
+     "silent": {
+      "value": -0.0017,
+      "low": null,
+      "high": null,
+      "differing": 4,
+      "bills": 120,
+      "events": true
+     },
+     "wrong_tables": {
+      "value": 0.0083,
+      "low": null,
+      "high": null,
+      "differing": 1,
+      "bills": 120,
+      "events": true
+     }
+    },
+    {
+     "reading": {
+      "value": -0.0183,
+      "low": -0.0337,
+      "high": -0.002,
+      "differing": 37,
+      "bills": 120,
+      "events": true
+     },
+     "critical": {
+      "value": -0.1167,
+      "low": -0.2,
+      "high": -0.0333,
+      "differing": 26,
+      "bills": 120,
+      "events": true
+     },
+     "exact_lines": {
+      "value": 0.0482,
+      "low": 0.0133,
+      "high": 0.0921,
+      "differing": 10,
+      "bills": 120,
+      "events": true
+     },
+     "coverage": {
+      "value": 0.0054,
+      "low": null,
+      "high": null,
+      "differing": 1,
+      "bills": 120,
+      "events": true
+     },
+     "silent": {
+      "value": 0.0228,
+      "low": 0.0139,
+      "high": 0.0328,
+      "differing": 40,
+      "bills": 120,
+      "events": true
+     },
+     "wrong_tables": {
+      "value": -0.0417,
+      "low": -0.0917,
+      "high": 0.0083,
+      "differing": 9,
+      "bills": 120,
+      "events": true
+     }
+    },
+    {
+     "reading": {
+      "value": -0.0203,
+      "low": -0.0361,
+      "high": -0.0027,
+      "differing": 38,
+      "bills": 120,
+      "events": true
+     },
+     "critical": {
+      "value": -0.1167,
+      "low": -0.2,
+      "high": -0.0333,
+      "differing": 26,
+      "bills": 120,
+      "events": true
+     },
+     "exact_lines": {
+      "value": 0.0524,
+      "low": 0.0172,
+      "high": 0.0958,
+      "differing": 10,
+      "bills": 120,
+      "events": true
+     },
+     "coverage": {
+      "value": 0.0054,
+      "low": null,
+      "high": null,
+      "differing": 1,
+      "bills": 120,
+      "events": true
+     },
+     "silent": {
+      "value": 0.0244,
+      "low": 0.015,
+      "high": 0.0356,
+      "differing": 40,
+      "bills": 120,
+      "events": true
+     },
+     "wrong_tables": {
+      "value": -0.05,
+      "low": -0.0919,
+      "high": -0.0083,
+      "differing": 8,
+      "bills": 120,
+      "events": true
+     }
+    }
+   ]
+  }
  }
 }

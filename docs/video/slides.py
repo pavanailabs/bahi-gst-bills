@@ -189,7 +189,7 @@ def results(data: dict) -> tuple[str, int]:
                 f"one plain pass {data['official']['single']}." if data.get("official") else "")
     body = f"""{draft_note(data)}
 <h2>Tested once, after everything was frozen</h2>
-<p class="small" style="margin-top:10px;font-size:32px">{esc(data['what'])}. Patram 1.5, 4-bit, on a laptop.</p>
+<p class="small" style="margin-top:10px;font-size:32px">{esc(data['what'])}. Patram 1.5, a third-party 4-bit build, on a laptop.</p>
 <table><tr><th></th>{head}</tr>{lines}</table>
 <p class="step" data-step="{len(measures)}" style="font-size:31px;margin-top:26px;line-height:1.35">Our checks on a single pass let
 {data['checked_silent']} through, but send {data['checked_clean']} of the clean bills to a person. {data['same_coverage']}{official}</p>"""

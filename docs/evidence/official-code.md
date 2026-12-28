@@ -32,5 +32,5 @@ JSON answer without line breaks, and one GSTIN written without the spaces betwee
 | dev-018 | p1 | 2655 | yes |
 | dev-018 | p1.lines | 2541 | yes |
 
-Both answers to every question are in [official-code.json](official-code.json). Run once, on 28 December 2026. We have not
-tested a real vLLM server.
+Both answers to every question are in [official-code.json](official-code.json). Run once, on 28 December 2026. This is
+our server's own code only. The run on BharatGen's vLLM server is described in [vllm-24gb.md](vllm-24gb.md).

@@ -93,4 +93,5 @@ of the numbers, because we knew the answer when we wrote it.
 
 Before the repository was published, its history was rebuilt once to leave out two files of private working notes, private links
 in the commit messages and an email address. The dates and every other file are as they were, but the ids of the commits changed.
-The commit that the tables and `results/FREEZE.json` call `fd91844a76eb` is the one tagged `freeze` here.
+The commit of the first freeze, which `results/FREEZE.json` calls `fd91844a76eb`, is the one tagged `freeze` here. The tables name the
+second freeze, `210a55b88c3b`, which is tagged `freeze-2`.

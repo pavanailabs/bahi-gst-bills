@@ -1,0 +1,44 @@
+Replay on a clean Linux machine, 28 December 2026
+
+Machine: a rented server with an NVIDIA L4 (not used for the replay), a fresh copy of this repository, `uv sync`, no model, no Tesseract.
+Command: uv run python -m bahi.eval --replay
+This was the second version, before the 30 photographed bills were added.
+
+From its output (tables left out):
+
+  Model: patram1.5-7b-bf16. Replaying recorded calls.
+  test: 120 documents
+  test: 600 result records rebuilt, 0 differ from the committed ones
+  Model: patram1.5-7b-bf16-vllm. Replaying recorded calls.
+  test: 120 documents
+  test: 600 result records rebuilt, 0 differ from the committed ones
+  Model: patram1.5-7b-mlx-4bit. Replaying recorded calls.
+  test: 120 documents
+  test: 600 result records rebuilt, 0 differ from the committed ones
+  cord: 100 documents
+  cord: 500 result records rebuilt, 0 differ from the committed ones
+  fatura: 100 documents
+  fatura: 500 result records rebuilt, 0 differ from the committed ones
+  indian_gst: 100 documents
+  indian_gst: 500 result records rebuilt, 0 differ from the committed ones
+  indian_gst_injection: 24 documents
+  indian_gst_injection: 120 result records rebuilt, 0 differ from the committed ones
+  Model: patram1.5-7b-mlx-4bit. Replaying recorded calls.
+  test2-first: 120 documents
+  test2-first: 600 result records rebuilt, 0 differ from the committed ones
+  Model: patram1.5-7b-mlx-4bit. Replaying recorded calls.
+  test2: 120 documents
+  test2: 600 result records rebuilt, 0 differ from the committed ones
+
+  Total: 4620 result records.
+
+The Markdown tables that it rebuilt, compared with the committed ones. The note that names the freeze is left out of the comparison.
+
+  patram1.5-7b-mlx-4bit, test and benchmarks: 27 of 28 identical
+  patram1.5-7b-bf16-test: 12 of 12 identical
+  patram1.5-7b-bf16-vllm-test: 12 of 12 identical
+  patram1.5-7b-mlx-4bit-test2-first: 11 of 11 identical
+  patram1.5-7b-mlx-4bit-test2: 12 of 12 identical
+
+  Different: tables/speed.md. Two timing rows for CORD receipts: the images of the public sets were not on that machine,
+  so the replay skipped the questions about turned pages on a few receipts.

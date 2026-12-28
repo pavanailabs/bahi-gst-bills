@@ -1,0 +1,288 @@
+{
+ "title": "What precision changes: one plain Patram pass with each build, on the same bills",
+ "columns": [
+  "Measure",
+  "patram1.5-7b-bf16",
+  "patram1.5-7b-bf16-vllm",
+  "patram1.5-7b-mlx-4bit",
+  "patram1.5-7b-bf16-vllm minus patram1.5-7b-bf16",
+  "patram1.5-7b-mlx-4bit minus patram1.5-7b-bf16",
+  "patram1.5-7b-mlx-4bit minus patram1.5-7b-bf16-vllm"
+ ],
+ "rows": [
+  [
+   "Fields read correctly (present)",
+   {
+    "value": 0.9567,
+    "num": 1415,
+    "den": 1479,
+    "low": 0.9402,
+    "high": 0.9716,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9588,
+    "num": 1418,
+    "den": 1479,
+    "low": 0.9427,
+    "high": 0.9731,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9385,
+    "num": 1388,
+    "den": 1479,
+    "low": 0.9211,
+    "high": 0.9534,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.002,
+    "low": null,
+    "high": null,
+    "differing": 4,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": -0.0183,
+    "low": -0.0337,
+    "high": -0.002,
+    "differing": 37,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": -0.0203,
+    "low": -0.0361,
+    "high": -0.0027,
+    "differing": 38,
+    "bills": 120,
+    "events": true
+   }
+  ],
+  [
+   "Bills with every critical field correct",
+   {
+    "value": 0.6667,
+    "num": 80,
+    "den": 120,
+    "low": 0.5833,
+    "high": 0.75,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.6667,
+    "num": 80,
+    "den": 120,
+    "low": 0.5833,
+    "high": 0.75,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.55,
+    "num": 66,
+    "den": 120,
+    "low": 0.4583,
+    "high": 0.6333,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "low": null,
+    "high": null,
+    "differing": 2,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": -0.1167,
+    "low": -0.2,
+    "high": -0.0333,
+    "differing": 26,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": -0.1167,
+    "low": -0.2,
+    "high": -0.0333,
+    "differing": 26,
+    "bills": 120,
+    "events": true
+   }
+  ],
+  [
+   "Exact line items (F1)",
+   {
+    "value": 0.9264,
+    "num": 1170,
+    "den": 1263,
+    "low": 0.8739,
+    "high": 0.9694,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9222,
+    "num": 1162,
+    "den": 1260,
+    "low": 0.869,
+    "high": 0.9657,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9746,
+    "num": 1228,
+    "den": 1260,
+    "low": 0.9473,
+    "high": 0.9956,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": -0.0041,
+    "low": null,
+    "high": null,
+    "differing": 1,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": 0.0482,
+    "low": 0.0133,
+    "high": 0.0921,
+    "differing": 10,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": 0.0524,
+    "low": 0.0172,
+    "high": 0.0958,
+    "differing": 10,
+    "bills": 120,
+    "events": true
+   }
+  ],
+  [
+   "Silent errors (header fields)",
+   {
+    "value": 0.0361,
+    "num": 65,
+    "den": 1800,
+    "low": 0.0256,
+    "high": 0.0478,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.0344,
+    "num": 62,
+    "den": 1800,
+    "low": 0.0244,
+    "high": 0.045,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.0589,
+    "num": 106,
+    "den": 1800,
+    "low": 0.0456,
+    "high": 0.0739,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": -0.0017,
+    "low": null,
+    "high": null,
+    "differing": 4,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": 0.0228,
+    "low": 0.0139,
+    "high": 0.0328,
+    "differing": 40,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": 0.0244,
+    "low": 0.015,
+    "high": 0.0356,
+    "differing": 40,
+    "bills": 120,
+    "events": true
+   }
+  ],
+  [
+   "Bills with an accepted item table that has an error",
+   {
+    "value": 0.0917,
+    "num": 11,
+    "den": 120,
+    "low": 0.0417,
+    "high": 0.15,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.1,
+    "num": 12,
+    "den": 120,
+    "low": 0.05,
+    "high": 0.1583,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.05,
+    "num": 6,
+    "den": 120,
+    "low": 0.0167,
+    "high": 0.0917,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.0083,
+    "low": null,
+    "high": null,
+    "differing": 1,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": -0.0417,
+    "low": -0.0917,
+    "high": 0.0083,
+    "differing": 9,
+    "bills": 120,
+    "events": true
+   },
+   {
+    "value": -0.05,
+    "low": -0.0919,
+    "high": -0.0083,
+    "differing": 8,
+    "bills": 120,
+    "events": true
+   }
+  ]
+ ],
+ "notes": [
+  "120 bills. Paired bootstrap over bills. \"Includes zero\" means that no difference is shown, not that there is none.",
+  "Prompts, thresholds, test data and scoring are as frozen at commit 210a55b88c3b. Frozen again 1 times since the first freeze: \"The reader searches every page of a longer bill before it takes an amount as not printed; photos in HEIC format can be opened; a table compares the two versions; the replay check ignores rounding in the last digits and timings. Second test and photographed bills added. Made after the first test, which cannot measure this change.\" (after test data had been read)."
+ ]
+}

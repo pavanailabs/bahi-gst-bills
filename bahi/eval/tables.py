@@ -493,6 +493,17 @@ def quantisation_table(x: dict, on_development: bool) -> Table:
         "These are development bills." if on_development else ""])
 
 
+def quantisation_one_pass_table(x: dict, on_development: bool) -> Table:
+    """What precision changes for the baseline, to set beside what it changes for Bahi."""
+    builds, pairs = x["one_pass"]["builds"], x["one_pass"]["pairs"]
+    rows = [[label, *(b[m] for b in builds.values()), *(p[m] for p in pairs)]
+            for m, label in S.MEASURES.items() if m != "coverage"]       # it accepts everything
+    return Table("quantisation_one_pass", "What precision changes: one plain Patram pass with each build, on the same bills", [
+        "Measure", *builds, *(f"{p['first']} minus {p['second']}" for p in x["pairs"])], rows, [
+        f"{x['bills']} bills. Paired bootstrap over bills. \"Includes zero\" means that no difference is shown, not that there is none.",
+        "These are development bills." if on_development else ""])
+
+
 # --- Failures ---------------------------------------------------------------------------------
 
 
@@ -567,6 +578,8 @@ def render(summary: dict) -> list[Table]:
                 problems_table(target), breakdown_table(target)]
     if summary.get("quantisation"):
         out.append(quantisation_table(summary["quantisation"], on_development))
+        if summary["quantisation"]["one_pass"]:
+            out.append(quantisation_one_pass_table(summary["quantisation"], on_development))
     out = [t for t in out if t]
     test_data = [] if on_development else list(out)
     benchmarks = []

@@ -17,6 +17,8 @@ from . import metrics as M
 from . import score as S
 from .runner import Paths, read_extractions
 
+ONE_PASS = "patram_single_pass"
+
 
 def bits(model_id: str) -> int:
     """How precise a build is, going by its name; 0 when the name does not say."""
@@ -51,7 +53,17 @@ def compare_scored(scored: dict[str, S.Scored], seconds: dict[str, dict[str, flo
                        "seconds_median": float(np.median([seconds[m][b] for b in bills])),
                        "hardware": s.run.get("hardware")} for m, s in scored.items()},
         "pairs": [_pair(scored, rows, seconds, bills, better, other) for better, other in combinations(scored, 2)],
+        "one_pass": _one_pass(scored, bills),
     }
+
+
+def _one_pass(scored: dict[str, S.Scored], bills: list[str]) -> dict | None:
+    """The same comparison for the plain pass: a baseline that suffers more from low precision flatters Bahi."""
+    if not all(ONE_PASS in s.results for s in scored.values()):
+        return None
+    rows = {m: S.per_bill(s, ONE_PASS, bills) for m, s in scored.items()}
+    return {"builds": {m: {k: M.estimate(v) for k, v in r.items()} for m, r in rows.items()},
+            "pairs": [S.compare(rows[other], rows[better]) for better, other in combinations(scored, 2)]}
 
 
 def _pair(scored: dict[str, S.Scored], rows: dict, seconds: dict, bills: list[str], better: str, other: str) -> dict:
