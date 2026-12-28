@@ -634,3 +634,12 @@ def test_a_photographed_bill_with_a_missing_page_is_left_out(tmp_path, capsys):
     (tmp_path / "photo-02.jpg").write_bytes(b"x")
     assert [d.doc_id for d in target_corpus(tmp_path / "manifest.jsonl", "photo").docs] == ["photo-02"]
     assert "photo-01 is left out: there is no photo photo-01-p2.jpg" in capsys.readouterr().out
+
+
+def test_a_replay_on_another_computer_is_the_same_but_for_rounding_and_seconds():
+    from bahi.eval.runner import _same
+    old = {"fields": {"cgst": {"value": "90.00", "trust": 0.9970344060868945}}, "seconds": 19.3, "errors": []}
+    assert _same(old, {**old, "seconds": 13.0, "fields": {"cgst": {"value": "90.00", "trust": 0.9970344060868946}}})
+    assert not _same(old, {**old, "fields": {"cgst": {"value": "90.01", "trust": 0.9970344060868945}}})
+    assert not _same(old, {**old, "fields": {"cgst": {"value": "90.00", "trust": 0.9970}}})
+    assert not _same(old, {**old, "errors": ["x"]})

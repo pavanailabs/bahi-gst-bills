@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import math
 import os
 import shutil
 import time
@@ -256,6 +257,18 @@ def _failures(records: dict[str, dict[str, BillResult]]) -> set[tuple[str, str]]
     return {(system, r.doc_id) for system, by_doc in records.items() for r in by_doc.values() if M.has_failed(r)}
 
 
+def _same(old, new) -> bool:
+    """Equal but for the last digits of a number (computers round differently) and for the seconds (a replay
+    without the benchmark images skips the questions about turned pages, and with them their time)."""
+    if isinstance(old, dict) and isinstance(new, dict):
+        return old.keys() == new.keys() and all(_same(old[k], new[k]) for k in old if k != "seconds")
+    if isinstance(old, (list, tuple)) and isinstance(new, (list, tuple)):
+        return len(old) == len(new) and all(map(_same, old, new))
+    if isinstance(old, float) and isinstance(new, float):
+        return math.isclose(old, new, rel_tol=1e-9, abs_tol=1e-12)
+    return old == new
+
+
 def _check_replay(corpus: Corpus, results: dict, failed_calls: list, published: Paths, model_id: str) -> None:
     """A replay may only fail where the recorded run failed."""
     run = json.loads(published.run(model_id, corpus.name).read_text(encoding="utf-8"))
@@ -270,7 +283,7 @@ def _check_replay(corpus: Corpus, results: dict, failed_calls: list, published: 
     for system, doc_id in _failures(results):       # keep the original error, not "was not recorded"
         results[system][doc_id] = before[system][doc_id]
     pairs = [(before[s].get(d), r) for s in SYSTEMS for d, r in results[s].items()]
-    changed = sum(old != new for old, new in pairs)
+    changed = sum(old is None or not _same(asdict(old), asdict(new)) for old, new in pairs)
     print(f"  {corpus.name}: {len(pairs)} result records rebuilt, {changed} differ from the committed ones")
 
 
