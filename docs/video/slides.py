@@ -214,6 +214,8 @@ def failures(data: dict) -> tuple[str, int]:
     else:
         items.append((f"{data['wrong']} of {data['fields']}",
                       "fields wrong without a flag here. That is a measurement, not a promise."))
+    if (r := data.get("repair")) and r["after"] < r["before"]:
+        items.append((f"{r['before']} \u2192 {r['after']}", f"silent errors on {r['bills']} new two-page bills, before and after our repair"))
     pad, gap = (44, 40) if len(items) <= 3 else (22, 22)
     cards = "".join(
         f"<div class='step box check' data-step='{i + 1}' style='display:grid;grid-template-columns:420px 1fr;"

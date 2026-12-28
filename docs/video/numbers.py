@@ -117,7 +117,15 @@ def look_up(tables: Path, results: Path) -> dict:
     if accepted_wrong:
         fail += (f"{late} of {accepted_wrong} silent errors were on two-page bills. " if late * 2 > accepted_wrong
                  else f"{accepted_wrong} wrong values slipped through. ")
-    fail += "And our own bills are synthetic. Real ones come next."
+    repair = None           # the second test: both versions on the same new two-page bills
+    if (path := sources.tables / f"{BUILD}-test2" / "versions.json").is_file():
+        two_pages = next(r[1] for r in json.loads(sources.read(path))["rows"] if r[0] == "more than one page")
+        row = f"{BUILD}-test2/versions/more_than_one_page:{two_pages}:silent_errors/"
+        repair = {"bills": two_pages, "before": count(row + "first_version"), "after": count(row + "current_version")}
+    if repair and late and repair["after"] < repair["before"]:
+        fail += (f"We repaired that. On {repair['bills']} new ones, they fell from {repair['before']} to "
+                 f"{repair['after'] or 'zero'}. ")
+    fail += "Our own bills are synthetic. Real ones come next."
 
     same_coverage = ""
     if (sources.tables / "equal_coverage.json").is_file():
@@ -133,7 +141,7 @@ def look_up(tables: Path, results: Path) -> dict:
         "draft": refused or ([] if test else [f"the tables are for the {split} split"]),
         "split": split, "bills": bills, "what": what, "rows": rows, "wrong": wrong, "fields": fields,
         "clean_sent": clean_sent, "clean": clean, "names": names, "accepted_wrong": accepted_wrong,
-        "late": late, "benchmark": benchmark, "same_coverage": same_coverage,
+        "late": late, "repair": repair, "benchmark": benchmark, "same_coverage": same_coverage,
         "tables": tables, "tables_wrong": tables_wrong, "planted": planted, "missed": missed,
         "gap_say": spoken(percent(single["silent"])), "gap_show": single["silent"],
         "checked_silent": checked["silent"],
