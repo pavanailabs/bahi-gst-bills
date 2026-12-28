@@ -4813,6 +4813,536 @@
       }
      }
     }
+   },
+   "pages": {
+    "more than one page": {
+     "bills": 6,
+     "systems": {
+      "bahi": {
+       "present_accuracy": {
+        "value": 0.8375,
+        "num": 67,
+        "den": 80,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": true,
+         "bills": 3,
+         "of": 6,
+         "low": 0.1181,
+         "high": 0.8819
+        }
+       },
+       "exact_f1": {
+        "value": 0.912,
+        "num": 114,
+        "den": 125,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": true,
+         "bills": 1,
+         "of": 6,
+         "low": 0.0042,
+         "high": 0.6412
+        }
+       },
+       "coverage": {
+        "value": 0.9,
+        "num": 72,
+        "den": 80,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": true,
+         "bills": 3,
+         "of": 6,
+         "low": 0.1181,
+         "high": 0.8819
+        }
+       },
+       "silent_error": {
+        "value": 0.1333,
+        "num": 12,
+        "den": 90,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": false,
+         "bills": 2,
+         "of": 6,
+         "low": 0.0433,
+         "high": 0.7772
+        }
+       }
+      },
+      "patram_single_pass": {
+       "present_accuracy": {
+        "value": 0.825,
+        "num": 66,
+        "den": 80,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": true,
+         "bills": 4,
+         "of": 6,
+         "low": 0.2228,
+         "high": 0.9567
+        }
+       },
+       "exact_f1": {
+        "value": 0.8852,
+        "num": 108,
+        "den": 122,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": true,
+         "bills": 2,
+         "of": 6,
+         "low": 0.0433,
+         "high": 0.7772
+        }
+       },
+       "coverage": {
+        "value": 1.0,
+        "num": 80,
+        "den": 80,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": true,
+         "bills": 0,
+         "of": 6,
+         "low": 0.0,
+         "high": 0.4593
+        }
+       },
+       "silent_error": {
+        "value": 0.1556,
+        "num": 14,
+        "den": 90,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": false,
+         "bills": 4,
+         "of": 6,
+         "low": 0.2228,
+         "high": 0.9567
+        }
+       }
+      },
+      "patram_single_pass_checked": {
+       "present_accuracy": {
+        "value": 0.8375,
+        "num": 67,
+        "den": 80,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": true,
+         "bills": 3,
+         "of": 6,
+         "low": 0.1181,
+         "high": 0.8819
+        }
+       },
+       "exact_f1": {
+        "value": 0.8852,
+        "num": 108,
+        "den": 122,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": true,
+         "bills": 2,
+         "of": 6,
+         "low": 0.0433,
+         "high": 0.7772
+        }
+       },
+       "coverage": {
+        "value": 0.5875,
+        "num": 47,
+        "den": 80,
+        "low": 0.4268,
+        "high": 0.7284,
+        "exact": false,
+        "few": null
+       },
+       "silent_error": {
+        "value": 0.0,
+        "num": 0,
+        "den": 90,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": false,
+         "bills": 0,
+         "of": 6,
+         "low": 0.0,
+         "high": 0.4593
+        }
+       }
+      },
+      "ocr_rules": {
+       "present_accuracy": {
+        "value": 0.7875,
+        "num": 63,
+        "den": 80,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": true,
+         "bills": 3,
+         "of": 6,
+         "low": 0.1181,
+         "high": 0.8819
+        }
+       },
+       "exact_f1": {
+        "value": 0.3077,
+        "num": 36,
+        "den": 117,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": false,
+         "bills": 3,
+         "of": 6,
+         "low": 0.1181,
+         "high": 0.8819
+        }
+       },
+       "coverage": {
+        "value": 1.0,
+        "num": 80,
+        "den": 80,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": true,
+         "bills": 0,
+         "of": 6,
+         "low": 0.0,
+         "high": 0.4593
+        }
+       },
+       "silent_error": {
+        "value": 0.1889,
+        "num": 17,
+        "den": 90,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": false,
+         "bills": 3,
+         "of": 6,
+         "low": 0.1181,
+         "high": 0.8819
+        }
+       }
+      },
+      "ocr_rules_checked": {
+       "present_accuracy": {
+        "value": 0.8125,
+        "num": 65,
+        "den": 80,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": true,
+         "bills": 3,
+         "of": 6,
+         "low": 0.1181,
+         "high": 0.8819
+        }
+       },
+       "exact_f1": {
+        "value": 0.3077,
+        "num": 36,
+        "den": 117,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": false,
+         "bills": 3,
+         "of": 6,
+         "low": 0.1181,
+         "high": 0.8819
+        }
+       },
+       "coverage": {
+        "value": 0.5375,
+        "num": 43,
+        "den": 80,
+        "low": 0.2658,
+        "high": 0.775,
+        "exact": false,
+        "few": null
+       },
+       "silent_error": {
+        "value": 0.0,
+        "num": 0,
+        "den": 90,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": false,
+         "bills": 0,
+         "of": 6,
+         "low": 0.0,
+         "high": 0.4593
+        }
+       }
+      }
+     }
+    },
+    "one page": {
+     "bills": 114,
+     "systems": {
+      "bahi": {
+       "present_accuracy": {
+        "value": 0.9914,
+        "num": 1387,
+        "den": 1399,
+        "low": 0.9849,
+        "high": 0.9965,
+        "exact": false,
+        "few": null
+       },
+       "exact_f1": {
+        "value": 0.993,
+        "num": 1130,
+        "den": 1138,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": true,
+         "bills": 3,
+         "of": 114,
+         "low": 0.0055,
+         "high": 0.075
+        }
+       },
+       "coverage": {
+        "value": 0.9185,
+        "num": 1285,
+        "den": 1399,
+        "low": 0.8911,
+        "high": 0.9428,
+        "exact": false,
+        "few": null
+       },
+       "silent_error": {
+        "value": 0.0006,
+        "num": 1,
+        "den": 1710,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": false,
+         "bills": 1,
+         "of": 114,
+         "low": 0.0002,
+         "high": 0.0479
+        }
+       }
+      },
+      "patram_single_pass": {
+       "present_accuracy": {
+        "value": 0.945,
+        "num": 1322,
+        "den": 1399,
+        "low": 0.9315,
+        "high": 0.9581,
+        "exact": false,
+        "few": null
+       },
+       "exact_f1": {
+        "value": 0.9842,
+        "num": 1120,
+        "den": 1138,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": true,
+         "bills": 4,
+         "of": 114,
+         "low": 0.0096,
+         "high": 0.0874
+        }
+       },
+       "coverage": {
+        "value": 1.0,
+        "num": 1399,
+        "den": 1399,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": true,
+         "bills": 0,
+         "of": 114,
+         "low": 0.0,
+         "high": 0.0318
+        }
+       },
+       "silent_error": {
+        "value": 0.0538,
+        "num": 92,
+        "den": 1710,
+        "low": 0.0415,
+        "high": 0.0661,
+        "exact": false,
+        "few": null
+       }
+      },
+      "patram_single_pass_checked": {
+       "present_accuracy": {
+        "value": 0.9528,
+        "num": 1333,
+        "den": 1399,
+        "low": 0.9401,
+        "high": 0.9649,
+        "exact": false,
+        "few": null
+       },
+       "exact_f1": {
+        "value": 0.9842,
+        "num": 1120,
+        "den": 1138,
+        "low": null,
+        "high": null,
+        "exact": false,
+        "few": {
+         "misses": true,
+         "bills": 4,
+         "of": 114,
+         "low": 0.0096,
+         "high": 0.0874
+        }
+       },
+       "coverage": {
+        "value": 0.6297,
+        "num": 881,
+        "den": 1399,
+        "low": 0.6056,
+        "high": 0.6516,
+        "exact": false,
+        "few": null
+       },
+       "silent_error": {
+        "value": 0.0035,
+        "num": 6,
+        "den": 1710,
+        "low": 0.0012,
+        "high": 0.0064,
+        "exact": false,
+        "few": null
+       }
+      },
+      "ocr_rules": {
+       "present_accuracy": {
+        "value": 0.8099,
+        "num": 1133,
+        "den": 1399,
+        "low": 0.7653,
+        "high": 0.8502,
+        "exact": false,
+        "few": null
+       },
+       "exact_f1": {
+        "value": 0.5422,
+        "num": 610,
+        "den": 1125,
+        "low": 0.4572,
+        "high": 0.6195,
+        "exact": false,
+        "few": null
+       },
+       "coverage": {
+        "value": 0.9943,
+        "num": 1391,
+        "den": 1399,
+        "low": 0.9901,
+        "high": 0.9978,
+        "exact": false,
+        "few": null
+       },
+       "silent_error": {
+        "value": 0.1561,
+        "num": 267,
+        "den": 1710,
+        "low": 0.1222,
+        "high": 0.193,
+        "exact": false,
+        "few": null
+       }
+      },
+      "ocr_rules_checked": {
+       "present_accuracy": {
+        "value": 0.8163,
+        "num": 1142,
+        "den": 1399,
+        "low": 0.7725,
+        "high": 0.8561,
+        "exact": false,
+        "few": null
+       },
+       "exact_f1": {
+        "value": 0.5409,
+        "num": 608,
+        "den": 1124,
+        "low": 0.4559,
+        "high": 0.6181,
+        "exact": false,
+        "few": null
+       },
+       "coverage": {
+        "value": 0.5826,
+        "num": 815,
+        "den": 1399,
+        "low": 0.5291,
+        "high": 0.6344,
+        "exact": false,
+        "few": null
+       },
+       "silent_error": {
+        "value": 0.0088,
+        "num": 15,
+        "den": 1710,
+        "low": 0.0041,
+        "high": 0.0146,
+        "exact": false,
+        "few": null
+       }
+      }
+     }
+    }
    }
   },
   "ocr_engine": "tesseract-5.5.3",

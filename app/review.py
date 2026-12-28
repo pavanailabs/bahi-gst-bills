@@ -87,6 +87,7 @@ class Effective:
     values: dict            # field -> canonical value or None
     texts: dict             # field -> text as shown
     lines: list[LineItem]
+    flagged: list[str]      # fields that the reading leaves to a person
     open_fields: list[str]
     open_problems: list[Reason]
     problems: list[Reason]
@@ -120,6 +121,17 @@ def arithmetic(values: dict) -> tuple[list[int], int] | None:
     if abs(sum(parts) + (round_off or 0) - total) <= TOLERANCE_PAISE:
         return None
     return parts + ([round_off] if round_off else []), total
+
+
+def unfound_amounts(result: BillResult) -> list[str]:
+    """Blank amounts that the reading accepted on a bill without a total. Every bill has a total, so the reads
+    more likely missed the part of the page that holds it. This guard is only in the app, not in the evaluation:
+    see "After the test run" in docs/protocol.md."""
+    total = result.fields.get("invoice_total")
+    if total is None or total.status != Status.ACCEPT or total.value is not None:
+        return []
+    return [n for n, f in result.fields.items()
+            if n in (*_AMOUNTS, "round_off", "invoice_total", "amount_in_words") and f.value is None]
 
 
 def problem_fields(result: BillResult, reason: Reason) -> list[str]:
@@ -205,7 +217,8 @@ def effective(result: BillResult, decisions: dict[str, dict]) -> Effective:
         if reason == Reason.INJECTION_SUSPECTED or not inputs & set(changed) or reason in still_wrong:
             open_problems.append(reason)
 
-    flagged = [n for n, f in result.fields.items() if f.status != Status.ACCEPT]
+    unfound = unfound_amounts(result)
+    flagged = [n for n, f in result.fields.items() if f.status != Status.ACCEPT or n in unfound]
     lines_flagged = result.lines_status != Status.ACCEPT
     nothing_specific = not (flagged or lines_flagged or problems)
     events = [e for e in decisions.values() if e["action"] != "undo"]
@@ -213,6 +226,7 @@ def effective(result: BillResult, decisions: dict[str, dict]) -> Effective:
         values=values,
         texts=texts,
         lines=lines,
+        flagged=flagged,
         open_fields=[n for n in flagged if n not in decided and n not in settled],
         open_problems=open_problems,
         problems=problems,

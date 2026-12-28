@@ -28,3 +28,18 @@ that can change a result: prompts, checks, thresholds, baselines, normalisers, b
 - **Hidden instructions.** The test sentences were written by someone who had not read the detector. The detector was then
   reworked by someone who had not read the test sentences or the public injection set. The two sentences planted on
   validation pages came from the public set; whoever reworked the detector was told only that a planted line was missed.
+
+## After the test run
+
+Added on 28 December 2026, once the 4-bit test results were known. Nothing frozen was changed, so every published number is
+from the frozen system, faults included.
+
+- **What the test showed.** On two two-page bills the totals stand at the top of page 2. The first read missed them, the second
+  looked for them on the lower half of the last page only, and two answers "not on the page" counted as agreement. All seven
+  amounts of such a bill were accepted as blank. The other half of a page is searched only if the first read saw a value.
+- **What we changed: the app only.** A bill on which no total was found is no longer accepted there, and its blank amounts are
+  put before the person (`unfound_amounts` in `app/review.py`). It flags none of the 60 development bills. The evaluation does
+  not use it, and no published number includes it, because we knew the answer when we wrote it.
+- **What we did not change.** The reading itself: it should search both halves of every page for a total. That needs new test
+  bills to be measured fairly.
+- The breakdown table got a split by number of pages. It only groups results that were there already.

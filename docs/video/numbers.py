@@ -8,6 +8,7 @@ from pathlib import Path
 from docs import fill
 
 SYSTEMS = (("bahi", "Bahi"), ("patram_one_pass_accept_all", "Patram, one pass"),
+           ("patram_one_pass_our_checks", "One pass + our checks"),
            ("tesseract_rules_accept_all", "Tesseract + rules"))
 BENCHMARKS = (("indian_gst", "public Indian GST invoice set"), ("cord", "CORD receipts"),
               ("fatura", "FATURA invoices"))
@@ -40,6 +41,11 @@ def look_up(tables: Path, results: Path) -> dict:
     def count(spec: str) -> int:
         return int(get(f"{spec} fmt=num"))
 
+    def cleared(key: str) -> tuple[str, str]:
+        """(bills with an error, all bills) among those that nobody has to look at."""
+        text = get(f"bills/{key}/untouched_bills_with_any_error_lines_included fmt=full")        # "1 of 54" or "n/a"
+        return tuple(text.split(" of ")) if " of " in text else ("-", "0")
+
     split = get("summary#split")
     bills = int(get("summary#target/bills"))
     rows = []
@@ -49,8 +55,10 @@ def look_up(tables: Path, results: Path) -> dict:
             "accepted": get(f"headline/{key}/fields_accepted"),
             "silent": get(f"headline/{key}/silent_errors"),
             "items": get(f"headline/{key}/exact_line_items"),
+            "alone": cleared(key)[1],
+            "alone_wrong": cleared(key)[0],
         })
-    bahi, single, ocr = rows
+    bahi, single, checked, ocr = rows
     wrong = count("headline/bahi/silent_errors")
     fields = int(get("headline/bahi/silent_errors fmt=den"))
     clean_sent = count("headline/bahi/clean_bills_sent_to_a_person")
@@ -75,12 +83,12 @@ def look_up(tables: Path, results: Path) -> dict:
     say += f"{spoken(percent(bahi['accepted']))} of the fields, and "
     say += ("none of them were wrong. " if wrong == 0 else
             f"{spoken(percent(bahi['silent']))} of all fields were wrong without a flag. ")
-    say += (f"One plain Patram pass, accepting everything, had {spoken(percent(single['silent']))} wrong. "
-            f"Tesseract with rules, {spoken(percent(ocr['silent']))}.")
-    if percent(bahi["items"]) - percent(ocr["items"]) > 10:
-        same = ", the same as one pass" if bahi["items"] == single["items"] else ""
-        say += (f" Item lines: Bahi {spoken(percent(bahi['items']))}{same}; "
-                f"Tesseract {spoken(percent(ocr['items']))}.")
+    say += (f"One plain Patram pass, accepting everything: {spoken(percent(single['silent']))}. "
+            f"Tesseract with rules: {spoken(percent(ocr['silent']))}. ")
+    if percent(checked["silent"]) < percent(bahi["silent"]):
+        say += (f"Our checks on a single pass let less through, {spoken(percent(checked['silent']))}, but they accept only "
+                f"{spoken(percent(checked['accepted']))} of the fields. ")
+    say += f"Bahi cleared {bahi['alone']} bills with nobody looking: {bahi['alone_wrong']} had an error."
     if benchmark:
         say += (f" On the {benchmark['label']}, Bahi read {spoken(percent(benchmark['bahi']))} of fields "
                 f"correctly; one pass, {spoken(percent(benchmark['single']))}.")
@@ -96,12 +104,16 @@ def look_up(tables: Path, results: Path) -> dict:
     fail = f"What still goes wrong? {clean_sent} of {clean} bills with nothing wrong still went to a person. "
     if names:
         fail += "Names are sometimes misread. "
-    slipped = [text for number, text in (
-        (accepted_wrong, f"{accepted_wrong} wrong value{'s' if accepted_wrong != 1 else ''}"),
-        (tables_wrong, f"{tables_wrong} item table{'s' if tables_wrong != 1 else ''} with an error"),
-        (missed, f"{missed} planted problem{'s' if missed != 1 else ''}")) if number]
-    if slipped:
-        fail += f"And these slipped through: {', '.join(slipped)}. "
+    second_page = ""
+    try:
+        second_page = get("breakdowns/pages:more_than_one_page/bahi_silent_errors")       # "12 of 90"
+    except fill.FillError:
+        pass
+    late = int(second_page.split()[0]) if second_page else 0
+    if accepted_wrong:
+        fail += f"{accepted_wrong} wrong values slipped through"
+        fail += (f", {late} of them on two-page bills, where Bahi missed the totals on page two. "
+                 if late * 2 > accepted_wrong else ". ")
     fail += "Accepted does not mean certain."
 
     same_coverage = ""
@@ -116,7 +128,7 @@ def look_up(tables: Path, results: Path) -> dict:
         "draft": refused or ([] if test else [f"the tables are for the {split} split"]),
         "split": split, "bills": bills, "what": what, "rows": rows, "wrong": wrong, "fields": fields,
         "clean_sent": clean_sent, "clean": clean, "names": names, "accepted_wrong": accepted_wrong,
-        "benchmark": benchmark, "same_coverage": same_coverage,
+        "late": late, "benchmark": benchmark, "same_coverage": same_coverage,
         "tables": tables, "tables_wrong": tables_wrong, "planted": planted, "missed": missed,
         "results_say": say,
         "results_caption": f"Measured on {what}",

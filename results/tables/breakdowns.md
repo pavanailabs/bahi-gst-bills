@@ -1,4 +1,4 @@
-### By severity, damage, layout, and seen against held-out layouts
+### By severity, damage, layout, seen against held-out layouts, and number of pages
 
 | Split by | Group | Bills | Read correctly: Bahi | Read correctly: Patram, one pass | Read correctly: OCR rules | Exact lines F1: Bahi | Exact lines F1: Patram, one pass | Exact lines F1: OCR rules | Bahi: accepted (present) | Bahi: silent errors (header fields) | OCR rules + checks: accepted (present) | OCR rules + checks: silent errors (header fields) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -21,6 +21,8 @@
 | layout | thermal | 15 | 99.4% (misses on 1 of 15 bills [0.2, 31.9]†) | 93.3% [89.4, 97.0] | 85.4% [72.5, 95.1] | 100.0% | 100.0% | 69.4% | 94.9% [91.7, 97.8] | 0 of 225 | 56.7% [40.9, 72.1] | 1 of 225 |
 | layout_seen | held out | 30 | 98.7% (misses on 4 of 30 bills [3.8, 30.7]†) | 92.6% [89.8, 95.2] | 65.7% [58.7, 71.7] | 98.5% | 94.9% | 25.9% | 92.6% [87.5, 96.4] | 1 of 450 | 49.9% [41.0, 57.5] | 12 of 450 |
 | layout_seen | seen in development | 90 | 98.2% [96.4, 99.5] | 94.3% [92.2, 96.1] | 86.3% [81.3, 90.9] | 98.5% | 98.2% | 59.3% | 91.5% [88.0, 94.4] | 12 of 1350 | 60.9% [54.7, 67.0] | 3 of 1350 |
+| pages | more than one page | 6 | 83.8% (misses on 3 of 6 bills [11.8, 88.2]†) | 82.5% (misses on 4 of 6 bills [22.3, 95.7]†) | 78.8% (misses on 3 of 6 bills [11.8, 88.2]†) | 91.2% | 88.5% | 30.8% | 90.0% (misses on 3 of 6 bills [11.8, 88.2]†) | 12 of 90 | 53.8% [26.6, 77.5] | 0 of 90 |
+| pages | one page | 114 | 99.1% [98.5, 99.6] | 94.5% [93.2, 95.8] | 81.0% [76.5, 85.0] | 99.3% | 98.4% | 54.2% | 91.9% [89.1, 94.3] | 1 of 1710 | 58.3% [52.9, 63.4] | 15 of 1710 |
 
 - Severity is how badly the page was degraded when it was made: none, mild or hard.
 - The two "+ checks" baselines read the same text. The checks can only pick another of their own readings, or mend a character that a GSTIN cannot hold; the headline has their numbers.

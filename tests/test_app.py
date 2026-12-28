@@ -206,6 +206,17 @@ def test_a_torn_line_loses_nothing_else(setup):
     assert effective(reopened.results()["0002"], reopened.decisions()["0002"]).status == "not reviewed"
 
 
+def test_a_bill_without_a_total_is_not_accepted():
+    result = next(r for r in map(BillResult.from_json, open("tests/fixtures/results.jsonl", encoding="utf-8"))
+                  if effective(r, {}).status == "accepted")
+    for name in ("invoice_total", "taxable_value", "igst"):
+        result.fields[name].value = result.fields[name].raw = None
+    eff = effective(result, {})
+    assert eff.status == "not reviewed" and {"invoice_total", "taxable_value", "igst"} <= set(eff.open_fields)
+    decisions = {f"field:{n}": {"action": "absent", "by": "Asha"} for n in eff.open_fields}
+    assert effective(result, decisions).status == "reviewed"
+
+
 def test_command_line(tmp_path, capsys):
     folder = tmp_path / "bills"
     folder.mkdir()

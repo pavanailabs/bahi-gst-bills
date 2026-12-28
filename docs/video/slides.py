@@ -134,14 +134,14 @@ def results(data: dict) -> tuple[str, int]:
         value = float(r["silent"].rstrip("%"))
         colour = "#1f4e9c" if i == 0 else "#9aa0a8"
         bars += (f"<div class='step' data-step='{i + 1}' style='display:grid;grid-template-columns:480px 1fr;"
-                 f"align-items:center;margin-bottom:18px;font-size:46px'>"
+                 f"align-items:center;margin-bottom:12px;font-size:42px'>"
                  f"<div style='font-weight:{700 if i == 0 else 400}'>{esc(r['label'])}</div>"
-                 f"<div style='display:flex;align-items:center;gap:20px'><div style='height:68px;border-radius:6px;"
+                 f"<div style='display:flex;align-items:center;gap:20px'><div style='height:54px;border-radius:6px;"
                  f"background:{colour};width:{max(6, 1050 * value / top):.0f}px'></div><b>{esc(r['silent'])}</b></div>"
                  f"</div>")
     table = "".join(
         f"<tr style='font-weight:{700 if i == 0 else 400}'><td>{esc(r['label'])}</td><td>{esc(r['accepted'])}</td>"
-        f"<td>{esc(r['items'])}</td></tr>" for i, r in enumerate(rows))
+        f"<td>{esc(r['alone'])}</td><td>{esc(r['alone_wrong'])}</td><td>{esc(r['items'])}</td></tr>" for i, r in enumerate(rows))
     bench = data["benchmark"]
     if bench:
         line = (f"{esc(bench['label'][0].upper() + bench['label'][1:])}, {esc(bench['documents'])} documents. Fields read "
@@ -152,15 +152,15 @@ def results(data: dict) -> tuple[str, int]:
     body = f"""{draft_note(data)}
 <style>body {{ padding-top: 40px; }}</style>
 <h2>Wrong values that got through without a flag</h2>
-<p class="small" style="margin:8px 0 28px;font-size:34px">Share of all header fields. Lower is better. {esc(data['what'])}.</p>
+<p class="small" style="margin:8px 0 20px;font-size:34px">Share of all header fields. Lower is better. {esc(data['what'])}.</p>
 {bars}
-<table class="step" data-step="4"><tr class="head"><td></td><td>Fields accepted</td><td>Item lines exactly right (F1)</td></tr>
+<table class="step" data-step="5"><tr class="head"><td></td><td>Fields accepted</td><td>Bills cleared alone</td><td>of these, with an error</td><td>Item lines right (F1)</td></tr>
 {table}</table>
-<p class="step" data-step="5" style="font-size:34px;margin-top:22px;line-height:1.3">{data['same_coverage']}</p>
-<p class="step" data-step="5" style="font-size:34px;margin-top:10px;line-height:1.3">{line}</p>"""
+<p class="step" data-step="6" style="font-size:30px;margin-top:16px;line-height:1.3">{data['same_coverage']}</p>
+<p class="step" data-step="6" style="font-size:30px;margin-top:8px;line-height:1.3">{line}</p>"""
     style = ("table { border-collapse: collapse; font-size: 38px; margin-top: 8px; width: 1700px; } "
              "td { padding: 5px 18px; border-bottom: 2px solid #d9dce0; } .head td { color: #5b6169; font-size: 32px; }")
-    return page(body, style), 5
+    return page(body, style), 6
 
 
 def failures(data: dict) -> tuple[str, int]:
@@ -172,7 +172,8 @@ def failures(data: dict) -> tuple[str, int]:
     if data["missed"]:
         items.append((f"{data['missed']} of {data['planted']}", "problems we planted on bills were missed"))
     if data["accepted_wrong"]:
-        items.append((str(data["accepted_wrong"]), "wrong values were accepted"))
+        late = f", {data['late']} of them on two-page bills with the total on page two" if data["late"] else ""
+        items.append((f"{data['accepted_wrong']} of {data['fields']}", f"wrong values were accepted{late}"))
     else:
         items.append((f"{data['wrong']} of {data['fields']}",
                       "fields wrong without a flag here. That is a measurement, not a promise."))

@@ -24,9 +24,11 @@ def _field_view(name, result, eff, decisions, readings) -> dict:
     reasons = [sentence(r, name, eff.values, readings) for r in field.reasons if r not in PROBLEMS and r not in less]
     if not reasons and field.reasons:
         reasons = ["See the warning above."]
+    if name in eff.flagged and field.status == Status.ACCEPT:
+        reasons = ["No total was found on this bill, so its amounts may have been missed. Look for this one on the page."]
     d = decisions.get(f"field:{name}")
     return {"name": name, "label": spec.label, "amount": spec.kind == "amount", "text": eff.texts[name],
-            "status": field.status, "open": name in eff.open_fields, "flagged": field.status != Status.ACCEPT,
+            "status": field.status, "open": name in eff.open_fields, "flagged": name in eff.flagged,
             "decision": d and d["action"], "reasons": reasons}
 
 

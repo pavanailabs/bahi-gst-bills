@@ -104,6 +104,7 @@ GROUPS: dict[str, Callable[[ManifestEntry], str]] = {
     "degradation": lambda e: e.degradation,
     "layout": lambda e: e.layout,
     "layout_seen": lambda e: "held out" if e.held_out_layout else "seen in development",
+    "pages": lambda e: "one page" if len(e.image_paths) == 1 else "more than one page",
 }
 
 
@@ -426,7 +427,7 @@ def breakdown_table(target: dict) -> Table:
             rows.append([kind, group, x["bills"], *(b[s]["present_accuracy"] for s in READERS),
                          *(f"{b[s]['exact_f1'].value:.1%}" if b[s]["exact_f1"].value is not None else None for s in READERS),
                          *(cell for s in ("bahi", "ocr_rules_checked") for cell in (b[s]["coverage"], counted(b[s]["silent_error"])))])
-    return Table("breakdowns", "By severity, damage, layout, and seen against held-out layouts", [
+    return Table("breakdowns", "By severity, damage, layout, seen against held-out layouts, and number of pages", [
         "Split by", "Group", "Bills", *(f"Read correctly: {SHORT[s]}" for s in READERS),
         *(f"Exact lines F1: {SHORT[s]}" for s in READERS),
         *(f"{SHORT[s]}: {what}" for s in ("bahi", "ocr_rules_checked") for what in ("accepted (present)", "silent errors (header fields)"))],
