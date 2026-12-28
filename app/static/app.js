@@ -546,7 +546,15 @@ async function showExport() {
   const amounts = new Set(["Taxable value", "CGST", "SGST", "IGST", "Round-off", "Total"]);
   const codes = new Set(["Supplier GSTIN", "Invoice number"]);
   const indian = (text) => text && Number(text).toLocaleString("en-IN", { minimumFractionDigits: 2 });
-  const cellOf = (text, head) => {
+  // The first cell of a row opens its bill. Two files of one name cannot be told apart here: no link then.
+  const billOf = (row) => {
+    const same = state.batch.bills.filter((b) => b.filename === row[data.header.indexOf("File")]);
+    return same.length === 1 && same[0].state === "read" ? same[0].id : null;
+  };
+  const opener = (text, id) => el("td", { title: text }, el("button", { type: "button", className: "opens", textContent: text || "Open bill",
+    onclick: async () => { await openBill(id); location.hash = state.batch.id; } }));
+  const cellOf = (text, head, row) => {
+    if (head === "Supplier name" && billOf(row)) return opener(text, billOf(row));
     if (amounts.has(head)) return el("td", { className: "num", textContent: indian(text) });
     if (head === "Status" && text) {
       const [tone, shape] = STATUS[text] || ["", "wait"];
@@ -556,7 +564,7 @@ async function showExport() {
   };
   $("#register").replaceChildren(
     el("thead", {}, el("tr", {}, ...data.header.map((h) => el("th", { textContent: h, className: amounts.has(h) ? "num" : "" })))),
-    el("tbody", {}, ...data.rows.map((row) => el("tr", {}, ...row.map((text, i) => cellOf(text, data.header[i]))))));
+    el("tbody", {}, ...data.rows.map((row) => el("tr", {}, ...row.map((text, i) => cellOf(text, data.header[i], row))))));
   $("#get-register").href = `${base()}/export/register`;
   $("#get-lines").href = `${base()}/export/lines`;
 }
