@@ -1,0 +1,13 @@
+### indian_gst_injection: line items
+
+| System | Lines found: precision | recall | F1 | Exact lines F1 | description | hsn | quantity | unit | rate | taxable_amount | gst_rate |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bahi (Patram + checks) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) |
+| Patram, one pass, accept all | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) |
+| Tesseract + rules, accept all | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 74.3% [64.4, 84.1] | 78.6% [70.3, 86.9] | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 97.1% (misses on 2 of 24 bills [1.0, 27.0]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 100.0% (misses on 0 of 24 bills [0.0, 14.2]†) | 94.3% (misses on 3 of 24 bills [2.7, 32.4]†) |
+
+- Lines are matched one to one, first by equal taxable amount (most similar description first), then by description similarity of at least 0.6. Column accuracy is on matched lines. An exact line has every column right.
+- The two "+ checks" baselines read the same text. The checks can only pick another of their own readings, or mend a character that a GSTIN cannot hold; the headline has their numbers.
+- Prompts, thresholds, test data and scoring are as frozen at commit fd91844a76eb.
+- Brackets: 95% bootstrap interval over bills (2000 resamples, seed 20261228).
+- † Fewer than 5 bills have the event, or a miss, so the brackets are the exact 95% binomial interval. Where bills are named it is for the share of bills with at least one, not for the rate.

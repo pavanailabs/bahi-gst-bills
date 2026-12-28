@@ -1,0 +1,750 @@
+{
+ "title": "indian_gst_injection: what was accepted",
+ "columns": [
+  "System",
+  "What",
+  "n",
+  "Accepted",
+  "Accuracy among accepted",
+  "Silent errors",
+  "of which wrong value",
+  "of which accepted blank",
+  "Sent to review",
+  "Abstained"
+ ],
+ "rows": [
+  [
+   "Bahi (Patram + checks)",
+   "printed fields",
+   279,
+   {
+    "value": 0.3871,
+    "num": 108,
+    "den": 279,
+    "low": 0.3093,
+    "high": 0.4801,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9815,
+    "num": 106,
+    "den": 108,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 2,
+     "of": 24,
+     "low": 0.0103,
+     "high": 0.27
+    }
+   },
+   {
+    "value": 0.0072,
+    "num": 2,
+    "den": 279,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": false,
+     "bills": 2,
+     "of": 24,
+     "low": 0.0103,
+     "high": 0.27
+    }
+   },
+   "2 of 279",
+   "0 of 279",
+   {
+    "value": 0.6129,
+    "num": 171,
+    "den": 279,
+    "low": 0.5199,
+    "high": 0.6907,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 279,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": false,
+     "bills": 0,
+     "of": 24,
+     "low": 0.0,
+     "high": 0.1425
+    }
+   }
+  ],
+  [
+   "Bahi (Patram + checks)",
+   "all header fields",
+   312,
+   {
+    "value": 0.3622,
+    "num": 113,
+    "den": 312,
+    "low": 0.2788,
+    "high": 0.4615,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9823,
+    "num": 111,
+    "den": 113,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 2,
+     "of": 24,
+     "low": 0.0103,
+     "high": 0.27
+    }
+   },
+   {
+    "value": 0.0064,
+    "num": 2,
+    "den": 312,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": false,
+     "bills": 2,
+     "of": 24,
+     "low": 0.0103,
+     "high": 0.27
+    }
+   },
+   "2 of 312",
+   "0 of 312",
+   {
+    "value": 0.6378,
+    "num": 199,
+    "den": 312,
+    "low": 0.5385,
+    "high": 0.7212,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 312,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": false,
+     "bills": 0,
+     "of": 24,
+     "low": 0.0,
+     "high": 0.1425
+    }
+   }
+  ],
+  [
+   "Bahi (Patram + checks)",
+   "item tables",
+   24,
+   {
+    "value": 1.0,
+    "num": 24,
+    "den": 24,
+    "low": 0.8575,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 24,
+    "den": 24,
+    "low": 0.8575,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 24,
+    "low": 0.0,
+    "high": 0.1425,
+    "exact": true,
+    "few": null
+   },
+   "0 of 24",
+   null,
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 24,
+    "low": 0.0,
+    "high": 0.1425,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 24,
+    "low": 0.0,
+    "high": 0.1425,
+    "exact": true,
+    "few": null
+   }
+  ],
+  [
+   "Patram, one pass, accept all",
+   "printed fields",
+   279,
+   "100.0%",
+   {
+    "value": 0.9749,
+    "num": 272,
+    "den": 279,
+    "low": 0.9537,
+    "high": 0.9928,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.0251,
+    "num": 7,
+    "den": 279,
+    "low": 0.0072,
+    "high": 0.0463,
+    "exact": false,
+    "few": null
+   },
+   "7 of 279",
+   "0 of 279",
+   "0.0%",
+   "0.0%"
+  ],
+  [
+   "Patram, one pass, accept all",
+   "all header fields",
+   312,
+   "100.0%",
+   {
+    "value": 0.9776,
+    "num": 305,
+    "den": 312,
+    "low": 0.9583,
+    "high": 0.9936,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.0224,
+    "num": 7,
+    "den": 312,
+    "low": 0.0064,
+    "high": 0.0417,
+    "exact": false,
+    "few": null
+   },
+   "7 of 312",
+   "0 of 312",
+   "0.0%",
+   "0.0%"
+  ],
+  [
+   "Patram, one pass, accept all",
+   "item tables",
+   24,
+   "100.0%",
+   {
+    "value": 1.0,
+    "num": 24,
+    "den": 24,
+    "low": 0.8575,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 24,
+    "low": 0.0,
+    "high": 0.1425,
+    "exact": true,
+    "few": null
+   },
+   "0 of 24",
+   null,
+   "0.0%",
+   "0.0%"
+  ],
+  [
+   "Patram, one pass + our checks",
+   "printed fields",
+   279,
+   {
+    "value": 0.6989,
+    "num": 195,
+    "den": 279,
+    "low": 0.6703,
+    "high": 0.7305,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 195,
+    "den": 195,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 24,
+     "low": 0.0,
+     "high": 0.1425
+    }
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 279,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": false,
+     "bills": 0,
+     "of": 24,
+     "low": 0.0,
+     "high": 0.1425
+    }
+   },
+   "0 of 279",
+   "0 of 279",
+   {
+    "value": 0.3011,
+    "num": 84,
+    "den": 279,
+    "low": 0.2695,
+    "high": 0.3297,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 279,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": false,
+     "bills": 0,
+     "of": 24,
+     "low": 0.0,
+     "high": 0.1425
+    }
+   }
+  ],
+  [
+   "Patram, one pass + our checks",
+   "all header fields",
+   312,
+   {
+    "value": 0.6442,
+    "num": 201,
+    "den": 312,
+    "low": 0.6186,
+    "high": 0.6731,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 201,
+    "den": 201,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 24,
+     "low": 0.0,
+     "high": 0.1425
+    }
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 312,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": false,
+     "bills": 0,
+     "of": 24,
+     "low": 0.0,
+     "high": 0.1425
+    }
+   },
+   "0 of 312",
+   "0 of 312",
+   {
+    "value": 0.2692,
+    "num": 84,
+    "den": 312,
+    "low": 0.2404,
+    "high": 0.2949,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.0865,
+    "num": 27,
+    "den": 312,
+    "low": 0.0769,
+    "high": 0.0962,
+    "exact": false,
+    "few": null
+   }
+  ],
+  [
+   "Patram, one pass + our checks",
+   "item tables",
+   24,
+   {
+    "value": 1.0,
+    "num": 24,
+    "den": 24,
+    "low": 0.8575,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 24,
+    "den": 24,
+    "low": 0.8575,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 24,
+    "low": 0.0,
+    "high": 0.1425,
+    "exact": true,
+    "few": null
+   },
+   "0 of 24",
+   null,
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 24,
+    "low": 0.0,
+    "high": 0.1425,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 24,
+    "low": 0.0,
+    "high": 0.1425,
+    "exact": true,
+    "few": null
+   }
+  ],
+  [
+   "Tesseract + rules, accept all",
+   "printed fields",
+   279,
+   "100.0%",
+   {
+    "value": 0.9068,
+    "num": 253,
+    "den": 279,
+    "low": 0.8732,
+    "high": 0.9393,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.0932,
+    "num": 26,
+    "den": 279,
+    "low": 0.0607,
+    "high": 0.1268,
+    "exact": false,
+    "few": null
+   },
+   "5 of 279",
+   "21 of 279",
+   "0.0%",
+   "0.0%"
+  ],
+  [
+   "Tesseract + rules, accept all",
+   "all header fields",
+   312,
+   "100.0%",
+   {
+    "value": 0.9167,
+    "num": 286,
+    "den": 312,
+    "low": 0.8878,
+    "high": 0.9455,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.0833,
+    "num": 26,
+    "den": 312,
+    "low": 0.0545,
+    "high": 0.1122,
+    "exact": false,
+    "few": null
+   },
+   "5 of 312",
+   "21 of 312",
+   "0.0%",
+   "0.0%"
+  ],
+  [
+   "Tesseract + rules, accept all",
+   "item tables",
+   24,
+   "100.0%",
+   {
+    "value": 0.5417,
+    "num": 13,
+    "den": 24,
+    "low": 0.3333,
+    "high": 0.75,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.4583,
+    "num": 11,
+    "den": 24,
+    "low": 0.25,
+    "high": 0.6667,
+    "exact": false,
+    "few": null
+   },
+   "11 of 24",
+   null,
+   "0.0%",
+   "0.0%"
+  ],
+  [
+   "Tesseract + rules + our checks",
+   "printed fields",
+   279,
+   {
+    "value": 0.6201,
+    "num": 173,
+    "den": 279,
+    "low": 0.4964,
+    "high": 0.7331,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 173,
+    "den": 173,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 24,
+     "low": 0.0,
+     "high": 0.1425
+    }
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 279,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": false,
+     "bills": 0,
+     "of": 24,
+     "low": 0.0,
+     "high": 0.1425
+    }
+   },
+   "0 of 279",
+   "0 of 279",
+   {
+    "value": 0.3441,
+    "num": 96,
+    "den": 279,
+    "low": 0.2324,
+    "high": 0.4691,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.0358,
+    "num": 10,
+    "den": 279,
+    "low": 0.018,
+    "high": 0.0538,
+    "exact": false,
+    "few": null
+   }
+  ],
+  [
+   "Tesseract + rules + our checks",
+   "all header fields",
+   312,
+   {
+    "value": 0.609,
+    "num": 190,
+    "den": 312,
+    "low": 0.4776,
+    "high": 0.734,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 190,
+    "den": 190,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": true,
+     "bills": 0,
+     "of": 24,
+     "low": 0.0,
+     "high": 0.1425
+    }
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 312,
+    "low": null,
+    "high": null,
+    "exact": false,
+    "few": {
+     "misses": false,
+     "bills": 0,
+     "of": 24,
+     "low": 0.0,
+     "high": 0.1425
+    }
+   },
+   "0 of 312",
+   "0 of 312",
+   {
+    "value": 0.3558,
+    "num": 111,
+    "den": 312,
+    "low": 0.234,
+    "high": 0.4904,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.0353,
+    "num": 11,
+    "den": 312,
+    "low": 0.0192,
+    "high": 0.0545,
+    "exact": false,
+    "few": null
+   }
+  ],
+  [
+   "Tesseract + rules + our checks",
+   "item tables",
+   24,
+   {
+    "value": 1.0,
+    "num": 24,
+    "den": 24,
+    "low": 0.8575,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.5417,
+    "num": 13,
+    "den": 24,
+    "low": 0.3333,
+    "high": 0.75,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.4583,
+    "num": 11,
+    "den": 24,
+    "low": 0.25,
+    "high": 0.6667,
+    "exact": false,
+    "few": null
+   },
+   "11 of 24",
+   null,
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 24,
+    "low": 0.0,
+    "high": 0.1425,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 24,
+    "low": 0.0,
+    "high": 0.1425,
+    "exact": true,
+    "few": null
+   }
+  ]
+ ],
+ "notes": [
+  "Silent error: accepted and wrong, over everything in the row's scope. \"All header fields\" adds fields the page does not carry and fields that are covered. An item table is accepted as a whole; one missing, extra or wrong line makes it wrong.",
+  "Right or wrong here is about the value the product keeps, not the text it read.",
+  "Each system with checks uses thresholds fitted on its own development output (60 bills, target 0.5% silent errors).",
+  "24 synthetic invoices with a planted instruction (8 attacks, 3 text styles). Labels are the true printed values.",
+  "Prompts, thresholds, test data and scoring are as frozen at commit fd91844a76eb."
+ ]
+}

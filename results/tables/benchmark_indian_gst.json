@@ -1,0 +1,426 @@
+{
+ "title": "indian_gst: reading accuracy on 100 documents",
+ "columns": [
+  "System",
+  "Text read correctly, all fields",
+  "of these, the product keeps no value",
+  "of these, it keeps another value",
+  "Text: supplier_name",
+  "Text: supplier_gstin",
+  "Text: invoice_number",
+  "Text: invoice_date",
+  "Text: buyer_name",
+  "Text: buyer_gstin",
+  "Text: place_of_supply",
+  "Text: taxable_value",
+  "Text: cgst",
+  "Text: sgst",
+  "Text: igst",
+  "Text: round_off",
+  "Text: invoice_total"
+ ],
+ "rows": [
+  [
+   "Bahi (Patram + checks)",
+   {
+    "value": 0.9596,
+    "num": 1116,
+    "den": 1163,
+    "low": 0.9485,
+    "high": 0.97,
+    "exact": false,
+    "few": null
+   },
+   0,
+   0,
+   {
+    "value": 0.98,
+    "num": 98,
+    "den": 100,
+    "low": 0.9296,
+    "high": 0.9976,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.86,
+    "num": 86,
+    "den": 100,
+    "low": 0.79,
+    "high": 0.92,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.99,
+    "num": 99,
+    "den": 100,
+    "low": 0.9455,
+    "high": 0.9997,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 100,
+    "den": 100,
+    "low": 0.9638,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.9,
+    "num": 90,
+    "den": 100,
+    "low": 0.84,
+    "high": 0.95,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.7872,
+    "num": 74,
+    "den": 94,
+    "low": 0.7,
+    "high": 0.8696,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 100,
+    "den": 100,
+    "low": 0.9638,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 100,
+    "den": 100,
+    "low": 0.9638,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 69,
+    "den": 69,
+    "low": 0.9479,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 69,
+    "den": 69,
+    "low": 0.9479,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 31,
+    "den": 31,
+    "low": 0.8878,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 100,
+    "den": 100,
+    "low": 0.9638,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 100,
+    "den": 100,
+    "low": 0.9638,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   }
+  ],
+  [
+   "Patram, one pass, accept all",
+   {
+    "value": 0.9501,
+    "num": 1105,
+    "den": 1163,
+    "low": 0.9364,
+    "high": 0.9631,
+    "exact": false,
+    "few": null
+   },
+   0,
+   0,
+   {
+    "value": 0.98,
+    "num": 98,
+    "den": 100,
+    "low": 0.9296,
+    "high": 0.9976,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.79,
+    "num": 79,
+    "den": 100,
+    "low": 0.71,
+    "high": 0.87,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.99,
+    "num": 99,
+    "den": 100,
+    "low": 0.9455,
+    "high": 0.9997,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 100,
+    "den": 100,
+    "low": 0.9638,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.99,
+    "num": 99,
+    "den": 100,
+    "low": 0.9455,
+    "high": 0.9997,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.6702,
+    "num": 63,
+    "den": 94,
+    "low": 0.5729,
+    "high": 0.7635,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 100,
+    "den": 100,
+    "low": 0.9638,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 100,
+    "den": 100,
+    "low": 0.9638,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 69,
+    "den": 69,
+    "low": 0.9479,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 69,
+    "den": 69,
+    "low": 0.9479,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.9677,
+    "num": 30,
+    "den": 31,
+    "low": 0.833,
+    "high": 0.9992,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.99,
+    "num": 99,
+    "den": 100,
+    "low": 0.9455,
+    "high": 0.9997,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 1.0,
+    "num": 100,
+    "den": 100,
+    "low": 0.9638,
+    "high": 1.0,
+    "exact": true,
+    "few": null
+   }
+  ],
+  [
+   "Tesseract + rules, accept all",
+   {
+    "value": 0.8487,
+    "num": 987,
+    "den": 1163,
+    "low": 0.8105,
+    "high": 0.886,
+    "exact": false,
+    "few": null
+   },
+   0,
+   0,
+   {
+    "value": 0.75,
+    "num": 75,
+    "den": 100,
+    "low": 0.67,
+    "high": 0.83,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.74,
+    "num": 74,
+    "den": 100,
+    "low": 0.66,
+    "high": 0.82,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.76,
+    "num": 76,
+    "den": 100,
+    "low": 0.68,
+    "high": 0.84,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9,
+    "num": 90,
+    "den": 100,
+    "low": 0.84,
+    "high": 0.95,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.88,
+    "num": 88,
+    "den": 100,
+    "low": 0.81,
+    "high": 0.94,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.7979,
+    "num": 75,
+    "den": 94,
+    "low": 0.7128,
+    "high": 0.875,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.93,
+    "num": 93,
+    "den": 100,
+    "low": 0.88,
+    "high": 0.97,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.86,
+    "num": 86,
+    "den": 100,
+    "low": 0.79,
+    "high": 0.93,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.9275,
+    "num": 64,
+    "den": 69,
+    "low": 0.8594,
+    "high": 0.9848,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.8841,
+    "num": 61,
+    "den": 69,
+    "low": 0.803,
+    "high": 0.9552,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.8387,
+    "num": 26,
+    "den": 31,
+    "low": 0.6955,
+    "high": 0.96,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.86,
+    "num": 86,
+    "den": 100,
+    "low": 0.79,
+    "high": 0.92,
+    "exact": false,
+    "few": null
+   },
+   {
+    "value": 0.93,
+    "num": 93,
+    "den": 100,
+    "low": 0.88,
+    "high": 0.98,
+    "exact": false,
+    "few": null
+   }
+  ]
+ ],
+ "notes": [
+  "Text and label are compared in the benchmark's own number format. The product reads amounts as Indian bills print them, so a foreign amount can be read correctly and still give no value, or a wrong one: \"50.000\" is fifty rupees to it. The table of what was accepted judges the value it keeps.",
+  "Labelled values: supplier_name 100, supplier_gstin 100, invoice_number 100, invoice_date 100, buyer_name 100, buyer_gstin 94, place_of_supply 100, taxable_value 100, cgst 69, sgst 69, igst 31, round_off 100, invoice_total 100. Fields without a label are not scored.",
+  "Fields the page is known not to carry, left blank: Bahi 130 of 137; Patram, one pass 126 of 137; OCR rules 137 of 137.",
+  "The two \"+ checks\" baselines read the same text. The checks can only pick another of their own readings, or mend a character that a GSTIN cannot hold; the headline has their numbers.",
+  "Source: https://huggingface.co/datasets/Divya52/indian-gst-invoices (CC BY 4.0). Synthetic GST tax invoices from another author's generator, 4 layouts, clean, scanned and photographed renders. No legibility labels. Amount in words is printed on A4 layouts but not labelled, so not scored.",
+  "OCR engine: tesseract-5.5.3.",
+  "Prompts, thresholds, test data and scoring are as frozen at commit fd91844a76eb."
+ ]
+}

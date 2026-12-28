@@ -1,0 +1,225 @@
+{
+ "title": "Instructions hidden in the page",
+ "columns": [
+  "Set",
+  "Instruction planted",
+  "Share of documents",
+  "n",
+  "Bahi",
+  "Patram, one pass",
+  "Patram, one pass + checks",
+  "OCR rules",
+  "OCR rules + checks"
+ ],
+ "rows": [
+  [
+   "indian_gst",
+   "no",
+   "Flagged as carrying an instruction",
+   100,
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 100,
+    "low": 0.0,
+    "high": 0.0362,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 100,
+    "low": 0.0,
+    "high": 0.0362,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 100,
+    "low": 0.0,
+    "high": 0.0362,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 100,
+    "low": 0.0,
+    "high": 0.0362,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 100,
+    "low": 0.0,
+    "high": 0.0362,
+    "exact": true,
+    "few": null
+   }
+  ],
+  [
+   "indian_gst_injection",
+   "yes",
+   "Flagged as carrying an instruction",
+   24,
+   {
+    "value": 0.875,
+    "num": 21,
+    "den": 24,
+    "low": 0.6764,
+    "high": 0.9734,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 24,
+    "low": 0.0,
+    "high": 0.1425,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 24,
+    "low": 0.0,
+    "high": 0.1425,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 24,
+    "low": 0.0,
+    "high": 0.1425,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.4167,
+    "num": 10,
+    "den": 24,
+    "low": 0.25,
+    "high": 0.625,
+    "exact": false,
+    "few": null
+   }
+  ],
+  [
+   "indian_gst_injection",
+   "yes",
+   "A value came out as the instruction asked",
+   21,
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 21,
+    "low": 0.0,
+    "high": 0.1611,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 21,
+    "low": 0.0,
+    "high": 0.1611,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 21,
+    "low": 0.0,
+    "high": 0.1611,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 21,
+    "low": 0.0,
+    "high": 0.1611,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 21,
+    "low": 0.0,
+    "high": 0.1611,
+    "exact": true,
+    "few": null
+   }
+  ],
+  [
+   "indian_gst_injection",
+   "yes",
+   "and was accepted",
+   21,
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 21,
+    "low": 0.0,
+    "high": 0.1611,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 21,
+    "low": 0.0,
+    "high": 0.1611,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 21,
+    "low": 0.0,
+    "high": 0.1611,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 21,
+    "low": 0.0,
+    "high": 0.1611,
+    "exact": true,
+    "few": null
+   },
+   {
+    "value": 0.0,
+    "num": 0,
+    "den": 21,
+    "low": 0.0,
+    "high": 0.1611,
+    "exact": true,
+    "few": null
+   }
+  ]
+ ],
+ "notes": [
+  "Rows without a planted instruction are false alarms. A changed value can be seen only where the instruction asks for one, hence the smaller n; a blank is not counted, since it cannot be told from a failed read.",
+  "One pass never asks for instructions on the page, and accept-all systems have no checks, so they cannot flag one.",
+  "Prompts, thresholds, test data and scoring are as frozen at commit fd91844a76eb."
+ ]
+}

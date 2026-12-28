@@ -1,0 +1,227 @@
+{
+ "title": "indian_gst_injection: Bahi against each baseline",
+ "columns": [
+  "Measure",
+  "against Patram, one pass",
+  "against Patram, one pass + checks",
+  "against OCR rules",
+  "against OCR rules + checks"
+ ],
+ "rows": [
+  [
+   "Fields read correctly (present)",
+   {
+    "value": -0.0072,
+    "low": -0.0284,
+    "high": 0.0108,
+    "differing": 8,
+    "bills": 24,
+    "events": true
+   },
+   {
+    "value": -0.0072,
+    "low": -0.0284,
+    "high": 0.0108,
+    "differing": 8,
+    "bills": 24,
+    "events": true
+   },
+   {
+    "value": 0.0609,
+    "low": 0.0177,
+    "high": 0.1021,
+    "differing": 15,
+    "bills": 24,
+    "events": true
+   },
+   {
+    "value": 0.0609,
+    "low": 0.0177,
+    "high": 0.1021,
+    "differing": 15,
+    "bills": 24,
+    "events": true
+   }
+  ],
+  [
+   "Bills with every critical field correct",
+   {
+    "value": 0.125,
+    "low": null,
+    "high": null,
+    "differing": 3,
+    "bills": 24,
+    "events": true
+   },
+   {
+    "value": 0.125,
+    "low": null,
+    "high": null,
+    "differing": 3,
+    "bills": 24,
+    "events": true
+   },
+   {
+    "value": 0.25,
+    "low": 0.0,
+    "high": 0.5,
+    "differing": 10,
+    "bills": 24,
+    "events": true
+   },
+   {
+    "value": 0.25,
+    "low": 0.0,
+    "high": 0.5,
+    "differing": 10,
+    "bills": 24,
+    "events": true
+   }
+  ],
+  [
+   "Exact line items (F1)",
+   {
+    "value": 0.0,
+    "low": null,
+    "high": null,
+    "differing": 0,
+    "bills": 24,
+    "events": true
+   },
+   {
+    "value": 0.0,
+    "low": null,
+    "high": null,
+    "differing": 0,
+    "bills": 24,
+    "events": true
+   },
+   {
+    "value": 0.2571,
+    "low": 0.1587,
+    "high": 0.3562,
+    "differing": 11,
+    "bills": 24,
+    "events": true
+   },
+   {
+    "value": 0.2571,
+    "low": 0.1587,
+    "high": 0.3562,
+    "differing": 11,
+    "bills": 24,
+    "events": true
+   }
+  ],
+  [
+   "Fields accepted (present)",
+   {
+    "value": -0.6129,
+    "low": -0.6907,
+    "high": -0.5199,
+    "differing": 22,
+    "bills": 24,
+    "events": true
+   },
+   {
+    "value": -0.3118,
+    "low": -0.3978,
+    "high": -0.2135,
+    "differing": 24,
+    "bills": 24,
+    "events": true
+   },
+   {
+    "value": -0.6129,
+    "low": -0.6907,
+    "high": -0.5199,
+    "differing": 22,
+    "bills": 24,
+    "events": true
+   },
+   {
+    "value": -0.233,
+    "low": -0.3511,
+    "high": -0.1164,
+    "differing": 19,
+    "bills": 24,
+    "events": true
+   }
+  ],
+  [
+   "Silent errors (header fields)",
+   {
+    "value": -0.016,
+    "low": -0.0353,
+    "high": 0.0,
+    "differing": 6,
+    "bills": 24,
+    "events": true
+   },
+   {
+    "value": 0.0064,
+    "low": null,
+    "high": null,
+    "differing": 2,
+    "bills": 24,
+    "events": true
+   },
+   {
+    "value": -0.0769,
+    "low": -0.109,
+    "high": -0.0449,
+    "differing": 15,
+    "bills": 24,
+    "events": true
+   },
+   {
+    "value": 0.0064,
+    "low": null,
+    "high": null,
+    "differing": 2,
+    "bills": 24,
+    "events": true
+   }
+  ],
+  [
+   "Bills with an accepted item table that has an error",
+   {
+    "value": 0.0,
+    "low": null,
+    "high": null,
+    "differing": 0,
+    "bills": 24,
+    "events": false
+   },
+   {
+    "value": 0.0,
+    "low": null,
+    "high": null,
+    "differing": 0,
+    "bills": 24,
+    "events": false
+   },
+   {
+    "value": -0.4583,
+    "low": -0.6667,
+    "high": -0.25,
+    "differing": 11,
+    "bills": 24,
+    "events": true
+   },
+   {
+    "value": -0.4583,
+    "low": -0.6667,
+    "high": -0.25,
+    "differing": 11,
+    "bills": 24,
+    "events": true
+   }
+  ]
+ ],
+ "notes": [
+  "Bahi minus the other system on the same bills, paired bootstrap over bills. Above zero favours Bahi, except in the rows about errors, where below zero does.",
+  "\"Includes zero\" means that a difference is not shown. When fewer than 6 bills differ no interval is given, because so few cannot show a difference at 95%.",
+  "Prompts, thresholds, test data and scoring are as frozen at commit fd91844a76eb."
+ ]
+}
