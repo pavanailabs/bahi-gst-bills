@@ -166,7 +166,7 @@ def main() -> None:
             by_id["start"]["items"] = demo.start(files)
             if args.live:
                 seconds = by_id["reading"]["spoken"] + LEAD + TAIL
-                by_id["reading"]["items"] = footage.items(args.live, max(seconds, 12.0), shots)
+                by_id["reading"]["items"] = footage.items(args.live, max(seconds, 10.0), shots)
             else:
                 by_id["reading"]["items"] = demo.reading()
             demo.finished_reading()

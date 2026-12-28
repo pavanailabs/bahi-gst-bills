@@ -15,7 +15,9 @@ def own_voice(folder: Path, scene: str) -> Path | None:
 
 
 def _to_wav(source: Path, out: Path) -> None:
-    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(source),
+    # The filter takes away silence after the last word.
+    end = "areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.15,areverse"
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(source), "-af", end,
                     "-ac", "1", "-ar", str(RATE_HZ), "-c:a", "pcm_s16le", str(out)], check=True)
 
 
